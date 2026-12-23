@@ -1,0 +1,8 @@
+.portrait-light { position: relative; block-size: 230svh; background: #0b090d; }
+.portrait-light[hidden] { display: none; }
+.light-stage { position: sticky; inset-block-start: 0; block-size: 100svh; overflow: clip; touch-action: pan-y; }
+.light-stage canvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; opacity: 0; }
+.light-stage[data-state="ready"] canvas { opacity: 1; }
+/* Only measured; the scene paints these letters on its wall. */
+.light-name { position: absolute; inset-block-start: 15svh; inset-inline-start: 3.4vw; margin: 0; visibility: hidden; white-space: nowrap; font: 400 min(17.5vw, 38svh)/.86 var(--font-display); letter-spacing: -.045em; }
+@media (max-width: 699px) { .light-name { inset-block-start: 74px; inset-inline-start: 4vw; font-size: 24.5vw; line-height: .84; } }

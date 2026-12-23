@@ -33,6 +33,7 @@
   "include": [
     "src",
     ".react-router/types/**/*",
+    "labs/portrait-light",
     "labs/navigation",
     "labs/hero",
     "labs/haegeum",

@@ -278,3 +278,8 @@ The user chose places for both prototypes and called the gold name on the silk d
 screen and is drawn aside by scrolling, with the poster's own lettering standing in its folds; the ink leads in to the
 works. This is an authorized addition to the protected Hero: the poster itself is unchanged
 ([guide](SHOWPIECE-PROTOTYPES.md)). The Lab was removed. Not deployed.
+
+## 2026-12-23 — Lamp prototype for ABOUT
+
+From the recommended techniques the user picked a prototype of light moving over the ABOUT photograph. It is a Lab only;
+[the guide](SHOWPIECE-PROTOTYPES.md) describes it. Adoption is the user's choice.
