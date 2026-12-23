@@ -689,8 +689,8 @@ the [plan](docs/redesign/review/STRINGS-LANDSCAPE-PLAN.md) owns scope. **No comm
   (`src/landscape`, `npm run dev:landscape`) began as Labs; only the landscape is now on a page.
   Since then the silk opens HOME and the ink opens `/works/` on the working branch (not deployed, visual review open):
   [guide](docs/redesign/review/SHOWPIECE-PROTOTYPES.md).
-- ABOUT lamp over the portrait: Lab prototype (`npm run dev:portrait-light`), awaiting the user's choice.
   Landscape shapes come from the stored analysis of each recording. Its brush and paper images are generated and provisional.
+- ABOUT lamp over the portrait: Lab prototype (`npm run dev:portrait-light`), awaiting the user's choice.
 - `src/gl/stage.ts` is the shared canvas: asleep when hidden or still, lower resolution while a slow device moves, sharp
   again after a pause, a fallback state without WebGL.
 - Subpages: the red and blue lines are gone from WORKS, album, performance, MEDIA, ABOUT and CONTACT. ABOUT shows its
