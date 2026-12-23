@@ -1,0 +1,7 @@
+.moon-water { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.moon-water canvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; opacity: 0; transition: opacity .6s; }
+[data-moon="risen"] .moon-water canvas { opacity: 1; }
+[data-moon], [data-moon] body { background: #1b1f41; }
+[data-moon] .contact-page { position: relative; isolation: isolate; background: #1b1f41; --color-hairline: transparent; --color-ink: #f4eddf; --color-muted-text: #fff; --text-secondary: #f4eddf; }
+[data-moon] .contact-email::selection { background: #f4eddf55; }
+[data-moon] .editorial-navigation.adaptive-navigation { mix-blend-mode: normal; }

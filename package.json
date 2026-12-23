@@ -9,7 +9,6 @@
   },
   "packageManager": "npm@11.12.1",
   "scripts": {
-    "dev:moon-water": "vite --config vite.moon-water.config.ts",
     "dev:interaction": "vite --config vite.interaction.config.ts",
     "test:interaction:contract": "node --test tests/interaction-contract.test.ts tests/audio-signature-contract.test.ts tests/percussion-features.test.mjs",
     "test:interaction": "playwright test --config playwright.interaction.config.ts",

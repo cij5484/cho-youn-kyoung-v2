@@ -3,8 +3,8 @@
 .contact-heading h1 { margin: 0; font: 12px/1.6 var(--font-body); letter-spacing: .04em; }
 .contact-details { margin-block: auto; padding-block: 48px; }
 .contact-details address { font-style: normal; }
-/* The only break inside the address is after @; a break elsewhere is the last resort at very large text sizes. */
-.contact-email { display: inline-block; max-width: 100%; margin-left: -.04em; font: 400 min(12vw, 34svh)/1.1 var(--font-display); letter-spacing: -.03em; text-decoration: none; overflow-wrap: anywhere; user-select: text; }
+/* Always one line. */
+.contact-email { display: inline-block; max-width: 100%; margin-left: -.04em; font: 400 min(clamp(64px, 6.6vw, 120px), 24svh)/1.1 var(--font-display); letter-spacing: -.03em; text-decoration: none; white-space: nowrap; user-select: text; }
 .contact-actions { display: flex; flex-wrap: wrap; gap: 12px 36px; margin-top: 40px; }
 .contact-actions a, .contact-actions button { padding: 11px 0; min-height: 44px; border: 0; border-bottom: 1px solid var(--color-ink); background: none; color: inherit; font: 15px/1.6 var(--font-body); text-decoration: none; cursor: pointer; }
 .contact-actions button:disabled { cursor: wait; opacity: .6; }
@@ -16,7 +16,7 @@
 @media (max-width: 700px) {
   .contact-page { padding-top: 108px; padding-bottom: 20px; }
   .contact-heading { padding-bottom: 18px; }
-  .contact-email { font-size: 20vw; line-height: 1; }
+  .contact-email { font-size: 10.4vw; }
   .contact-actions { gap: 28px; }
   .contact-copy-status { min-height: 44px; }
 }

@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
+import { MoonWater } from '../moon-water/MoonWater.tsx'
 import './contact.css'
 
-const email = 'cykguri@naver.com', [account, host] = email.split('@')
+const email = 'cykguri@naver.com'
 
 export default function ContactPrototype() {
   const emailLink = useRef<HTMLAnchorElement>(null)
@@ -37,12 +38,13 @@ export default function ContactPrototype() {
   }
 
   return <article className="contact-page" aria-labelledby="contact-title">
+    <MoonWater/>
     <header className="contact-heading">
       <h1 id="contact-title">공연 · 협업 문의</h1>
     </header>
 
     <section className="contact-details" aria-label="연락처">
-      <address><a ref={emailLink} className="contact-email" href={`mailto:${email}`}>{account}@<wbr/>{host}</a></address>
+      <address><a ref={emailLink} className="contact-email" href={`mailto:${email}`}>{email}</a></address>
       <div className="contact-actions">
         <button type="button" onClick={() => void copyEmail()} disabled={copy === 'pending'} aria-busy={copy === 'pending'}>
           {copy === 'copied' ? '복사 완료' : copy === 'pending' ? '복사 중' : '이메일 복사'}

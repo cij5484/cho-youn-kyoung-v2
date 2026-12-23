@@ -1,9 +1,9 @@
 import { BufferAttribute, BufferGeometry, CanvasTexture, GLSL3, HalfFloatType, LinearFilter, LinearMipmapLinearFilter, Mesh, OrthographicCamera, RawShaderMaterial, RepeatWrapping, RGBAFormat, Scene, TextureLoader, Vector2, Vector3, Vector4, WebGLRenderTarget, type Texture, type WebGLRenderer } from 'three'
-import { breath } from '../../src/gl/breath.ts'
-import type { Hand } from '../../src/gl/hand.ts'
-import type { StageScene } from '../../src/gl/stage.ts'
-import shapesUrl from '../../src/ink/assets/shapes.webp'
-import paperUrl from '../../src/landscape/assets/hanji.webp'
+import { breath } from '../gl/breath.ts'
+import type { Hand } from '../gl/hand.ts'
+import type { StageScene } from '../gl/stage.ts'
+import shapesUrl from '../ink/assets/shapes.webp'
+import paperUrl from '../landscape/assets/hanji.webp'
 import { picture, step, vertex } from './shaders.ts'
 
 const ease = (x: number) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t) }
@@ -48,7 +48,7 @@ export function createMoonWater(renderer: WebGLRenderer, hand: Hand, host: HTMLE
   }
   function arrange() {
     const upright = width < height * .82
-    moon.z = upright ? width * .165 : Math.min(height * .135, width * .1); left = width * (upright ? .66 : .70); top = Math.max(moon.z * .8, head - moon.z * 1.12)
+    moon.z = upright ? width * .165 : Math.min(height * .135, width * .1); left = width * (upright ? .66 : .70); top = Math.max(moon.z * .8, head - Math.max(moon.z * 1.12, height * (upright ? .25 : .2)))
     boat.z = upright ? width * .24 : Math.min(height * .19, width * .13); boat.w = boat.z * 346 / 360
     crane.z = upright ? width * .17 : height * .125; crane.w = crane.z * 302 / 420
   }
@@ -79,8 +79,8 @@ export function createMoonWater(renderer: WebGLRenderer, hand: Hand, host: HTMLE
       const up = ease(time / 3.4); u.rise.value = ease(time / 2.2)
       moon.x = left; moon.y = (u.shore.value - top) * (.80 + .20 * up)
       boat.x = width * (width < height * .82 ? .60 : .76) + Math.sin(time * .07) * width * .03; boat.y = -height * .085 + Math.sin(time * .9) * 1.2
-      const flight = (time * .022 + .36) % 1.5; crane.x = width * (flight - .2); crane.y = (u.shore.value - top) * 1.08 + Math.sin(time * .5) * 7 + flight * height * .03
-      const px = (hand.x + 1) / 2 * width, py = (1 - hand.y) / 2 * height, moved = hand.on ? Math.hypot(px - x0, py - y0) : 0, [ax, ay] = place(held ? x0 : px, held ? y0 : py), [bx, by] = place(px, py)
+      const flight = (time * .022 + .36) % 1.5; crane.x = width * (flight - .2); crane.y = u.shore.value - top + moon.z * .5 + Math.sin(time * .5) * 7 + flight * height * .03
+      const frame = host.getBoundingClientRect(), px = (hand.x + 1) / 2 * innerWidth - frame.left, py = (1 - hand.y) / 2 * innerHeight - frame.top, moved = hand.on ? Math.hypot(px - x0, py - y0) : 0, [ax, ay] = place(held ? x0 : px, held ? y0 : py), [bx, by] = place(px, py)
       const touched = hand.on && (moved > .5 || !held)
       if (touched) { stroke.set(ax, ay, bx, by); press.set(held ? Math.min(.026, .006 + moved * .0008) : .07, 3.6); unstirred = 0 } else { press.x = 0; unstirred += dt }
       held = hand.on; x0 = px; y0 = py

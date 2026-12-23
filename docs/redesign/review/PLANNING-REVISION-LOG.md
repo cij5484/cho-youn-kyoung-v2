@@ -284,7 +284,7 @@ works. This is an authorized addition to the protected Hero: the poster itself i
 A Lab prototype let one lamp follow the hand over the ABOUT photograph in a dark hall. The user saw it, did not like it and
 asked to take it out. ABOUT never changed. The silk and the ink stay.
 
-## 2026-12-23 — Moonlit water prototype for CONTACT
+## 2026-12-23 — Moonlit water on CONTACT
 
-After dropping the lamp the user asked to see the moonlit water as a prototype. It is a Lab only; CONTACT is unchanged
-([guide](SHOWPIECE-PROTOTYPES.md)). Adoption is the user's choice.
+After dropping the lamp the user asked to see the moonlit water as a prototype, liked it and had it put on CONTACT, with the
+mail address smaller and on one line ([guide](SHOWPIECE-PROTOTYPES.md)). The Lab was removed. Not deployed.

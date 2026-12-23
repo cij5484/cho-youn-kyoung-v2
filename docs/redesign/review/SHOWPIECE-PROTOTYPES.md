@@ -25,14 +25,14 @@ for the silk on HOME and the ink on ALBUMS. The Lab that held them has been remo
 Measured in the cloud container only: one cloth step about 5.4 ms (desktop) and 3.2 ms (phone layout).
 **Not measured:** a real graphics card, a real phone, Safari.
 
-## Moonlit water — prototype for CONTACT, not adopted
+## Moonlit water — on CONTACT
 
-`npm run dev:moon-water` → http://127.0.0.1:4189/labs/moon-water/ (`labs/moon-water/`). It stands behind the real CONTACT page
-there; production does not contain it. The user asked for the prototype and has not chosen it yet.
+`src/moon-water/`, mounted by `src/contact/ContactPrototype.tsx`. The user saw it as a Lab, liked it, and asked for a smaller mail
+address on one line. Not deployed.
 
 - The mail address stands on the shore line and is mirrored in the water with the moon, the mountain, the crane and the boat.
   A hand or finger stirs a simulated surface; left alone, a drop falls now and then with the stored loudness. No sound.
-- The address stays a real link, selectable, and the copy button is unchanged; the scene only paints the letters.
-- It uses pictures the site already has (`src/ink/assets/shapes.webp`, `hanji.webp`), so nothing new is downloaded but code.
-- Reduced motion and software drawing leave the page as it is now.
+- The address is the page's own text, one line at every width from 280 px; the scene reads its place and paints only the reflection.
+- It uses pictures the site already has (`src/ink/assets/shapes.webp`, `src/landscape/assets/hanji.webp`).
+- `:root[data-moon]` is `rising`, then `risen`. Reduced motion, software drawing or a lost context remove it, and the ivory page is back.
 - **Not measured:** a real graphics card, a real phone, Safari.

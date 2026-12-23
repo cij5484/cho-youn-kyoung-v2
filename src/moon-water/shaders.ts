@@ -49,13 +49,14 @@ vec3 sky(vec2 p, float soft) {
   float hill = ink(vec4(0, 708, 900, 128), (p - vec2(box.x * .34, tall * .02)) / vec2(box.x * .95, box.x * .95 * .142), soft + 1.);
   c = mix(c, dusk * .86, hill * .55);
   float dome = ink(vec4(0, 0, 1400, 702), (p - vec2(-w * .20, -h * .06)) / vec2(w, h), soft);
-  c = mix(c, vec3(.078, .085, .185), dome * .86);
+  c = mix(c, vec3(.078, .085, .185), dome * .95);
   float low = ink(vec4(0, 1016, 1100, 151), (p - vec2(box.x * .42, -tall * .012)) / vec2(box.x * .8, box.x * .8 * .137), soft);
-  c = mix(c, vec3(.115, .125, .255), low * .75);
+  c = mix(c, vec3(.115, .125, .255), low * .88);
   c = mix(c, mist * 1.04, exp(-max(0., y) * 11.) * (.62 + .5 * (cloud(vec2(p.x / unit * 2.6 - time * .02, y * 9. + time * .01)) - .5)));
   float bird = ink(vec4(906, 708, 420, 302), (p - crane.xy) / crane.zw, soft); c = mix(c, vec3(.07, .07, .15), bird * .92);
   float fibre = textureLod(paper, p / 620., soft).r; c *= 1. + (fibre - .5) * .20;
-  // The address, lit by the moon that hangs behind it.
+  // The address itself is the page's; only the water sees it here. Behind it the mist keeps a little back.
+  if (soft <= 0.) return c * (1. - .34 * min(1., 2.2 * textureLod(letters, vec2(p.x, shore - p.y) / box, 5.).r));
   float word = textureLod(letters, vec2(p.x, shore - p.y) / box, soft * .8).r;
   return mix(c, vec3(.985, .955, .895), word);
 }
