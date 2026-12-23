@@ -41,7 +41,8 @@ npm run preview:production
 산출물은 `build-production/`, 로컬 확인은 [4185](http://127.0.0.1:4185/)입니다.
 `test:seo`는 Fast에 포함됩니다. `production-readiness.yml`은 exact SHA로 빌드/검증 artifact만 만들며 배포하지 않습니다.
 기존 `build:development-preview`와 Pages 자동 배포는 기본적으로 noindex Preview를 유지합니다.
-향후 별도 승인된 도메인 전환 때만 Pages 설정과 repository variable `PAGES_SITE_MODE=production`을 함께 변경합니다.
+**현재 `PAGES_SITE_MODE=production`이라 `main` push는 곧바로 `https://choyounkyoung.com`에 공개됩니다**(2026-12-23 배포 기록으로 확인).
+이 값과 Pages 도메인 설정은 별도 승인을 받아 함께 변경합니다.
 두 설정이 맞지 않으면 배포 전 중단합니다. CNAME 파일 추가로 도메인을 전환하지 않습니다.
 기존 수동 Full Release Gate는 그대로 유지됩니다.
 
