@@ -28,7 +28,7 @@ Measured in the cloud container only: one cloth step about 5.4 ms (desktop) and 
 ## Moonlit water — on CONTACT
 
 `src/moon-water/`, mounted by `src/contact/ContactPrototype.tsx`. The user saw it as a Lab, liked it, and asked for a smaller mail
-address on one line. Not deployed.
+address on one line. Live since 2026-12-23.
 
 - The mail address stands on the shore line and is mirrored in the water with the moon, the mountain, the crane and the boat.
   A hand or finger stirs a simulated surface; left alone, a drop falls now and then with the stored loudness. No sound.

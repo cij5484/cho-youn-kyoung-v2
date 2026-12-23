@@ -690,7 +690,8 @@ the [plan](docs/redesign/review/STRINGS-LANDSCAPE-PLAN.md) owns scope. **No comm
   Since then the silk opens HOME and the ink opens `/works/` on the working branch (not deployed, visual review open):
   [guide](docs/redesign/review/SHOWPIECE-PROTOTYPES.md).
   Landscape shapes come from the stored analysis of each recording. Its brush and paper images are generated and provisional.
-- Moonlit water behind CONTACT (`src/moon-water`): adopted by the user on the working branch, not deployed.
+- Moonlit water behind CONTACT (`src/moon-water`): adopted by the user; live on choyounkyoung.com since 2026-12-23 (`0f52e35`), with the silk, the ink and the album landscapes.
+- **A push to main goes to the real site:** the Pages runs of 2026-09-29 and 2026-12-23 used `SITE_MODE=production`.
 - `src/gl/stage.ts` is the shared canvas: asleep when hidden or still, lower resolution while a slow device moves, sharp
   again after a pause, a fallback state without WebGL.
 - Subpages: the red and blue lines are gone from WORKS, album, performance, MEDIA, ABOUT and CONTACT. ABOUT shows its
