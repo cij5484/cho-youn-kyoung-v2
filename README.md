@@ -308,7 +308,6 @@ buffered replay, 320px caption, Safari focus/type-mask 보완. Full 38 Node +255
 ```sh
 npm run dev:strings      # 4187, 줄만 따로 보기
 npm run dev:landscape    # 4188, 산만 따로 보기
-npm run dev:portrait-light # 4189, ABOUT 사진 조명 시안
 npm run test:scenes
 ```
 

@@ -24,18 +24,3 @@ for the silk on HOME and the ink on ALBUMS. The Lab that held them has been remo
 
 Measured in the cloud container only: one cloth step about 5.4 ms (desktop) and 3.2 ms (phone layout).
 **Not measured:** a real graphics card, a real phone, Safari.
-
-## Lamp on the portrait — prototype for ABOUT, not adopted
-
-`npm run dev:portrait-light` → http://127.0.0.1:4189/labs/portrait-light/ (`labs/portrait-light/`). It stands ahead of the
-unchanged ABOUT page there; production does not contain it. The user has not chosen it yet.
-
-- One lamp in a dark hall follows the hand. Her shadow and the instrument's fall on the wall and across the name behind her.
-  Scrolling raises the house lights until the untouched photograph stands on the ivory page.
-- The photograph is `src/about/assets/portrait-35.webp`, never repainted: only light is multiplied in.
-- `figure.webp` (outline, cloth, skin), `relief.webp` (surface direction, height) and `layers.webp` (instrument, body) were worked
-  out from that one photograph: a measured face surface (MediaPipe), rounded body parts drawn by hand, and cloth folds read
-  from its own light and dark. Another photograph needs its own three files.
-- The instrument's shadow is kept off her face on purpose.
-- Reduced motion and software drawing leave the page as it is now.
-- To settle if adopted: joining it to the first ABOUT photograph, so that name and portrait do not appear twice.

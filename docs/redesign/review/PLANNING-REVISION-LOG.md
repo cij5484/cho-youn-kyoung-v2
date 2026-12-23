@@ -279,7 +279,7 @@ screen and is drawn aside by scrolling, with the poster's own lettering standing
 works. This is an authorized addition to the protected Hero: the poster itself is unchanged
 ([guide](SHOWPIECE-PROTOTYPES.md)). The Lab was removed. Not deployed.
 
-## 2026-12-23 — Lamp prototype for ABOUT
+## 2026-12-23 — Lamp over the ABOUT portrait: tried and dropped
 
-From the recommended techniques the user picked a prototype of light moving over the ABOUT photograph. It is a Lab only;
-[the guide](SHOWPIECE-PROTOTYPES.md) describes it. Adoption is the user's choice.
+A Lab prototype let one lamp follow the hand over the ABOUT photograph in a dark hall. The user saw it, did not like it and
+asked to take it out. ABOUT never changed. The silk and the ink stay.
