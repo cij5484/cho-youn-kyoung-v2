@@ -38,6 +38,8 @@
     "labs/haegeum",
     "labs/sound",
     "labs/interaction",
+    "labs/strings",
+    "labs/landscape",
     "preview"
   ]
 }

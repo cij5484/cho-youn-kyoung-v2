@@ -46,19 +46,7 @@ export const portraits = [
 // Facts: legacy src/data/profile.ts; current role and former principal role:
 // docs/redesign/10-ABOUT-MEDIA-CONTACT.md, user-confirmed 2026-09-08.
 export const biography = [
-  '조윤경은 국립국악학교와 서울국악예술고등학교를 거쳐 한양대학교 음악대학 국악과 및 동 대학원 국악학과를 졸업하고 한양대학교 음악학박사(D.M.A.) 학위를 받았다. 제27회 온나라국악경연대회 해금부문 금상을 수상했으며, 2009년부터 독주회와 창작음악 시리즈를 이어 오고 있다.',
-  '현재 국립부산국악원 기악단 단원이며, 국가무형유산 종묘제례악 이수자이자 우리음악앙상블 새.생(new.生) 동인으로 활동하고 있다. 정악과 산조, 해금 창작곡을 연주하며 음반과 무대로 작업을 이어 간다.',
-] as const
-
-export const milestones = [
-  { year: '2026', title: '풀고, 엮다', detail: '09.22 · 해금상령산풀이 · 관악영산회상' },
-  { year: '2026', title: '산조길, 둘', detail: '08.16 · 한범수류 해금산조' },
-  { year: '2026', title: '해금, 시대를 잇다', detail: '08.02 · 해금 창작곡의 변천' },
-  { year: '2023', title: '산조길, 하나', detail: '지영희류 해금산조' },
-  { year: '2022', title: '5인의 작곡가', detail: '조윤경의 해금 VII · 창작음악 시리즈' },
-  { year: '2020', title: '한범수류 해금산조', detail: '해금산조 음반 발매' },
-  { year: '2014', title: '편', detail: '제3회 해금독주회' },
-  { year: '2009', title: '활의 노래', detail: '독주회 시리즈의 시작' },
+  '정악과 산조, 해금 창작곡을 연주한다. 2009년부터 독주회를 이어 오고 있다.',
 ] as const
 
 export const careerGroups = [
@@ -101,6 +89,6 @@ export const recitals = [
 ] as const
 
 export const discography = atmosphericCatalog.filter(record => record.type === 'album').map(record => ({
-  year: String(record.year), title: record.title, href: `/album/${record.id.slice('album:'.length)}/`,
+  year: String(record.year), title: record.title.replace(/^조윤경\s+/, ''), href: `/album/${record.id.slice('album:'.length)}/`,
 }))
 

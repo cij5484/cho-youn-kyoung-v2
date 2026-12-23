@@ -5,8 +5,8 @@ import type { BowPresetName } from './tuning-presets.ts'
 import type { ContactActivity, ContactTrail, ContactViolet, SoundVisual } from './contact-motion.ts'
 
 const labels = {
-  ko: { idle:'선택해서 듣기', loading:'음원 준비 중', playing:'재생 중', buffering:'재생 준비 중', paused:'일시 정지', ended:'미리듣기 완료', error:'재생할 수 없습니다. 다시 시도해 주세요.', unavailable:'미리듣기 음원이 준비되지 않았습니다.' },
-  en: { idle:'Listening is optional', loading:'Preparing audio', playing:'Playing', buffering:'Buffering', paused:'Paused', ended:'Preview complete', error:'Unable to play. Please try again.', unavailable:'Preview audio is unavailable.' },
+  ko: { idle:'미리듣기', loading:'음원 준비 중', playing:'재생 중', buffering:'재생 준비 중', paused:'일시 정지', ended:'미리듣기 완료', error:'재생할 수 없습니다. 다시 시도해 주세요.', unavailable:'미리듣기 음원이 준비되지 않았습니다.' },
+  en: { idle:'Preview', loading:'Preparing audio', playing:'Playing', buffering:'Buffering', paused:'Paused', ended:'Preview complete', error:'Unable to play. Please try again.', unavailable:'Preview audio is unavailable.' },
 } satisfies Record<string,Record<PlaybackPhase,string>>
 const clock = (seconds: number) => `00:${Math.floor(Math.max(0,seconds)).toString().padStart(2,'0')}`
 
@@ -20,8 +20,7 @@ export function SoundSurface({ root, locale, source, visual, trail, activity, vi
   const word=active ? 'PAUSE' : state.phase==='ended' ? 'REPLAY' : state.phase==='paused' ? 'RESUME' : state.phase==='error' ? 'RETRY' : 'LISTEN'
   const action=locale==='ko' ? active ? '미리듣기 일시 정지' : state.phase==='ended' ? '미리듣기 다시 듣기' : state.phase==='paused' ? '미리듣기 계속 듣기' : '미리듣기 재생' : active ? 'Pause preview' : state.phase==='ended' ? 'Replay preview' : state.phase==='paused' ? 'Resume preview' : 'Play preview'
   return <div className="sound-surface" data-playback={state.phase}>
-    <h2 id="sound-title" className="hero-visually-hidden">{locale==='ko' ? '해금의 울림 — 선택해서 듣기' : 'The sound of Haegeum — optional listening'}</h2>
-    <p className="sound-index" lang="en"><span>03</span><span>SOUND</span></p>
+    <h2 id="sound-title" className="hero-visually-hidden">{locale==='ko' ? '해금 소리' : 'The sound of Haegeum'}</h2>
     <div className="sound-static-lines" aria-hidden="true"><span /><span /><i className="sound-static-contact" /></div>
     <div className="listen-composition">
       <button className="listen-trigger" type="button" onClick={()=>controller.current?.toggle()} disabled={!src} aria-label={action} aria-describedby="sound-caption sound-state">
@@ -32,7 +31,7 @@ export function SoundSurface({ root, locale, source, visual, trail, activity, vi
       <p className="sound-clock" aria-hidden="true">{clock(state.seconds)} <span>/</span> {clock(state.duration)}</p>
     </div>
     <div className="sound-caption" id="sound-caption">
-      <p className="sound-credit">{source.title[locale]}<br />{locale==='ko' ? '조윤경 / 해금 · 18초 미리듣기' : 'Cho Youn Kyoung / Haegeum · 18-second excerpt'}</p>
+      <p className="sound-credit">{source.title[locale]}<br />{locale==='ko' ? '조윤경' : 'Cho Youn Kyoung'}</p>
     </div>
     {!state.analysisAvailable && <p className="sound-visual-fallback">{analysisFallback ?? (locale==='ko' ? '정적인 선과 함께 재생합니다.' : 'Playing with a static visual.')}</p>}
     <audio ref={media} preload="none" />

@@ -26,8 +26,6 @@ export function mountPerformanceDualFlow(owner: HTMLElement) {
     const links = [...owner.querySelectorAll<HTMLAnchorElement>('[data-chapter-link]')]
     const flows = [...owner.querySelectorAll<HTMLElement>('[data-dual-flow]')]
     const rings = [...owner.querySelectorAll<SVGGraphicsElement>('[data-dual-ring]')]
-    const anchors = scenes.map(scene => [...scene.querySelectorAll<HTMLElement>('[data-album-anchor]')]
-      .map(element => ({ element, kind: element.dataset.albumAnchor! })))
     let range = 0, active = -1
     const measure = () => { range = Math.min(owner.clientWidth * .17, 230) }
     measure()
@@ -53,10 +51,6 @@ export function mountPerformanceDualFlow(owner: HTMLElement) {
       active = index
       owner.dataset.chapter = String(index + 1)
       scenes.forEach((scene, i) => { scene.inert = i !== index })
-      anchors.forEach((items, i) => items.forEach(({ element, kind }) => {
-        if (i === index) element.dataset.albumAnchor = kind
-        else delete element.dataset.albumAnchor
-      }))
       links.forEach((link, i) => {
         if (i === index) link.setAttribute('aria-current', 'step')
         else link.removeAttribute('aria-current')
@@ -80,7 +74,6 @@ export function mountPerformanceDualFlow(owner: HTMLElement) {
     return () => {
       links.forEach(link => { link.removeEventListener('click', navigate); link.removeAttribute('aria-current') })
       scenes.forEach(scene => { scene.inert = false })
-      anchors.flat().forEach(({ element, kind }) => { element.dataset.albumAnchor = kind })
       delete owner.dataset.dual; delete owner.dataset.chapter
     }
   })

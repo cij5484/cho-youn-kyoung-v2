@@ -1,0 +1,20 @@
+@import '../../src/styles/foundation.css';
+body { margin:0; background:var(--color-canvas); color:var(--color-ink); }
+#scene { position:fixed; inset:0; background:var(--color-canvas); }
+#scene { touch-action:pan-y pinch-zoom; }
+#scene[data-pullable] { cursor:grab; }
+#scene[data-pulling] { cursor:grabbing; }
+#scene canvas { display:block; width:100%; height:100%; }
+main { position:relative; pointer-events:none; box-sizing:border-box; width:min(30vw,400px); min-height:100svh; padding:clamp(72px,15svh,150px) 0 200px var(--page-gutter); }
+h1 { margin:0 0 20px; font:400 clamp(26px,2.1vw,34px)/1.3 var(--font-display-ko); }
+ol { margin:0; padding:0; list-style:none; }
+#tracks button { pointer-events:auto; display:flex; justify-content:space-between; align-items:baseline; gap:16px; box-sizing:border-box; width:100%; min-height:44px; padding:9px 0; border:0; background:none; color:var(--color-muted-text); font:400 17px/1.5 var(--font-display-ko); text-align:left; cursor:pointer; }
+#tracks button[aria-current] { color:var(--color-ink); font-weight:600; }
+#tracks button:focus-visible { outline:2px solid var(--focus-color); outline-offset:4px; }
+#tracks time { font:500 17px/1 var(--font-display); font-variant-numeric:lining-nums tabular-nums; white-space:nowrap; }
+#controls { position:fixed; right:16px; top:16px; display:flex; gap:12px; font:14px var(--font-ui); }
+.bare #controls { display:none; }
+@media (max-aspect-ratio:4/5) {
+  main { width:auto; padding:0 var(--page-gutter) 24px; display:flex; flex-direction:column; justify-content:flex-end; }
+  h1 { margin-bottom:8px; }
+}

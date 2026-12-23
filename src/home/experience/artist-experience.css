@@ -48,7 +48,6 @@
 .stage-artist-sequence[data-artist-experience] .artist-scene {
   clip-path:inset(calc((1 - var(--experience-profile)) * 100%) 0 0);
 }
-.stage-artist-sequence[data-artist-experience] .artist-scene > .section-index { left:56%; }
 .artist-experience-profile {
   position:absolute;
   left:56%;
@@ -101,7 +100,6 @@
     object-position:50% 44%;
   }
   .stage-artist-sequence[data-artist-experience] .artist-hanbok { object-position:50% 32%; }
-  .stage-artist-sequence[data-artist-experience] .artist-scene > .section-index { left:6%; }
   .stage-artist-sequence[data-artist-experience] .artist-copy { left:7%; right:7%; top:59%; }
   .stage-artist-sequence[data-artist-experience] #artist-heading { font-size:35px; }
   .artist-experience-profile { left:7%; right:7%; top:59%; }

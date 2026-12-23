@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process'
 import { mkdir, writeFile, readFile, copyFile } from 'node:fs/promises'
 import { dirname, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { build } from 'vite'
+import { build, createServer } from 'vite'
 import { buildClassic } from './prepare-entry-classic.mjs'
 import { classicBridge } from './entry-classic-server.ts'
 import { buildTargets } from '../config/build.ts'
@@ -31,16 +31,24 @@ const editionRoutes = routes.flatMap(route => ['classic', 'immersive'].map(mode 
 })))
 const authoredRoutes = [...publicPages.map(page => page.path), ...aliasPaths].map((path, index) => ({ id: `public-${index}`, path, lang: 'ko' }))
 const inputs = production ? authoredRoutes : [...routes, ...editionRoutes]
+// Page data imports images and JSON, so Vite rather than plain Node loads it.
+// createServer defaults NODE_ENV to development, which would leak dev tools into the build below.
+process.env.NODE_ENV ??= 'production'
+const loader = await createServer({ configFile: false, root: repository, logLevel: 'error', appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] },
+  server: { middlewareMode: true, watch: null, ws: false, hmr: false } })
+const { staticBody, staticBodyStyle } = await loader.ssrLoadModule('/src/seo/static-body.ts').finally(() => loader.close())
 for (const route of inputs) {
   const html = resolve(inputRoot, route.path === '/' ? 'index.html' : `${route.path.slice(1)}/index.html`)
   await mkdir(dirname(html), { recursive: true })
   const script = relative(dirname(html), entry).replaceAll('\\', '/')
   await writeFile(html, `<!doctype html>
-<html lang="${route.lang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">${metadataHtml(route.path, environment)}</head><body><div id="root"></div><script type="module" src="${script}"></script></body></html>`)
+<html lang="${route.lang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">${metadataHtml(route.path, environment)}${staticBodyStyle}</head><body><div id="root">${staticBody(route.path, target.base)}</div><script type="module" src="${script}"></script></body></html>`)
   input[route.id] = html
 }
+// Shader source ships as written: without this its comments would be downloaded too.
+const shaders = { name: 'shader-comments', enforce: 'pre', transform: (code, id) => /[\\/]shaders\.ts$/.test(id) ? { code: code.replace(/\/\/[^\n`]*/g, ''), map: null } : null }
 // Multi-page build inputs preserve known direct URLs. No copied output or catch-all 200 fallback.
-await build({ configFile: false, mode, root: inputRoot, base: target.base, publicDir: false,
+await build({ configFile: false, mode, root: inputRoot, base: target.base, publicDir: false, plugins: [shaders],
   define: { 'import.meta.env.BASE_URL': JSON.stringify(`${target.base}immersive/`) },
   build: { outDir: output, emptyOutDir: true, rollupOptions: { input } },
 })

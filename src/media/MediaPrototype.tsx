@@ -56,7 +56,7 @@ function FilmFocus({ selection, onClose }: { selection: Selection; onClose: () =
         : { opacity: 0, duration: .2 })
   }
   return <dialog ref={dialog} className="media-focus" aria-labelledby="media-focus-title" onCancel={event => { event.preventDefault(); close() }}>
-    <header className="media-focus-copy"><span>CHO YOUN KYOUNG / FILM</span><button type="button" onClick={close} aria-label="영상 닫기">닫기 <span aria-hidden="true">×</span></button></header>
+    <header className="media-focus-copy"><button type="button" onClick={close} aria-label="영상 닫기">닫기 <span aria-hidden="true">×</span></button></header>
     <div className="media-focus-frame" ref={frame} style={{ '--film-aspect': film.aspect } as CSSProperties}>
       <img src={film.poster} alt=""/>
       {playing ? <iframe title={film.title} src={`https://www.youtube-nocookie.com/embed/${film.youtubeId}?autoplay=1&rel=0`} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/> : <button className="media-play" type="button" onClick={() => {
@@ -93,10 +93,10 @@ export default function MediaPrototype() {
     return () => { media.revert(); renderer.current?.dispose(); renderer.current = null }
   }, [])
   return <article className="media-page">
-    <header className="media-hero"><div><p className="media-eyebrow">CHO YOUN KYOUNG</p><h1>Media<span>.</span></h1></div><p className="media-hero-index">{String(records.videos.length).padStart(2, '0')} FILMS<br/>{String(records.press.length).padStart(2, '0')} PRESS</p></header>
+    <header className="media-hero"><h1>Media</h1></header>
     <section className="media-featured-scroll" aria-labelledby="media-featured-title">
       <div className="media-featured-stage">
-        <div className="media-section-label"><span>01 / FILMS</span><span>{active.year}</span></div>
+        <div className="media-section-label"><span>{active.year}</span></div>
         <div className="media-loom" ref={loom} style={{ '--film-aspect': active.aspect } as CSSProperties}>
           <img className="media-loom-fallback" src={active.poster} alt={`${active.title} 공연 장면`} fetchPriority="high"/>
           <button className="media-featured-open" type="button" aria-label={`${active.title} 영상 보기`} onClick={event => select({ film: active, origin: event.currentTarget })}><span>영상 보기 <span aria-hidden="true">▷</span></span></button>
@@ -111,15 +111,15 @@ export default function MediaPrototype() {
       </div>
     </section>
     <section className="media-special" aria-labelledby="media-special-title">
-      <header className="media-section-heading"><p className="media-eyebrow">02 / ARCHIVE</p><h2 id="media-special-title">Special Archive<span>.</span></h2></header>
+      <header className="media-section-heading"><h2 id="media-special-title">옛 영상</h2></header>
       <div className="media-archive-layout">{archives.map(film => <figure className="media-film" key={film.id}>
         <button type="button" aria-label={`${film.title} 영상 보기`} onClick={event => select({ film, origin: event.currentTarget })} style={{ aspectRatio: film.aspect }}><img src={film.poster} alt={`${film.title} 영상 장면`} loading="lazy"/><span className="media-film-open">영상 보기 <span aria-hidden="true">▷</span></span></button>
-        <figcaption><div className="media-film-meta"><span>SPECIAL ARCHIVE</span><span>{film.year}</span></div><h3>{film.title}</h3><p>{film.subtitle}</p><p className="media-archive-note">{film.description}</p></figcaption>
+        <figcaption><div className="media-film-meta"><span>{film.year}</span></div><h3>{film.title}</h3><p>{film.subtitle}</p></figcaption>
       </figure>)}</div>
     </section>
     <section className="media-press" aria-labelledby="media-press-title">
-      <header className="media-section-heading"><p className="media-eyebrow">03 / IN PRINT</p><h2 id="media-press-title">Press Index<span>.</span></h2></header>
-      <ol>{records.press.map(article => <li key={article.id}><a href={article.url} target="_blank" rel="noopener noreferrer"><time dateTime={article.publishedDate}>{article.publishedDate.slice(0, 4)}</time><span className="media-press-outlet">{article.outlet}</span><span className="media-press-title">{article.title}</span><span className="media-press-read">{article.category === 'LISTING' ? '공연 안내' : '기사 읽기'}<span className="media-sr"> (새 창)</span></span></a></li>)}</ol>
+      <header className="media-section-heading"><h2 id="media-press-title">기사</h2></header>
+      <ol>{records.press.map(article => <li key={article.id}><a href={article.url} target="_blank" rel="noopener noreferrer"><time dateTime={article.publishedDate}>{article.publishedDate.slice(0, 4)}</time><span className="media-press-outlet">{article.outlet}</span><span className="media-press-title">{article.title}<span className="media-sr"> (새 창)</span></span></a></li>)}</ol>
     </section>
     {selection && <FilmFocus selection={selection} onClose={() => select(null)}/>}
   </article>

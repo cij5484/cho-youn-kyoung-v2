@@ -21,7 +21,7 @@ export function useHeroMotion(ref: RefObject<HTMLElement | null>, continuation?:
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
     const fine = matchMedia('(hover: hover) and (pointer: fine)')
     let frame = 0, lastTime = 0, progress = 0, pointerX = 0, pointerY = 0, targetX = 0, targetY = 0
-    let exchangeArmed = false, initialized = false
+    let exchangeArmed = false, initialized = false, parked = false
     const imageReady = () => nextImage.complete && nextImage.naturalWidth > 0
     const set = (key: string, value: number) => {
       const text = value.toFixed(5)
@@ -33,6 +33,10 @@ export function useHeroMotion(ref: RefObject<HTMLElement | null>, continuation?:
     function paint(now: number) {
       frame = 0
       const bounds = scene.getBoundingClientRect()
+      const offscreen = bounds.bottom <= 0 || bounds.top >= innerHeight
+      // Once its final offscreen state is painted, scrolling later scenes must not repaint the hero.
+      if (offscreen && parked) return
+      parked = offscreen
       const reflow = (header?.offsetHeight ?? 0) > 112 && innerWidth < 640
       // Both measurements use the same stable viewport geometry, including Safari toolbar changes.
       const travel = continuation?.timelineTravel?.(scene, stage) ?? scene.offsetHeight - stage.offsetHeight
@@ -44,7 +48,6 @@ export function useHeroMotion(ref: RefObject<HTMLElement | null>, continuation?:
         if (pending) scene.dataset.instrumentFallback = 'true'
       }
       const still = reduced.matches || reflow || scene.dataset.instrumentError === 'true' || scene.dataset.instrumentFallback === 'true'
-      const offscreen = bounds.bottom <= 0 || bounds.top >= innerHeight
       const elapsed = lastTime ? Math.min(48, now - lastTime) : 16.67
       lastTime = now
       if (!initialized) { progress = target; initialized = true }
@@ -83,25 +86,26 @@ export function useHeroMotion(ref: RefObject<HTMLElement | null>, continuation?:
       lastTime = 0
       if (!document.hidden) request()
     }
+    const refresh = () => { parked = false; request() }
     const observer = new MutationObserver(request)
     if (dialog) observer.observe(dialog, { attributes: true, attributeFilter: ['open'] })
-    const resizeObserver = new ResizeObserver(request)
+    const resizeObserver = new ResizeObserver(refresh)
     if (header) resizeObserver.observe(header)
     resizeObserver.observe(stage)
-    for (const img of scene.querySelectorAll('img')) { img.addEventListener('load', request); img.addEventListener('error', request) }
-    window.addEventListener('scroll', request, { passive: true }); window.addEventListener('resize', request)
+    for (const img of scene.querySelectorAll('img')) { img.addEventListener('load', refresh); img.addEventListener('error', refresh) }
+    window.addEventListener('scroll', request, { passive: true }); window.addEventListener('resize', refresh)
     scene.addEventListener('pointermove', move, { passive: true }); scene.addEventListener('pointerleave', leave)
     document.addEventListener('visibilitychange', visibility)
-    reduced.addEventListener('change', request); fine.addEventListener('change', request)
+    reduced.addEventListener('change', refresh); fine.addEventListener('change', request)
     request()
     return () => {
       if (frame) cancelAnimationFrame(frame)
       observer.disconnect(); resizeObserver.disconnect()
-      for (const img of scene.querySelectorAll('img')) { img.removeEventListener('load', request); img.removeEventListener('error', request) }
-      window.removeEventListener('scroll', request); window.removeEventListener('resize', request)
+      for (const img of scene.querySelectorAll('img')) { img.removeEventListener('load', refresh); img.removeEventListener('error', refresh) }
+      window.removeEventListener('scroll', request); window.removeEventListener('resize', refresh)
       scene.removeEventListener('pointermove', move); scene.removeEventListener('pointerleave', leave)
       document.removeEventListener('visibilitychange', visibility)
-      reduced.removeEventListener('change', request); fine.removeEventListener('change', request)
+      reduced.removeEventListener('change', refresh); fine.removeEventListener('change', request)
     }
   }, [ref, continuation])
 }

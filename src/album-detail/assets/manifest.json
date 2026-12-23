@@ -113,13 +113,14 @@
       "file": "jyh-interior-tray.webp",
       "source": "legacy-public:albums/ji-young-hee-ryu-haegeum-sanjo-2026/web/interior-tray.webp",
       "sourceSha256": "e78e0e990937b677dd9045ef4d394188f16378c232fc400c6b03b8c3d2d5c393",
-      "sha256": "04fe79c226f5873974f470d5a040d2d13eb07c132cacf0f04b2a49b22768f2f2",
+      "sha256": "deecdb8cd4b0e659d2490a930b49e73acc4c6bed701a0884356e8edd37d923e6",
       "width": 1500,
       "height": 1334,
-      "bytes": 200694,
+      "bytes": 110406,
       "lifecycle": "provisional",
       "provenance": "official-artwork",
-      "operation": "Full-frame proportional resize, max 1500px, Lanczos, WebP quality 90; no crop or retouch"
+      "operation": "Full-frame proportional resize, max 1500px, Lanczos, WebP quality 90; no crop or retouch",
+      "reencode": "Same pixels; WebP quality 80 from 04fe79c226f5"
     },
     {
       "file": "yeongsan-interior-booklet.webp",
@@ -197,49 +198,53 @@
       "file": "yeongsan-booklet-04.webp",
       "source": "legacy-public:albums/yeongsan-hoesang-2026/viewer/booklet-04.webp",
       "sourceSha256": "303a1fc2684b941deb88c70a72743d1ae5f6897f43892cc12edf5010c6358386",
-      "sha256": "47d3cbfbbeac4a0dc7c79fd823ecaa3fed0fecbd3263282b1268b3bb9da0ff3e",
+      "sha256": "4316f75a204e0c60ac9aab3f8cc12ec347ccb70c4c76e149baa154505a480513",
       "width": 1500,
       "height": 1385,
-      "bytes": 473672,
+      "bytes": 374596,
       "lifecycle": "provisional",
       "provenance": "official-artwork",
-      "operation": "Full-frame proportional resize, max 1500px, Lanczos, WebP quality 90; no crop or retouch"
+      "operation": "Full-frame proportional resize, max 1500px, Lanczos, WebP quality 90; no crop or retouch",
+      "reencode": "Same pixels; WebP quality 86 from 47d3cbfbbeac"
     },
     {
       "file": "yeongsan-booklet-05.webp",
       "source": "legacy-public:albums/yeongsan-hoesang-2026/viewer/booklet-05.webp",
       "sourceSha256": "5e904f49ec821ce2aa9c5793d7765e78978db7c8ff898e13dac9fcf128d68a2d",
-      "sha256": "9596242e0ac381bff969a57373ca75bad2fe248b5683e7f88046ececa172f50a",
+      "sha256": "534f7d92fa48ea14b63519d8972c70cf0bf48589c138bec43ec6ffc00ef3311b",
       "width": 1500,
       "height": 1386,
-      "bytes": 433986,
+      "bytes": 345392,
       "lifecycle": "provisional",
       "provenance": "official-artwork",
-      "operation": "Full-frame proportional resize, max 1500px, Lanczos, WebP quality 90; no crop or retouch"
+      "operation": "Full-frame proportional resize, max 1500px, Lanczos, WebP quality 90; no crop or retouch",
+      "reencode": "Same pixels; WebP quality 86 from 9596242e0ac3"
     },
     {
       "file": "yeongsan-booklet-06.webp",
       "source": "legacy-public:albums/yeongsan-hoesang-2026/viewer/booklet-06.webp",
       "sourceSha256": "f8a021bad41aad3dd26203c3aad51493db058fc7c900c7365303199a81e420c0",
-      "sha256": "414fce54fafc698d5b2f1c294a707996595636545679141d9df4fce374e7285a",
+      "sha256": "5aaed791c804321f63f94caca111a19d0193ccad775c7e744a1f97b3776adcb8",
       "width": 1500,
       "height": 1385,
-      "bytes": 392258,
+      "bytes": 308950,
       "lifecycle": "provisional",
       "provenance": "official-artwork",
-      "operation": "Full-frame proportional resize, max 1500px, Lanczos, WebP quality 90; no crop or retouch"
+      "operation": "Full-frame proportional resize, max 1500px, Lanczos, WebP quality 90; no crop or retouch",
+      "reencode": "Same pixels; WebP quality 86 from 414fce54fafc"
     },
     {
       "file": "yeongsan-booklet-07.webp",
       "source": "legacy-public:albums/yeongsan-hoesang-2026/viewer/booklet-07.webp",
       "sourceSha256": "099c5a6bdb9c3345cac98374723d723505dd325524bd202247bbfc674fa4111a",
-      "sha256": "4442954fe4e33163f1f0a8142f38fd2b1728ae10b3c70c524c0433bd91708fe3",
+      "sha256": "c2e07e7574dfe98fb429b2d848fdbb7c5b13f986667e05366fe1bf010d86071d",
       "width": 1500,
       "height": 1386,
-      "bytes": 202456,
+      "bytes": 106566,
       "lifecycle": "provisional",
       "provenance": "official-artwork",
-      "operation": "Full-frame proportional resize, max 1500px, Lanczos, WebP quality 90; no crop or retouch"
+      "operation": "Full-frame proportional resize, max 1500px, Lanczos, WebP quality 90; no crop or retouch",
+      "reencode": "Same pixels; WebP quality 80 from 4442954fe4e3"
     },
     {
       "file": "yeongsan-booklet-08.webp",
@@ -257,13 +262,14 @@
       "file": "yeongsan-booklet-09.webp",
       "source": "legacy-public:albums/yeongsan-hoesang-2026/viewer/booklet-09.webp",
       "sourceSha256": "c73a5f70e893a50e506626b8e30e294c0995bab9428312ab7d6c166293a9df0d",
-      "sha256": "71e1fbd3716451e981b8be420f4f5bfaf158156f709a54ab37941f8d86091ce8",
+      "sha256": "19fba0f172719be16818bda659e0b3c2563598c2f1ab2c1f762447b201b75336",
       "width": 1500,
       "height": 1386,
-      "bytes": 237810,
+      "bytes": 133384,
       "lifecycle": "provisional",
       "provenance": "official-artwork",
-      "operation": "Full-frame proportional resize, max 1500px, Lanczos, WebP quality 90; no crop or retouch"
+      "operation": "Full-frame proportional resize, max 1500px, Lanczos, WebP quality 90; no crop or retouch",
+      "reencode": "Same pixels; WebP quality 80 from 71e1fbd37164"
     },
     {
       "file": "yeongsan-booklet-10.webp",
@@ -305,13 +311,14 @@
       "file": "pyeongjo-interior-tray.webp",
       "source": "legacy-public:albums/pyeongjo-hoesang-2026/web/interior-tray.webp",
       "sourceSha256": "34864f7ad56452bb4786fe8f7cc06a06bf5e56cc36a91ad841ec48016a6993e3",
-      "sha256": "3bc9e4b7f40dee8ac521ae0072dc966adcf14e2d8b93995d32c69fcea41d04e3",
+      "sha256": "002216fc9f8377ffc5d92ae7c0a6d97ff65169d6d6d7fd26815bb210a2522e84",
       "width": 1500,
       "height": 1331,
-      "bytes": 169440,
+      "bytes": 80624,
       "lifecycle": "provisional",
       "provenance": "official-artwork",
-      "operation": "Full-frame proportional resize, max 1500px, Lanczos, WebP quality 90; no crop or retouch"
+      "operation": "Full-frame proportional resize, max 1500px, Lanczos, WebP quality 90; no crop or retouch",
+      "reencode": "Same pixels; WebP quality 80 from 3bc9e4b7f40d"
     },
     {
       "file": "pyeongjo-cd-label.webp",
@@ -329,61 +336,66 @@
       "file": "pyeongjo-booklet-01.webp",
       "source": "legacy-public:albums/pyeongjo-hoesang-2026/viewer/booklet-01.webp",
       "sourceSha256": "3377f004a1a04504436acf6419bd74a8a5dbfb3a23dfbeb897e34594964c2fd2",
-      "sha256": "c90a6cb9346d2cd39b1d9e1db3799301d8f60792ded373e619f82a7609b89f64",
+      "sha256": "543e1bbdffb150ea278ce17d2f7365c39ac723a6cb5e6f81535f2314c34be141",
       "width": 1500,
       "height": 1386,
-      "bytes": 329326,
+      "bytes": 256950,
       "lifecycle": "provisional",
       "provenance": "official-artwork",
-      "operation": "Full-frame proportional resize, max 1500px, Lanczos, WebP quality 90; no crop or retouch"
+      "operation": "Full-frame proportional resize, max 1500px, Lanczos, WebP quality 90; no crop or retouch",
+      "reencode": "Same pixels; WebP quality 86 from c90a6cb9346d"
     },
     {
       "file": "pyeongjo-booklet-02.webp",
       "source": "legacy-public:albums/pyeongjo-hoesang-2026/viewer/booklet-02.webp",
       "sourceSha256": "5e34faac3cc60f721a16c9a1706adc291422c73f3c93c48523a5d655a63d8eb9",
-      "sha256": "7b8f1139d10acd3554f28b10a0656ef2ece7905f1086f21623779b4836615632",
+      "sha256": "593f0c7b0e7d65cc7fbb5082d760e82c2d87b31a23d6bdc32c45a43cc7896375",
       "width": 1500,
       "height": 1385,
-      "bytes": 229408,
+      "bytes": 118786,
       "lifecycle": "provisional",
       "provenance": "official-artwork",
-      "operation": "Full-frame proportional resize, max 1500px, Lanczos, WebP quality 90; no crop or retouch"
+      "operation": "Full-frame proportional resize, max 1500px, Lanczos, WebP quality 90; no crop or retouch",
+      "reencode": "Same pixels; WebP quality 80 from 7b8f1139d10a"
     },
     {
       "file": "pyeongjo-booklet-03.webp",
       "source": "legacy-public:albums/pyeongjo-hoesang-2026/viewer/booklet-03.webp",
       "sourceSha256": "37c0fd0e6a91f2ba6983fc58d842ac20a69aa8027be91db20901d07042330251",
-      "sha256": "d5386d78fc553ffcc437d27707ade14f1dddbd65866c54595c91403a9786b672",
+      "sha256": "5a9e3c01f060e8de67be3496b5febe4c40f7840cf91155deeece3f1da27cd79c",
       "width": 1500,
       "height": 1386,
-      "bytes": 250058,
+      "bytes": 152306,
       "lifecycle": "provisional",
       "provenance": "official-artwork",
-      "operation": "Full-frame proportional resize, max 1500px, Lanczos, WebP quality 90; no crop or retouch"
+      "operation": "Full-frame proportional resize, max 1500px, Lanczos, WebP quality 90; no crop or retouch",
+      "reencode": "Same pixels; WebP quality 80 from d5386d78fc55"
     },
     {
       "file": "pyeongjo-booklet-04.webp",
       "source": "legacy-public:albums/pyeongjo-hoesang-2026/viewer/booklet-04.webp",
       "sourceSha256": "6839cc0eec8e73789bbe84e9efc5bf66ed558623a2a7eea6f8858b5012a878ea",
-      "sha256": "9ccd429809f9ee898681b6419b38e8b34bf4c70bc20d6ea6faca4415d37e17ef",
+      "sha256": "da7edd1ce8a7bb1d8f2a7cc68f12fb2787dd00e57be55448caf814b0f48eee0e",
       "width": 1500,
       "height": 1385,
-      "bytes": 208648,
+      "bytes": 115512,
       "lifecycle": "provisional",
       "provenance": "official-artwork",
-      "operation": "Full-frame proportional resize, max 1500px, Lanczos, WebP quality 90; no crop or retouch"
+      "operation": "Full-frame proportional resize, max 1500px, Lanczos, WebP quality 90; no crop or retouch",
+      "reencode": "Same pixels; WebP quality 80 from 9ccd429809f9"
     },
     {
       "file": "pyeongjo-booklet-05.webp",
       "source": "legacy-public:albums/pyeongjo-hoesang-2026/viewer/booklet-05.webp",
       "sourceSha256": "8509857abd7bd411e4a48fe19785b1726755d1f02873e19184f37c485f54fa0e",
-      "sha256": "68ab566b788e3bc728bf60646c0d3b15bb7ac0e5930ec1076b270b17581e4d75",
+      "sha256": "0a4331e870816a55b80a351b5962a517ba2201e59547f53aaf19e1d12b81a915",
       "width": 1500,
       "height": 1386,
-      "bytes": 263004,
+      "bytes": 145518,
       "lifecycle": "provisional",
       "provenance": "official-artwork",
-      "operation": "Full-frame proportional resize, max 1500px, Lanczos, WebP quality 90; no crop or retouch"
+      "operation": "Full-frame proportional resize, max 1500px, Lanczos, WebP quality 90; no crop or retouch",
+      "reencode": "Same pixels; WebP quality 80 from 68ab566b788e"
     },
     {
       "file": "pyeongjo-booklet-06.webp",
@@ -413,25 +425,27 @@
       "file": "pyeongjo-booklet-08.webp",
       "source": "legacy-public:albums/pyeongjo-hoesang-2026/viewer/booklet-08.webp",
       "sourceSha256": "83a9df3972981538c2999ba064f48750538671fae6f432eebecfc974861a1cee",
-      "sha256": "d3af491883b7718de4df9fc6d3493876bcea306c84032846b1b2e312219fd233",
+      "sha256": "533f5fb7c66cae439720b452a81125b18921ab0bcd6a017c9398c66ad317f3ef",
       "width": 1500,
       "height": 1385,
-      "bytes": 224538,
+      "bytes": 121140,
       "lifecycle": "provisional",
       "provenance": "official-artwork",
-      "operation": "Full-frame proportional resize, max 1500px, Lanczos, WebP quality 90; no crop or retouch"
+      "operation": "Full-frame proportional resize, max 1500px, Lanczos, WebP quality 90; no crop or retouch",
+      "reencode": "Same pixels; WebP quality 80 from d3af491883b7"
     },
     {
       "file": "pyeongjo-booklet-09.webp",
       "source": "legacy-public:albums/pyeongjo-hoesang-2026/viewer/booklet-09.webp",
       "sourceSha256": "b46f8eccf4e42c1346d63783155ecc31daa3eb6ac4a86a5ea296f5376c621e25",
-      "sha256": "f64052ce63cd1260f53419761814ba15a9f8d4fb1fdbcc38a7002fa99b1c59b3",
+      "sha256": "a3e1ca0ac5dad795e41f4e8fdb1286b5a62d0ce70df92fc5ea48bb9595d8930f",
       "width": 1500,
       "height": 1386,
-      "bytes": 214100,
+      "bytes": 110854,
       "lifecycle": "provisional",
       "provenance": "official-artwork",
-      "operation": "Full-frame proportional resize, max 1500px, Lanczos, WebP quality 90; no crop or retouch"
+      "operation": "Full-frame proportional resize, max 1500px, Lanczos, WebP quality 90; no crop or retouch",
+      "reencode": "Same pixels; WebP quality 80 from f64052ce63cd"
     },
     {
       "file": "pyeongjo-booklet-10.webp",
@@ -497,13 +511,14 @@
       "file": "hanbeomsu-booklet-02.webp",
       "source": "legacy-public:albums/han-beom-su-haegeum-sanjo-2020/viewer/display/booklet-02.webp",
       "sourceSha256": "715441d75989f4a6f9df1de7b40d37999dc3d437321a3808758ec9561d92f556",
-      "sha256": "4f5782b2d7d94a6d19d6db5397689a34d1de369a33e8763263a201f1683787aa",
+      "sha256": "393a28dca0606020e76befab429667ebb7ddde4f6db48ec7df1aa800e53abec0",
       "width": 1500,
       "height": 1328,
-      "bytes": 161554,
+      "bytes": 25070,
       "lifecycle": "provisional",
       "provenance": "official-artwork",
-      "operation": "Full-frame proportional resize, max 1500px, Lanczos, WebP quality 90; no crop or retouch"
+      "operation": "Full-frame proportional resize, max 1500px, Lanczos, WebP quality 90; no crop or retouch",
+      "reencode": "Same pixels; WebP quality 80 from 4f5782b2d7d9"
     },
     {
       "file": "hanbeomsu-booklet-03.webp",
@@ -557,13 +572,14 @@
       "file": "hanbeomsu-booklet-07.webp",
       "source": "legacy-public:albums/han-beom-su-haegeum-sanjo-2020/viewer/display/booklet-07.webp",
       "sourceSha256": "aad7e3a1b1e12d0e98354c0b3e95a4efdecbb0a5429230b429d9bc9837ccff55",
-      "sha256": "8a33ea719459872443216a8b18918202bbd01196899cd30c726efe4afd2d0d31",
+      "sha256": "3d870a424b6ec53e4718e54895e3e608d6d0ca471ad6bcda7e61347393e9ab3f",
       "width": 1500,
       "height": 1328,
-      "bytes": 250234,
+      "bytes": 182870,
       "lifecycle": "provisional",
       "provenance": "official-artwork",
-      "operation": "Full-frame proportional resize, max 1500px, Lanczos, WebP quality 90; no crop or retouch"
+      "operation": "Full-frame proportional resize, max 1500px, Lanczos, WebP quality 90; no crop or retouch",
+      "reencode": "Same pixels; WebP quality 86 from 8a33ea719459"
     },
     {
       "file": "hanbeomsu-booklet-08.webp",
@@ -605,13 +621,14 @@
       "file": "hanbeomsu-booklet-11.webp",
       "source": "legacy-public:albums/han-beom-su-haegeum-sanjo-2020/viewer/display/booklet-11.webp",
       "sourceSha256": "fda8da320d2c831e6134fc8b7b543f63c1125109bf268dd0a5fd560f77a450af",
-      "sha256": "ed508c8bb9af3652cb5bb956dc009369a4b3d38ae072d6c12bf045d2bd00f6e2",
+      "sha256": "5bbe35f35b4666e225a70218d780860ff963ef18cf02c573e916b293ad05dbd4",
       "width": 1500,
       "height": 1328,
-      "bytes": 221618,
+      "bytes": 165026,
       "lifecycle": "provisional",
       "provenance": "official-artwork",
-      "operation": "Full-frame proportional resize, max 1500px, Lanczos, WebP quality 90; no crop or retouch"
+      "operation": "Full-frame proportional resize, max 1500px, Lanczos, WebP quality 90; no crop or retouch",
+      "reencode": "Same pixels; WebP quality 86 from ed508c8bb9af"
     },
     {
       "file": "cd-tray-prototype.glb",

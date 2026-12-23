@@ -72,6 +72,8 @@ async function play(album: AlbumExhibit, index: number) {
 }
 export const globalPlayback = {
   mount, subscribe, snapshot, play,
+  /** The recording's own clock. The snapshot only follows it a few times a second. */
+  now: () => media?.currentTime ?? 0,
   toggle() { if (state.album) void play(state.album, state.index) },
   next() { if (state.album) void play(state.album, (state.index + 1) % state.album.tracks.length) },
   previous() { if (state.album) void play(state.album, (state.index - 1 + state.album.tracks.length) % state.album.tracks.length) },

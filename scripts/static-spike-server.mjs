@@ -43,7 +43,17 @@ const server = createServer(async (request, response) => {
       file = resolve(file, 'index.html')
     }
     const content = await readFile(file)
-    response.writeHead(200, { 'Content-Type': mimeTypes[extname(file)] ?? 'application/octet-stream' })
+    const headers = { 'Content-Type': mimeTypes[extname(file)] ?? 'application/octet-stream', 'Accept-Ranges': 'bytes' }
+    // Without this a recording can only be played from its start: the browser asks for the part it was moved to.
+    const [, first, last] = /^bytes=(\d*)-(\d*)$/.exec(request.headers.range ?? '') ?? []
+    if (first || last) {
+      const from = first ? Number(first) : Math.max(0, content.length - Number(last)), to = first && last ? Math.min(Number(last), content.length - 1) : content.length - 1
+      if (from > to) { response.writeHead(416, { 'Content-Range': `bytes */${content.length}` }); response.end(); return }
+      response.writeHead(206, { ...headers, 'Content-Range': `bytes ${from}-${to}/${content.length}`, 'Content-Length': to - from + 1 })
+      response.end(request.method === 'HEAD' ? undefined : content.subarray(from, to + 1))
+      return
+    }
+    response.writeHead(200, headers)
     response.end(request.method === 'HEAD' ? undefined : content)
   } catch (error) {
     fail(error instanceof URIError ? 400 : 404)

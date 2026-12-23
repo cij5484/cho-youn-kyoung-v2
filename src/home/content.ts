@@ -12,7 +12,7 @@ import pyeongjoSpine from './assets/pyeongjo-spine.webp'
 import recitalPoster from './assets/pulgo-yeokda-poster.webp'
 import hanbok from './assets/artist-portrait-hanbok.webp'
 import sanjoPoster from './assets/sanjo-poster.webp'
-import portrait from './assets/artist-portrait.jpg'
+import portrait from './assets/artist-portrait-1800.webp'
 
 // HOME selection projections reuse V2 identity/language/asset contracts. They do not publish archive records.
 // Source facts: retained legacy data/albums.ts, data/performances.ts, data/profile.ts; asset hashes in assets/manifest.json.
@@ -34,7 +34,7 @@ export const homeAssets:AssetRecord[]=[
   {id:'asset:home-recital',kind:'image',lifecycle:'provisional',masterRef:'legacy-public:haegeum-jeongak-2026-09-22/poster',runtime:{url:recitalPoster,mimeType:'image/webp',width:1555,height:2200}},
   {id:'asset:home-hanbok',kind:'image',lifecycle:'provisional',masterRef:'user-supplied:portrait-hanbok-20260908',runtime:{url:hanbok,mimeType:'image/webp',width:1022,height:1536}},
   {id:'asset:home-sanjo',kind:'image',lifecycle:'provisional',masterRef:'legacy-public:sanjo-gil-2026-08-16/poster',runtime:{url:sanjoPoster,mimeType:'image/webp',width:1440,height:2036}},
-  {id:'asset:home-portrait',kind:'image',lifecycle:'provisional',masterRef:'legacy-public:artist/profile/portrait',runtime:{url:portrait,mimeType:'image/jpeg',width:1800,height:2700}},
+  {id:'asset:home-portrait',kind:'image',lifecycle:'provisional',masterRef:'legacy-public:artist/profile/portrait',runtime:{url:portrait,mimeType:'image/webp',width:1800,height:2700}},
 ]
 export function homeImage(use:ImageUse){
   const asset=homeAssets.find(a=>a.id===use.asset.id)

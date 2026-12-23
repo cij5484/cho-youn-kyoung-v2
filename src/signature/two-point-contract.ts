@@ -24,13 +24,8 @@ export const twoPointContract = {
   accessibility: {
     decorative: true, ariaHidden: true, interceptsInput: false,
     reducedMotion: 'two stable markers; no paths, trails, pulse or ambient clock',
-    visibility: 'retain both identities through the final visible page; suspend while hidden or outside the page',
+    visibility: 'pages without their own pair show both points inside the player bar only; suspend while hidden',
   },
 } as const
 
 export type SignaturePointId = typeof twoPointContract.order[number]
-
-/** Continuous target following; callers retain positions when changing page phases. */
-export function signatureEase(current: number, target: number, seconds: number, response: number) {
-  return current + (target - current) * (1 - Math.exp(-response * Math.max(0, Math.min(.1, seconds))))
-}

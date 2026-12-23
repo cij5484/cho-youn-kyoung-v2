@@ -147,11 +147,12 @@
     "source": "legacy-public:performances/haegeum-2026-08-02/viewer/leaflet-outer.webp",
     "width": 3000,
     "height": 1402,
-    "bytes": 442416,
+    "bytes": 309946,
     "sourceSha256": "7e9f5a5c0492b4096ad58c199b017ca0de25b3946e8d9407c7385c0973a21a0e",
-    "sha256": "b85a3546e268ee7dafea5c41c843c4a33a8436007450be263cab4297da7666b1",
+    "sha256": "a3a121e0f49db65baa31d7a852d2712120a76b8004a013c204a7116411f88cae",
     "provenance": "official printed artwork; full frame WebP optimization; no crop or retouch",
-    "lifecycle": "provisional"
+    "lifecycle": "provisional",
+    "reencode": "Same pixels; WebP quality 80 from b85a3546e268"
   },
   {
     "file": "assets/recital-inner.webp",
@@ -162,6 +163,72 @@
     "sourceSha256": "8f1a2c8f31c692572e116250645cb1fa7d0082a0ac6f40c8591bf1d0bbb2d35b",
     "sha256": "2d4c05d937a2df124551dec6dbd6750632ec525fd5dd38d71b894fe827d545e6",
     "provenance": "official printed artwork; full frame WebP optimization; no crop or retouch",
+    "lifecycle": "provisional"
+  },
+  {
+    "file": "assets/leaflet-outer-1200.webp",
+    "source": "performance-runtime:leaflet-outer.webp",
+    "width": 1200,
+    "height": 426,
+    "bytes": 105118,
+    "sourceSha256": "3d38b49b4c247d5d9ad6bd8f0a7735fe512cc08ee60e8014a4beaef2dfa4e9cd",
+    "sha256": "203b53b2766fe7555c2e67a0235aff7796101fe93b044e44bc655fe370ffccd6",
+    "provenance": "official printed artwork; full-frame Lanczos preview, WebP quality 84; no crop or retouch",
+    "lifecycle": "provisional"
+  },
+  {
+    "file": "assets/leaflet-inner-1200.webp",
+    "source": "performance-runtime:leaflet-inner.webp",
+    "width": 1200,
+    "height": 426,
+    "bytes": 107344,
+    "sourceSha256": "176ebad76e163e055c878691038448dae2d1bdd359c48d549312146a8a4758f2",
+    "sha256": "6d1f62b3b8eceafe4a44e70eb2955ebd03f2b877b596195b8bc2bebae8f3b37e",
+    "provenance": "official printed artwork; full-frame Lanczos preview, WebP quality 84; no crop or retouch",
+    "lifecycle": "provisional"
+  },
+  {
+    "file": "assets/sanjo-outer-1200.webp",
+    "source": "performance-runtime:sanjo-outer.webp",
+    "width": 1200,
+    "height": 561,
+    "bytes": 100762,
+    "sourceSha256": "5dbd748feb0947b131e62ebec42cbd4eb484de3bf0d62ba6a898ff4bafe8b513",
+    "sha256": "9a8f51669195017d6982307965b545cd8e5406ff2889a96f210468418d8f7777",
+    "provenance": "official printed artwork; full-frame Lanczos preview, WebP quality 84; no crop or retouch",
+    "lifecycle": "provisional"
+  },
+  {
+    "file": "assets/sanjo-inner-1200.webp",
+    "source": "performance-runtime:sanjo-inner.webp",
+    "width": 1200,
+    "height": 561,
+    "bytes": 157632,
+    "sourceSha256": "13bf53035157007831a686c2e1e260b4d62255f8738b38644badc04de5f383e0",
+    "sha256": "55337188a7280140dbf61392889c4aeb8e59b167f256d18eb72899097f517a6b",
+    "provenance": "official printed artwork; full-frame Lanczos preview, WebP quality 84; no crop or retouch",
+    "lifecycle": "provisional"
+  },
+  {
+    "file": "assets/recital-outer-1200.webp",
+    "source": "performance-runtime:recital-outer.webp",
+    "width": 1200,
+    "height": 561,
+    "bytes": 85334,
+    "sourceSha256": "a3a121e0f49db65baa31d7a852d2712120a76b8004a013c204a7116411f88cae",
+    "sha256": "e921c49af64c69e0da7674d9243d71b4cdfade7b63c39af40782eb0b735c797f",
+    "provenance": "official printed artwork; full-frame Lanczos preview, WebP quality 84; no crop or retouch",
+    "lifecycle": "provisional"
+  },
+  {
+    "file": "assets/recital-inner-1200.webp",
+    "source": "performance-runtime:recital-inner.webp",
+    "width": 1200,
+    "height": 561,
+    "bytes": 49262,
+    "sourceSha256": "2d4c05d937a2df124551dec6dbd6750632ec525fd5dd38d71b894fe827d545e6",
+    "sha256": "909cc6b0d699bf2a2f1cfc775620874d7cee8cf7f57affeedc82f2d4ded16765",
+    "provenance": "official printed artwork; full-frame Lanczos preview, WebP quality 84; no crop or retouch",
     "lifecycle": "provisional"
   }
 ]

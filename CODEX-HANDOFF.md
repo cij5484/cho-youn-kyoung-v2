@@ -104,6 +104,7 @@ pause behind the focused photo, and use stable markers for reduced motion. HOME 
 **Editorial page signature — 2026-09-12:** MEDIA, ABOUT and CONTACT reuse `AlbumSignaturePair` with
 quiet margin paths and reduced opacity. Both colors and the shared tapered tails remain; dialogs hide the pair,
 reduced motion uses static markers, and the existing audio handoff owns playback. HOME/WORKS/album paths are unchanged.
+*Superseded 2026-12-23: both signature pairs were removed from every subpage; see the strings/landscape pass below.*
 
 **Phase 2A confirmed bug fixes — LOCAL, 2026-09-12:** HOME performance links now use the existing V2 base-aware
 helper. Unimplemented Immersive EN sections are unavailable in navigation and direct links show a KO fallback,
@@ -656,6 +657,77 @@ Use the user's requested report fields; otherwise report:
 Then STOP and wait for explicit user approval. See Master §43 and [bounded task catalog](docs/redesign/review/IMPLEMENTATION-TASK-PROTOCOL.md).
 
 # 26. CURRENT HANDOFF STATE
+
+## Current Foundation pass — 2026-12-23 / IMPLEMENTED + VERIFIED LOCALLY, NOT QUALITY APPROVED
+
+User approved Stage 1 (mobile speed, past recitals, text size, image weight, readable HTML, header overlap) while
+keeping the present design. Baseline main `0d6502f`, branch `claude/stage1-foundation`. **No commit/PR/deploy yet.**
+HOME 04 JSX/CSS/choreography untouched, so its labels below 12px and its full-size covers remain.
+
+- Speed: the hero stops repainting once it is offscreen; the Haegeum scene writes text only when it changes.
+  Phone-size Chrome with 4x CPU slowdown, two alternating runs: later-HOME frame p50 67 → 34ms, hero 56 → 37ms.
+- Images: 28 WebP files re-encoded at the same pixels, a WebP artist portrait and 1200px leaflet previews. Frozen
+  evidence images unchanged. Whole mobile page: HOME 6.2 → 4.6MB, 풀고 엮다 4.6 → 2.6MB, 평조회상 5.0 → 4.0MB.
+- Dates: `src/content/event-day.ts` moves a recital to the past after its own Korean day.
+- Wording: section numbers, English mini-labels, slogans and usage hints removed outside HOME 04 at the user's
+  request; the rule and what stays are in the [Revision Log](docs/redesign/review/PLANNING-REVISION-LOG.md).
+- Header, readable HTML: owners are [Navigation](docs/redesign/review/EDITORIAL-NAVIGATION-PROTOTYPE.md) and
+  [SEO](docs/redesign/review/PRODUCTION-SEO-DOMAIN-READINESS.md).
+- Checks: type, lint, production/root builds and Fast contracts pass; Chromium navigation 26, hero 22, Haegeum 16 pass.
+  Failing identically on `0d6502f`: six `works-experience` and one `works-efficiency` test (old expectations), and HOME
+  browser specs that still open `/` although HOME moved to `/immersive/`. The sitemap file-list test fails only on
+  Windows path separators. WebKit hero/navigation and Chromium SOUND have the same pre-existing failures before and after;
+  WebKit Haegeum 16 pass. Not run: WebKit HOME, Full gate, physical phones.
+- Next at that time: three.js direction sketches for the user's choice. Continued in the pass below.
+
+## Current Strings and Landscape pass, stages 1–3 — 2026-12-23 / IMPLEMENTED LOCALLY, ENTRY AND LISTEN RESTORED, ALBUM LANDSCAPES WAITING FOR THE USER'S REVIEW
+
+The user chose both three.js directions and approved the [design](docs/redesign/review/STRINGS-LANDSCAPE-DESIGN.md);
+the [plan](docs/redesign/review/STRINGS-LANDSCAPE-PLAN.md) owns scope. **No commit/PR/deploy.** HOME 04 is untouched.
+
+- Two silk strings and the bow hair (`src/strings`, `npm run dev:strings`) and an ink landscape for all 29 tracks
+  (`src/landscape`, `npm run dev:landscape`) began as Labs; only the landscape is now on a page.
+  Landscape shapes come from the stored analysis of each recording. Its brush and paper images are generated and provisional.
+- `src/gl/stage.ts` is the shared canvas: asleep when hidden or still, lower resolution while a slow device moves, sharp
+  again after a pause, a fallback state without WebGL.
+- Subpages: the red and blue lines are gone from WORKS, album, performance, MEDIA, ABOUT and CONTACT. ABOUT shows its
+  biography without a click. CONTACT leads with the e-mail address. ABOUT's gallery ribbons stay until the user decides.
+- The bow order in `src/strings/bowing.ts` is estimated from the recording. The artist has not confirmed it.
+- Checks: type, lint, Fast contracts with the new `test:scenes`, root and production builds pass; Chromium and WebKit
+  production-works 4, navigation 26 and sound 90 pass. The same 8 unit and 7 interaction-browser tests fail as before this
+  pass. A separate code review led to fixes for resize flashes, undefined shader maths, missing images and sharpness stepping.
+  Not run: Full gate, physical phones.
+- Stage 2, asked for by the user after seeing stage 1 (Labs only, silent stand-in clocks). Strings: `playState` in
+  `src/strings/response.ts` turns a moment of the excerpt's stored analysis into loudness, string and bow; crossing or tapping
+  a string plucks it; bow turns shed a little rosin. Landscape: `follow(clock)` lets the land pass with the music, and
+  `src/landscape/scrub.ts` pulls it sideways for a started track only, leaving vertical scrolling to the page.
+- Measured on this computer: 60 frames a second at 1440×900 and at 390×844 with the CPU slowed four times (one frame lost
+  once on the entry strings); landscape GPU about 1 ms, strings 3–4 ms with the card idling. No drawing at rest or off
+  screen; eight open/close rounds keep memory level; both scenes render in WebKit. Compressed code: strings 10.7 KB,
+  landscape 12.5 KB against 12 KB, because shader comments shipped too (stripped in the build since stage 3).
+- A separate review of stage 2 found ten faults, all fixed and replayed in a browser. `StageScene.wake()` is new: the stage
+  says when a scene is seen again. A pull now needs a held button and starts from the land as shown.
+- Wording pass, asked for by the user (fewer explanations, nothing said twice). ABOUT: one sentence, then the CV; the
+  milestones list is gone because recitals and albums hold the same entries. CONTACT: heading, address, copy, Instagram. MEDIA: no
+  "기사 읽기" on every line. Albums: the booklet heads its own section instead of the title a second time. Performances:
+  "해설" and "곡목" are named once. WORKS: no caption repeating the lit row. An outside review by Gemini was weighed, not followed
+  throughout: `AI-GENERATED VISUAL STUDY` stays because generated pictures must be named. HOME 04 wording is untouched.
+- Stage 3, asked for by the user, connected the scenes to the pages. **After seeing it the user preferred the earlier entry chooser and HOME
+  LISTEN, so both are restored** (`src/entry`, `src/sound`, `src/interaction-prototype`, their comparisons and tests); only the shorter wording
+  differs from the live site. Do not propose the strings for these two screens again unless the user asks. `src/strings` remains as a Lab only.
+- **Album tracks** (`src/album-detail/album-land.ts`): the land replaces the dark ground and large CD. It moves with the recording, and the
+  playing track can be pulled sideways. Its standing pictures come from the scene (`scripts/capture-scene-stills.mjs`); compressed code 11.4 KB.
+  Measured with the CPU slowed four times at 390×844: 60 frames a second while playing, nothing drawn at rest or while another album plays.
+- Checks of that state: types and ESLint clean; unit sound 21, interaction 17, scenes 18, experience 20, navigation 10, content 21, SEO 10,
+  locale 8 pass; works 11 pass and the same 6 fail as before this work; browser interaction 13 and sound 45 pass.
+  Not run: Full gate, physical phones.
+- **Painted scrolls for the album tracks — IN PROGRESS, continued in a cloud session from 2026-12-23.** After seeing the first landscapes the
+  user asked for real Korean ink painting instead of shader mountains, a different picture for every piece, and an ink-black line with
+  the marks of a brush instead of the violet one. The movement itself was liked and stays. While it was being made the user rejected
+  a wall of thin pointed rocks and overlapping mountains: keep peaks broad, and let nothing lie over another (`tangled` in `compose.ts`).
+  `src/landscape/scenes.ts` holds the 29 pictures: sanjo after Kim Hong-do and Jeong Seon, 영산회상 after 고산구곡, 평조회상 after 소상팔경.
+  The painted parts are generated (Codex CLI) and stay marked provisional; `scripts/ink` keeps the sheets, cuts them and packs one sheet per album.
+- Next: STOP for the user's view of the album landscapes. Publishing needs the user's separate word.
 
 ## Current A Atmospheric Depth refinement — 2026-09-09 / LOCAL ONLY
 

@@ -1,0 +1,58 @@
+[
+  {
+    "file": "hanji.webp",
+    "source": "generated:hanji.png",
+    "sourceSha256": "b2e06e10d60179a93224f7081d91ee83122aae35626af330ee76e33e2bbbd2d8",
+    "sha256": "1e2a64f3e4756522fcf35ef2a60b16315ee486dff954b15b9c0559d4c32c4c81",
+    "width": 768,
+    "height": 768,
+    "bytes": 111986,
+    "lifecycle": "provisional",
+    "provenance": "generated-image (Codex CLI); not a scan or photograph of real brushwork or paper",
+    "processing": "Fibres only: colour, broad shading, specks and three quarters of the laid lines removed; edges blended so that it repeats; reduced to 768 px across its repeat; WebP quality 45"
+  },
+  {
+    "file": "ink-hanbeomsu.webp",
+    "source": "generated:scripts/ink/sheets",
+    "sha256": "603f76df6c0c971dc8778d70c874bdc22e15a02066810824b6e0d32bc45cd6b5",
+    "width": 2048,
+    "height": 2048,
+    "bytes": 346358,
+    "lifecycle": "provisional",
+    "provenance": "generated-image (Codex CLI); not a scan or photograph of a real painting",
+    "processing": "Painted parts cut out with scripts/ink/cut.py and laid on one sheet with scripts/ink/pack.py; WebP quality 62"
+  },
+  {
+    "file": "ink-jiyounghee.webp",
+    "source": "generated:scripts/ink/sheets",
+    "sha256": "72432fbbd2d7d3409a4f3cfc3b95d2f9a3b46dbc0f87cad344ba14544e90f109",
+    "width": 2048,
+    "height": 2048,
+    "bytes": 347978,
+    "lifecycle": "provisional",
+    "provenance": "generated-image (Codex CLI); not a scan or photograph of a real painting",
+    "processing": "Painted parts cut out with scripts/ink/cut.py and laid on one sheet with scripts/ink/pack.py; WebP quality 62"
+  },
+  {
+    "file": "ink-pyeongjo.webp",
+    "source": "generated:scripts/ink/sheets",
+    "sha256": "6963f9f088f14d03f8e4eda5cd70e64e9e52bc50802eb26aa18394f42af8fd11",
+    "width": 2048,
+    "height": 2048,
+    "bytes": 344956,
+    "lifecycle": "provisional",
+    "provenance": "generated-image (Codex CLI); not a scan or photograph of a real painting",
+    "processing": "Painted parts cut out with scripts/ink/cut.py and laid on one sheet with scripts/ink/pack.py; WebP quality 62"
+  },
+  {
+    "file": "ink-yeongsan.webp",
+    "source": "generated:scripts/ink/sheets",
+    "sha256": "6cc6860cc7bf4e554a6f91619296918ffff016790c2e08adc8e0869722382833",
+    "width": 2048,
+    "height": 2048,
+    "bytes": 290638,
+    "lifecycle": "provisional",
+    "provenance": "generated-image (Codex CLI); not a scan or photograph of a real painting",
+    "processing": "Painted parts cut out with scripts/ink/cut.py and laid on one sheet with scripts/ink/pack.py; WebP quality 62"
+  }
+]

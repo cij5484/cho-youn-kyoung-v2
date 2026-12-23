@@ -26,9 +26,8 @@ export function HeroPoster({ continuationId, children }: { continuationId: strin
       </figure>
       <div className="poster-type poster-type-front" aria-hidden="true" lang="en"><Name /></div>
       <div className="poster-lines" aria-hidden="true"><span className="tension-line line-one" /><span className="tension-line line-two" /></div>
-      <p className="poster-signature"><span lang="ko">조윤경</span><span lang="en">HAEGEUM ARTIST</span></p>
-      <p className="poster-aside" lang="en">TWO STRINGS.<br />A WORLD BETWEEN.</p>
-      <a className="poster-scroll" href={`#${continuationId}`}><span lang="en">SCROLL TO SHIFT</span><span aria-hidden="true">↓</span></a>
+      <p className="poster-signature"><span lang="ko">조윤경</span><span lang="ko">해금 연주자</span></p>
+      <a className="poster-scroll" href={`#${continuationId}`} aria-label="아래로"><span aria-hidden="true">↓</span></a>
       {children}
     </div>
 }

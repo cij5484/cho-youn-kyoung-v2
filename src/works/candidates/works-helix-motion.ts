@@ -69,8 +69,7 @@ export function mountWorksHelix(root: HTMLElement) {
     const timeline = worksHelixTimeline(progress, cards.length), a = timeline.assembly
     if (!animation) caption(timeline.focus)
     root.dataset.progress = String(progress); root.dataset.focus = String(timeline.focus)
-    root.dataset.resolution = String(a); root.dataset.indexExpansion = String(a)
-    root.dataset.segmentPhase = a ? 'archive' : 'helix'
+    root.dataset.resolution = String(a)
     const paperOpacity = ease((a - .3) / .7)
     root.style.setProperty('--works-assembly', String(paperOpacity))
     archive.inert = a < .97

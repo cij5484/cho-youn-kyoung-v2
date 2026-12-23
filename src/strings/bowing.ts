@@ -1,0 +1,48 @@
+export interface BowStroke { time: number; string: 'inner' | 'outer'; direction: 1 | -1 }
+
+/**
+ * Estimated from the recording, to be confirmed by the player: turns from the waveform changing sign, strings inferred from pitch and timbre.
+ * Whether 1 is a pull or a push is not known. Directions do not add up in time, so slide the hair a set distance per stroke.
+ */
+export const bowing: readonly BowStroke[] = [
+  { time: 0, string: 'inner', direction: 1 },
+  { time: .708, string: 'outer', direction: -1 },
+  { time: .923, string: 'outer', direction: 1 },
+  { time: 1.164, string: 'outer', direction: -1 },
+  { time: 1.57, string: 'outer', direction: 1 },
+  { time: 1.988, string: 'outer', direction: -1 },
+  { time: 2.434, string: 'outer', direction: 1 },
+  { time: 3.257, string: 'outer', direction: -1 },
+  { time: 3.449, string: 'outer', direction: 1 },
+  { time: 3.672, string: 'outer', direction: -1 },
+  { time: 4.075, string: 'outer', direction: 1 },
+  { time: 4.48, string: 'outer', direction: -1 },
+  { time: 4.915, string: 'outer', direction: 1 },
+  { time: 5.717, string: 'outer', direction: -1 },
+  { time: 5.954, string: 'outer', direction: 1 },
+  { time: 6.16, string: 'outer', direction: -1 },
+  { time: 6.578, string: 'outer', direction: 1 },
+  { time: 6.993, string: 'outer', direction: -1 },
+  { time: 7.201, string: 'outer', direction: 1 },
+  { time: 7.425, string: 'outer', direction: -1 },
+  { time: 7.834, string: 'outer', direction: 1 },
+  { time: 8.255, string: 'outer', direction: -1 },
+  { time: 8.459, string: 'outer', direction: 1 },
+  { time: 8.67, string: 'outer', direction: -1 },
+  { time: 9.067, string: 'outer', direction: 1 },
+  { time: 9.495, string: 'outer', direction: -1 },
+  { time: 9.9, string: 'outer', direction: 1 },
+  { time: 10.319, string: 'outer', direction: -1 },
+  { time: 10.704, string: 'outer', direction: 1 },
+  { time: 11.539, string: 'outer', direction: -1 },
+  { time: 12.397, string: 'inner', direction: 1 },
+  { time: 12.802, string: 'inner', direction: -1 },
+  { time: 13.201, string: 'inner', direction: 1 },
+  { time: 14.013, string: 'inner', direction: -1 },
+  { time: 14.429, string: 'inner', direction: 1 },
+  { time: 14.82, string: 'inner', direction: -1 },
+  { time: 15.232, string: 'inner', direction: 1 },
+  { time: 16.044, string: 'inner', direction: -1 },
+  { time: 16.786, string: 'inner', direction: 1 },
+  { time: 17.244, string: 'inner', direction: -1 },
+]

@@ -41,16 +41,21 @@ focus에 적용한다. 위 표의 MEDIA 다음 구현 단위는 이 로컬 연�
 
 ## 2026-09-12 ABOUT / CONTACT reference-driven local prototypes
 
-ABOUT 최신 사용자 수정은 대표 portrait 1장 → 클릭/터치 → 실제 초상 12장의 3D helix 확산/짧은 회전
-→ 오른쪽 세로 1열 정렬이다. 정렬된 사진의 위치는 이후 스크롤로 바뀌지 않고 chapter별 active opacity만 변한다.
+**2026-12-23 변경:** 약력을 보려고 사진을 누르는 단계를 없앴다. 대표 portrait 1장에서 스크롤하면 실제 초상 12장이
+나선으로 펼쳐졌다가 오른쪽 세로 1열로 정렬되며 약력으로 이어지고, 거꾸로 올리면 되돌아간다. 700px 미만, 높이 560px 미만과
+reduced motion에서는 사진 다음에 글이 오는 보통 문서다. 펼쳐지는 동안 사진은 옆으로 서지 않고 늘 얼굴이 보인다. 정렬된 사진의 위치는 이후 스크롤로 바뀌지 않고 chapter별 active opacity만 변한다.
 사진열의 모든 사진은 클릭/터치로 나선을 다시 펼친 후 선택 사진을 확대한다. ‘사진 닫기’는 나선을 유지해 다른 사진을
 고를 수 있게 하고, 나선의 ‘Close’는 원래 사진열로 모아 닫는다. 두 단계는 각각 Escape와 포커스 복귀를 지원한다.
 열린 나선은 좌우 마우스 드래그/터치 스와이프로 회전하며 놓으면 감속한다. 드래그와 사진 선택은 구분하고,
 reduced motion에서는 관성 없이 직접 조작만 반영한다.
 글은 Biography → 최신순 Selected Milestones(2026.09.22부터) → Recitals → Albums → Career/Education/Awards 순서다.
 기존 scroll-driven 사진 이동과 마지막 Flip grid는 대체되었다. 사진 촬영일은 미확인이라 사진과 이력 연도를 연결하지 않는다.
-CONTACT는 큰 PERFORMANCE / COLLABORATION / INQUIRIES 반복 행과 여백을 사용한다. Pointer / scroll은
-조용한 반대 방향 움직임을 만들고, 실제 이메일 복사 성공 때 INQUIRIES가 잠시 COPIED로 재조판된다.
+**2026-12-23 문구 정리:** 같은 사실은 한 화면에 한 번만 쓴다. ABOUT은 한 문장 소개 바로 아래 현재·학력·수상·주요 경력을 두고, 독주회와
+음반에 이미 있는 내용을 다시 쓰던 "주요 기록"은 없앴다. 연도는 같은 해의 첫 줄에만 보인다(읽어 주는 화면에는 줄마다 남는다). MEDIA 기사 줄의
+"기사 읽기", CONTACT의 "이메일 보내기"와 이름 줄도 없앴다. 이메일 주소 자체가 메일 링크다.
+
+CONTACT는 이메일 주소가 화면에서 가장 크다(2026-12-23). 반복되던 영어 단어 세 줄과 그 움직임은 지웠다.
+주소는 넓은 화면에서 한 줄이고, 휴대폰에서는 `@` 뒤에서만 줄을 바꾼다. 보내기, 복사와 그 안내, Instagram은 그대로다.
 
 위 연구 표의 ABOUT / CONTACT 다음 구현 단위는 이 로컬 연구에서 대체된다. 공개 fixture / EN 승인 경계는 유지한다.
 소스 참조, 실제 자산, 구현·검증·rollback은 [ABOUT / CONTACT prototype](review/ABOUT-CONTACT-PROTOTYPES.md)에 기록한다.

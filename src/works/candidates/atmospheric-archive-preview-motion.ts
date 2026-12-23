@@ -41,8 +41,6 @@ export function mountArchivePreview(root: HTMLElement): () => void {
   const imageLink = root.querySelector<HTMLAnchorElement>('.archive-preview-image')!
   const image = imageLink.querySelector('img')!
   const host = root.querySelector<HTMLElement>('.archive-preview-canvas')!
-  const caption = root.querySelector<HTMLElement>('[data-preview-caption]')!
-  const year = root.querySelector<HTMLElement>('[data-preview-year]')!
   const textures = new Map<string, Texture>()
   const scene = new Scene(), camera = new OrthographicCamera(-1, 1, 1, -1, 0, 2)
   const geometry = new PlaneGeometry(2, 2)
@@ -76,8 +74,6 @@ export function mountArchivePreview(root: HTMLElement): () => void {
     image.src = link.dataset.previewSource!
     image.dataset.previewAspect = link.dataset.previewAspect!
     image.alt = link.dataset.previewTitle!
-    caption.textContent = link.dataset.previewTitle!
-    year.textContent = link.dataset.previewDate!
     if (!shown() || reduced.matches || !width || !height) return
     const src = link.dataset.previewSource!, aspect = Number(link.dataset.previewAspect)
     const apply = (texture: Texture) => {

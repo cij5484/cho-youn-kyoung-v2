@@ -55,8 +55,11 @@ import booklet05 from './assets/jyh-booklet-05.webp'
 import booklet06 from './assets/jyh-booklet-06.webp'
 import booklet07 from './assets/jyh-booklet-07.webp'
 
+const lands = import.meta.glob<string>('./assets/land-*.webp', { eager: true, import: 'default', query: '?url' })
+const land = (slug: string, shape: 'wide' | 'tall') => lands[`./assets/land-${slug}-${shape}.webp`]
+
 export interface AlbumExhibit {
-  slug: string; title: string; subtitle: string; year: number
+  slug: string; title: string; subtitle: string; year: number; land: { wide: string; tall: string }
   front: string; back?: string; disc?: string; inside?: string; trayInside?: string; booklet: string[]
   tracks: { title: string; printedDuration: string; audioUrl?: string }[]
   credits: { role: string; name: string }[]
@@ -65,10 +68,10 @@ export interface AlbumExhibit {
 
 // LOCAL R&D only. Public legacy album facts, P1C confirmed credits and provisional artwork.
 // Printed timings are not decoded durations. No server-only draft import. Public legacy audio connection authorized for this local pass.
-const details: Record<string, Omit<AlbumExhibit, 'slug' | 'title' | 'year' | 'front'>> = {
+const details: Record<string, Omit<AlbumExhibit, 'slug' | 'title' | 'year' | 'front' | 'land'>> = {
   'ji-young-hee-ryu-haegeum-sanjo-2026': {
     subtitle: '지영희류', mood: 'paper', statement: '해금과 산조',
-    summary: '지영희류 해금산조의 긴산조와 짧은산조를 여섯 트랙에 담았습니다.',
+    summary: '지영희류 해금산조. 긴산조와 짧은산조, 여섯 곡.',
     back: jyhBack, disc: jyhDisc, inside: jyhInside, trayInside: jyhTray,
     booklet: [booklet01, booklet02, booklet03, booklet04, booklet05, booklet06, booklet07],
     tracks: [
@@ -85,7 +88,7 @@ const details: Record<string, Omit<AlbumExhibit, 'slug' | 'title' | 'year' | 'fr
   },
   'yeongsan-hoesang-2026': {
     subtitle: '영산회상', mood: 'blue', statement: '해금의 정악',
-    summary: '상령산부터 군악까지, 영산회상 아홉 곡을 담은 조윤경의 해금정악 음반입니다.',
+    summary: '영산회상. 상령산부터 군악까지 아홉 곡.',
     back: yeongsanBack, inside: yeongsanInside, trayInside: yeongsanTray, disc: yeongsanDisc,
     booklet: [yeongsanBooklet01, yeongsanBooklet02, yeongsanBooklet03, yeongsanBooklet04, yeongsanBooklet05, yeongsanBooklet06, yeongsanBooklet07, yeongsanBooklet08, yeongsanBooklet09, yeongsanBooklet10, yeongsanBooklet11],
     tracks: [
@@ -103,7 +106,7 @@ const details: Record<string, Omit<AlbumExhibit, 'slug' | 'title' | 'year' | 'fr
   },
   'pyeongjo-hoesang-2026': {
     subtitle: '평조회상', mood: 'ivory', statement: '해금의 정악',
-    summary: '상령산부터 군악까지, 평조회상 여덟 곡을 담은 조윤경의 해금정악 음반입니다.',
+    summary: '평조회상. 상령산부터 군악까지 여덟 곡.',
     back: pyeongjoBack, inside: pyeongjoInside, trayInside: pyeongjoTray, disc: pyeongjoDisc,
     booklet: [pyeongjoBooklet01, pyeongjoBooklet02, pyeongjoBooklet03, pyeongjoBooklet04, pyeongjoBooklet05, pyeongjoBooklet06, pyeongjoBooklet07, pyeongjoBooklet08, pyeongjoBooklet09, pyeongjoBooklet10, pyeongjoBooklet11],
     tracks: [
@@ -120,7 +123,7 @@ const details: Record<string, Omit<AlbumExhibit, 'slug' | 'title' | 'year' | 'fr
   },
   'han-beom-su-haegeum-sanjo-2020': {
     subtitle: '한범수류', mood: 'ink', statement: '해금과 산조',
-    summary: '다스름, 긴 산조와 짧은 산조를 담은 조윤경의 한범수류 해금산조 음반입니다.',
+    summary: '한범수류 해금산조. 다스름, 긴 산조와 짧은 산조.',
     back: hanbeomsuBack, disc: hanbeomsuDisc,
     // Public legacy maps its booklet cover to both interior panels; no physical inside claim.
     inside: hanbeomsuBooklet01, trayInside: hanbeomsuBooklet01,
@@ -140,5 +143,5 @@ const details: Record<string, Omit<AlbumExhibit, 'slug' | 'title' | 'year' | 'fr
 
 export const albums: AlbumExhibit[] = atmosphericCatalog.filter(record => record.type === 'album').map(record => {
   const slug = record.id.slice('album:'.length)
-  return { slug, title: record.title, year: record.year, front: atmosphericImages[record.image].src, ...details[slug] }
+  return { slug, title: record.title, year: record.year, front: atmosphericImages[record.image].src, land: { wide: land(slug, 'wide'), tall: land(slug, 'tall') }, ...details[slug] }
 })

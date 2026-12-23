@@ -2,12 +2,12 @@ import { appHref } from './album-navigation.ts'
 import { lazy, Suspense, useEffect, useRef, useState, type PointerEvent } from 'react'
 import { albums, type AlbumExhibit } from './album-data.ts'
 import { globalPlayback, useGlobalPlayback } from '../audio/global-playback.ts'
-import { AlbumSignaturePair } from './AlbumSignaturePair.tsx'
+import { SceneStill } from '../gl/SceneStill.tsx'
 import './album-detail.css'
 const TraySurface = lazy(() => import('./TraySurface.tsx'))
 
 const two = (n: number) => String(n).padStart(2, '0')
-const clock = (n: number) => `${Math.floor(n / 60)}:${two(Math.floor(n % 60))}`
+const clock = (n: number) => `${two(Math.floor(n / 60))}:${two(Math.floor(n % 60))}`
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
 export default function AlbumDetail({ slug }: { slug: string }) {
@@ -16,9 +16,9 @@ export default function AlbumDetail({ slug }: { slug: string }) {
 }
 
 function Exhibition({ album }: { album: AlbumExhibit }) {
-  const root = useRef<HTMLElement>(null), reader = useRef<HTMLDialogElement>(null)
+  const root = useRef<HTMLElement>(null), reader = useRef<HTMLDialogElement>(null), land = useRef<HTMLDivElement>(null)
   const [open, setOpen] = useState(false), [back, setBack] = useState(false), [page, setPage] = useState(0)
-  const [zoom, setZoom] = useState(false)
+  const [zoom, setZoom] = useState(false), [lengths, setLengths] = useState<number[]>([])
   const playback = useGlobalPlayback()
   const track = playback.album?.slug === album.slug ? playback.index : null
   const playing = track !== null && playback.playing, error = track !== null ? playback.error : ''
@@ -54,6 +54,22 @@ function Exhibition({ album }: { album: AlbumExhibit }) {
     }
   }, [])
 
+  useEffect(() => {
+    const host = land.current!
+    let gone = false, destroy = () => {}
+    // The land and its 3D code are only fetched one screen before they are seen.
+    const near = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return
+      near.disconnect()
+      void import('./album-land.ts').then(module => module.mountAlbumLand(host, album.slug)).then(made => {
+        if (gone) { made.destroy(); return }
+        destroy = made.destroy; setLengths(made.lengths)
+      }).catch(() => { host.dataset.state = 'fallback' })
+    }, { rootMargin: '100% 0px' })
+    near.observe(host)
+    return () => { gone = true; near.disconnect(); destroy() }
+  }, [album.slug])
+
   function play(index: number) { return globalPlayback.play(album, index) }
   function scrollToScene(id: string) {
     document.getElementById(id)?.scrollIntoView({ behavior: reduced() ? 'instant' : 'smooth' })
@@ -74,25 +90,24 @@ function Exhibition({ album }: { album: AlbumExhibit }) {
     for (const key of ['turn', 'lean', 'x', 'y', 'light']) event.currentTarget.style.removeProperty(`--paper-${key}`)
   }
 
-  return <article ref={root} data-detail-route={`/album/${album.slug}`} className="album-exhibition" data-mood={album.mood} data-open={open} data-playing={playing} lang="ko">
+  return <article ref={root} data-detail-route={`/album/${album.slug}`} className="album-exhibition" data-mood={album.mood} data-open={open} lang="ko">
     <nav className="album-chapters" aria-label="앨범 장면">
-      <a href="#album-opening">01 <span>OBJECT</span></a><a href="#album-story">02 <span>STORY</span></a>
-      <a href="#album-listen">03 <span>LISTEN</span></a><a href="#album-credits">04 <span>PEOPLE</span></a>
+      <a href="#album-opening"><span>표지</span></a><a href="#album-story"><span>북릿</span></a>
+      <a href="#album-listen"><span>수록곡</span></a><a href="#album-credits"><span>참여진</span></a>
     </nav>
 
     <section className="album-opening" id="album-opening" data-exhibit-scene="opening" aria-labelledby="album-title">
       <div className="album-opening-stage">
         <div className="album-air" aria-hidden="true"/>
         <div className="album-opening-composition">
-        <div className="album-opening-top"><a href={appHref('/works/#works-compact-archive')} data-album-return>↖ WORKS</a><span>RECORDING / {album.year}</span></div>
-        <div className="album-display-word" aria-hidden="true">{sanjo ? 'Sanjo' : 'Resonance'}<i>.</i></div>
+        <div className="album-opening-top"><a href={appHref('/works/#works-compact-archive')} data-album-return>← 작품</a></div>
+        <div className="album-display-word" aria-hidden="true">{sanjo ? 'Sanjo' : 'Jeongak'}</div>
         <div className="album-hero-copy">
-          <p className="album-eyebrow">CHO YOUN KYOUNG — {sanjo ? 'HAEGEUM SANJO' : 'HAEGEUM JEONGAK'}</p>
           <h1 id="album-title"><span>조윤경 {sanjo ? '해금산조' : '해금정악'}</span>{album.subtitle}</h1>
-          <p className="album-edition">{album.year}<span>{two(album.tracks.length)} TRACKS</span>{total > 0 && <span>{clock(total)}</span>}</p>
+          <p className="album-edition">{album.year}<span>{album.tracks.length}곡</span>{total > 0 && <span>{clock(total)}</span>}</p>
         </div>
 
-        <div className="exhibit-object-field" data-album-anchor="cover">
+        <div className="exhibit-object-field">
           <div className="exhibit-object-light" aria-hidden="true"/>
           <div className="exhibit-package-camera">
             <div className="exhibit-package" data-back={back} role="group" aria-label={`${album.title} 패키지`} tabIndex={0}
@@ -125,68 +140,54 @@ function Exhibition({ album }: { album: AlbumExhibit }) {
             </div>
           </div>
           <div className="exhibit-object-handling">
-            {album.back && !open && <button onClick={() => setBack(!back)} aria-label={back ? '표지 앞면 보기' : '표지 뒷면 보기'}>{back ? 'Front' : 'Reverse'}</button>}
-            {open && <><button onClick={() => showPage(0)}>Read booklet</button><button onClick={() => scrollToScene('album-listen')}>Tracks</button></>}
+            {album.back && !open && <button onClick={() => setBack(!back)} aria-label={back ? '표지 앞면 보기' : '표지 뒷면 보기'}>{back ? '앞면' : '뒷면'}</button>}
+            {open && <><button onClick={() => showPage(0)}>북릿</button><button onClick={() => scrollToScene('album-listen')}>수록곡</button></>}
           </div>
         </div>
         <div className="album-opening-bottom"><button className="album-open-action" onClick={() => { setBack(false); setOpen(!open) }} aria-expanded={open}>
-          <span>{open ? 'Close' : 'Open'} <i>album</i></span><span aria-hidden="true">{open ? '−' : '+'}</span>
-        </button><a href="#album-story" aria-label="앨범 이야기로 이동">Album notes</a></div>
+          <span>{open ? '닫기' : '열어 보기'}</span><span aria-hidden="true">{open ? '−' : '+'}</span>
+        </button></div>
         </div>
       </div>
     </section>
 
-    <section className="album-story" id="album-story" data-exhibit-scene="story" data-album-anchor="story" aria-labelledby="album-story-title">
-      <p className="album-eyebrow">02 / ALBUM NOTES</p>
-      <div className="album-story-grid"><h2 id="album-story-title">{album.subtitle}</h2>
-        <div className="album-story-note"><span className="album-twin-lines" aria-hidden="true"/><p>{album.summary}</p><span className="album-small-sign">{album.subtitle} · {album.year}</span></div>
-      </div>
+    <section className="album-story" id="album-story" data-exhibit-scene="story" aria-labelledby="album-story-title">
+      <h2 id="album-story-title">북릿</h2>
       <div className="album-paper-landscape">
-        <span className="album-paper-caption">THE PRINTED RECORD <span>↘</span></span>
         <button className="album-paper-page album-paper-page-back" onPointerMove={tiltPaper} onPointerLeave={restPaper} onPointerCancel={restPaper} onClick={() => showPage(Math.min(1, pages.length - 1))} aria-label="앨범 인쇄물 크게 보기"><img src={pages[Math.min(1, pages.length - 1)]} alt="앨범 인쇄물" loading="lazy"/></button>
         <button className="album-paper-page album-paper-page-front" onPointerMove={tiltPaper} onPointerLeave={restPaper} onPointerCancel={restPaper} onClick={() => showPage(Math.min(3, pages.length - 1))} aria-label="앨범 노트 크게 보기"><img src={pages[Math.min(3, pages.length - 1)]} alt={album.booklet.length ? '북릿 앨범 노트' : '앨범 표지 인쇄물'} loading="lazy"/></button>
-        <div className="album-paper-foot"><span>{album.booklet.length ? `BOOKLET / ${two(pages.length)} PAGES` : 'COVER / ARTWORK'}</span><button onClick={() => showPage(0)}>Read booklet</button></div>
+        <div className="album-paper-foot"><button onClick={() => showPage(0)}>펼쳐 보기</button></div>
       </div>
     </section>
 
     <section className="album-listen" id="album-listen" data-exhibit-scene="listen" aria-labelledby="album-listen-title">
-      <div className="album-listen-heading"><p className="album-eyebrow">03 / TRACKS</p><h2 id="album-listen-title">Listen<span>.</span></h2></div>
-      <div className="album-listen-grid">
-        <div className="album-disc-scene" data-album-anchor="disc">
-          <span className="album-disc-orbit" aria-hidden="true"/>
-          <button className="album-listening-disc" onClick={() => sourceReady ? void play(track ?? 0) : scrollToScene('album-tracklist')} aria-label={playing ? '일시정지' : sourceReady ? '앨범 듣기' : '수록곡 보기'}>
-            {album.disc && <img src={album.disc} alt={`${album.subtitle} CD 라벨`}/>}
-          </button>
-          <p><span>{playing ? 'NOW PLAYING' : 'THE RECORD'}</span><strong>{track === null ? album.subtitle : album.tracks[track].title}</strong></p>
-        </div>
-        <div className="album-tracklist" id="album-tracklist"><p className="album-track-meta"><span>{two(album.tracks.length)} TRACKS</span><span>{total > 0 ? `${clock(total)} / PRINTED RUNNING TIME` : 'TRACK INDEX'}</span></p>
-          <ol>{album.tracks.map((item, index) => <li key={item.title} data-active={track === index}>
-            <button onClick={() => void play(index)} disabled={!item.audioUrl} aria-label={`${two(index + 1)} ${item.title} ${track === index && playing ? '일시정지' : '재생'}`}>
-              <span className="album-track-number">{two(index + 1)}</span><span className="album-track-name">{item.title}</span><span className="album-track-duration">{item.printedDuration}</span><span className="album-track-play" aria-hidden="true">{track === index && playing ? 'Ⅱ' : sourceReady ? '↗' : '—'}</span>
-            </button>
-          </li>)}</ol>
-          {!sourceReady && <p className="album-listen-note">수록곡 안내 · 음원은 준비 중입니다.</p>}
-          <p className="album-audio-error" role="status">{error}</p>
-        </div>
+      <div ref={land} className="album-land" aria-hidden="true"><SceneStill {...album.land}/></div>
+      <div className="album-tracks">
+        <h2 id="album-listen-title">수록곡</h2>
+        <ol>{album.tracks.map((item, index) => {
+          const current = track === index, length = item.printedDuration || (lengths[index] ? clock(lengths[index]) : '')
+          return <li key={item.title}><button aria-current={current || undefined} onClick={() => void play(index)} disabled={!item.audioUrl} aria-label={`${two(index + 1)} ${item.title} ${current && playing ? '일시정지' : '재생'}`}>
+            <span>{item.title}</span><span className="album-track-time">{current ? `${clock(playback.seconds)} / ${length}` : length}</span>
+          </button></li>
+        })}</ol>
+        <p className="album-listen-note" role="status">{sourceReady ? error : '음원 준비 중'}</p>
       </div>
     </section>
 
     <section className="album-credits" id="album-credits" data-exhibit-scene="credits" aria-labelledby="album-credits-title">
-      <p className="album-eyebrow">04 / CREDITS</p><div className="album-credits-grid"><h2 id="album-credits-title">참여진</h2><dl>{album.credits.map(item => <div key={item.role}><dt>{item.role}</dt><dd>{item.name}</dd></div>)}</dl></div>
+      <div className="album-credits-grid"><h2 id="album-credits-title">참여진</h2><dl>{album.credits.map(item => <div key={item.role}><dt>{item.role}</dt><dd>{item.name}</dd></div>)}</dl></div>
     </section>
 
-    <section className="album-related" data-exhibit-scene="related" data-album-anchor="related" aria-labelledby="album-related-title">
-      <div className="album-related-heading"><h2 id="album-related-title">Other albums<span>.</span></h2></div>
-      <div className="album-related-grid">{others.map((item, index) => <a href={appHref(`/album/${item.slug}/`)} data-album-link key={item.slug}><span>{two(index + 1)} / {item.year}</span><div><img src={item.front} alt={item.title} loading="lazy"/></div><h3>{item.subtitle}<span>↗</span></h3></a>)}</div>
-      <a className="album-return" href={appHref('/works/#works-compact-archive')} data-album-return><img src={album.front} alt=""/><span>BACK TO <em>WORKS</em></span><span aria-hidden="true">↗</span></a>
-      <p className="album-colophon">CHO YOUN KYOUNG<span>{album.subtitle} — END OF RECORD</span></p>
+    <section className="album-related" data-exhibit-scene="related" aria-labelledby="album-related-title">
+      <div className="album-related-heading"><h2 id="album-related-title">다른 음반</h2></div>
+      <div className="album-related-grid">{others.map(item => <a href={appHref(`/album/${item.slug}/`)} data-album-link key={item.slug}><span>{item.year}</span><div><img src={item.front} alt={item.title} loading="lazy"/></div><h3>{item.subtitle}<span>↗</span></h3></a>)}</div>
+      <a className="album-return" href={appHref('/works/#works-compact-archive')} data-album-return><img src={album.front} alt=""/><span><em>전체 작품</em></span><span aria-hidden="true">↗</span></a>
     </section>
 
     <dialog className="album-reader" ref={reader} aria-labelledby="album-reader-title" data-zoom={zoom} onClick={event => { if (event.target === event.currentTarget) reader.current?.close() }}>
-      <header><h2 id="album-reader-title">{album.subtitle} / {album.booklet.length ? 'BOOKLET' : 'ARTWORK'}</h2><button onClick={() => setZoom(!zoom)} aria-label={zoom ? '북릿 화면에 맞추기' : '북릿 확대'}>{zoom ? 'Fit' : 'Zoom'}</button><button onClick={() => reader.current?.close()} aria-label="북릿 닫기">Close</button></header>
+      <header><h2 id="album-reader-title">{album.subtitle} {album.booklet.length ? '북릿' : '표지'}</h2><button onClick={() => setZoom(!zoom)} aria-label={zoom ? '북릿 화면에 맞추기' : '북릿 확대'}>{zoom ? '전체' : '확대'}</button><button onClick={() => reader.current?.close()} aria-label="북릿 닫기">닫기</button></header>
       <div className="album-reader-sheet"><img src={pages[page]} alt={`${album.subtitle} 인쇄물 ${page + 1}쪽`}/></div>
       <footer><button disabled={page === 0} onClick={() => setPage(page - 1)} aria-label="이전 쪽">←</button><span aria-live="polite">{two(page + 1)} / {two(pages.length)}</span><button disabled={page === pages.length - 1} onClick={() => setPage(page + 1)} aria-label="다음 쪽">→</button></footer>
     </dialog>
-    <AlbumSignaturePair scope={root}/>
   </article>
 }

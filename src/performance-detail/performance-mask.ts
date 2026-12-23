@@ -22,14 +22,8 @@ export function mountPerformanceMask(owner: HTMLElement) {
   media.add('(prefers-reduced-motion: no-preference)', () => {
     owner.dataset.mask = 'ready'
     const copy = scenes.map(scene => scene.querySelector<HTMLElement>('[data-scene-copy]'))
-    const anchors = scenes.map(scene => [...scene.querySelectorAll<HTMLElement>('[data-album-anchor]')]
-      .map(element => ({ element, kind: element.dataset.albumAnchor! })))
     function activate(index: number) {
       scenes.forEach((scene, i) => { scene.inert = i !== index })
-      anchors.forEach((items, i) => items.forEach(({ element, kind }) => {
-        if (i === index) element.dataset.albumAnchor = kind
-        else delete element.dataset.albumAnchor
-      }))
     }
     const timeline = gsap.timeline({ scrollTrigger: {
       trigger: stage, start: 'top 70px', end: 'bottom bottom', scrub: .65,
@@ -91,7 +85,6 @@ export function mountPerformanceMask(owner: HTMLElement) {
     return () => {
       links.forEach(link => link.removeEventListener('click', navigate))
       scenes.forEach(scene => { scene.inert = false })
-      anchors.flat().forEach(({ element, kind }) => { element.dataset.albumAnchor = kind })
       links.forEach(link => link.removeAttribute('aria-current'))
       delete owner.dataset.mask; delete owner.dataset.chapter
     }

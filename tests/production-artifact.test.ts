@@ -136,3 +136,23 @@ test('all six original PDF addresses survive domain cutover byte-for-byte from t
     assert.equal(sha(restored), sha(classic), path)
   }
 })
+
+test('the public bundle is a production build without development tools', () => {
+  const scripts = readdirSync(resolve(output, 'assets')).filter(file => file.endsWith('.js'))
+  assert.ok(scripts.length > 0)
+  for (const file of scripts) assert.doesNotMatch(read(`assets/${file}`), /개발 비교/, file)
+})
+
+test('every public document carries its own readable body and heading before JavaScript runs', () => {
+  const bodyAt = (path: string) => htmlAt(path).match(/<div id="root">([\s\S]*?)<\/nav><\/div><\/div>/)?.[1] ?? ''
+  const bodies = primary.map(bodyAt)
+  for (const [index, body] of bodies.entries()) {
+    assert.equal(tags(body, 'h1').length, 1, primary[index])
+    assert.ok(body.replace(/<[^>]+>/g, '').length > 60, primary[index])
+    assert.doesNotMatch(body, /undefined|null|\[object/, primary[index])
+  }
+  assert.equal(new Set(bodies.slice(1)).size, primary.length - 1)
+  for (const [alias, canonical] of aliases) assert.equal(bodyAt(alias), bodyAt(canonical), alias)
+  assert.match(bodyAt('/immersive/about/'), /국립부산국악원/)
+  assert.match(bodyAt(`/immersive/performance/${performanceSlugs[0]}/`), /국립부산국악원 예지당/)
+})

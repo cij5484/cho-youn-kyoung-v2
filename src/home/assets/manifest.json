@@ -2,22 +2,24 @@
   {
     "file": "yeongsan-front.webp",
     "source": "legacy-public:albums/yeongsan-hoesang-2026/web/front.webp",
-    "sha256": "f1b77b87d8a32003a39980fca70226d33f3e564c35b7da8325cc9f9fe4096c08",
+    "sha256": "bc228e899dbc423109514cb0f5db82de9d3b31956a8e3c6462aad28262d26eab",
     "width": 1600,
     "height": 1420,
-    "bytes": 727024,
+    "bytes": 504004,
     "lifecycle": "provisional",
-    "provenance": "official-artwork"
+    "provenance": "official-artwork",
+    "reencode": "Same pixels; WebP quality 86 from f1b77b87d8a3"
   },
   {
     "file": "yeongsan-back.webp",
     "source": "legacy-public:albums/yeongsan-hoesang-2026/web/back.webp",
-    "sha256": "4abf6e10320098a83c322bce5d4334b2c34469921536e19b0dd106793e7191c1",
+    "sha256": "75f28261c7ae4c819eb635fae8931c4f71c22344a8ce04846dd040e03d348fa1",
     "width": 1600,
     "height": 1419,
-    "bytes": 546078,
+    "bytes": 371152,
     "lifecycle": "provisional",
-    "provenance": "official-artwork"
+    "provenance": "official-artwork",
+    "reencode": "Same pixels; WebP quality 86 from 4abf6e103200"
   },
   {
     "file": "yeongsan-spine.webp",
@@ -32,22 +34,24 @@
   {
     "file": "pyeongjo-front.webp",
     "source": "legacy-public:albums/pyeongjo-hoesang-2026/web/front.webp",
-    "sha256": "7ca4183411a83bdac596b8e19258ff5ff50d376f6511220740434f0094d54ad0",
+    "sha256": "3bd2987c9f50fe747d04bb2808e09ca307564fa6e1b86f3fc62b4f84e64f3826",
     "width": 1600,
     "height": 1420,
-    "bytes": 537736,
+    "bytes": 363220,
     "lifecycle": "provisional",
-    "provenance": "official-artwork"
+    "provenance": "official-artwork",
+    "reencode": "Same pixels; WebP quality 86 from 7ca4183411a8"
   },
   {
     "file": "pyeongjo-back.webp",
     "source": "legacy-public:albums/pyeongjo-hoesang-2026/web/back.webp",
-    "sha256": "45aaff3c8019735f79819900ab69fb7e2002224b335413c3d316deeb39090c8d",
+    "sha256": "1d35be2c72cf258d83a8ddbfba23cede90a80d7fcce8416a4df2fab729ef551c",
     "width": 1600,
     "height": 1419,
-    "bytes": 312198,
+    "bytes": 146960,
     "lifecycle": "provisional",
-    "provenance": "official-artwork"
+    "provenance": "official-artwork",
+    "reencode": "Same pixels; WebP quality 80 from 45aaff3c8019"
   },
   {
     "file": "pyeongjo-spine.webp",
@@ -92,12 +96,13 @@
   {
     "file": "sanjo-poster.webp",
     "source": "legacy-public:performances/sanjo-gil-2026-08-16/viewer/poster.webp",
-    "sha256": "cecaa9a33ba9c166db42ff02813c1ac20beb350d76ed372ad1378e8d83ac3a2c",
+    "sha256": "5bd4a8728516d8ba9ffc917b2cd094fd1f4f1826c17a6b0aa1db4e74f94e5ce8",
     "width": 1440,
     "height": 2036,
-    "bytes": 888304,
+    "bytes": 588716,
     "lifecycle": "provisional",
-    "provenance": "official-artwork"
+    "provenance": "official-artwork",
+    "reencode": "Same pixels; WebP quality 86 from cecaa9a33ba9"
   },
   {
     "file": "artist-portrait.jpg",
@@ -113,12 +118,13 @@
     "file": "artist-portrait-hanbok.webp",
     "source": "user-supplied:portrait-hanbok-20260908",
     "sourceSha256": "33e587d3cbd27bf1b8aa308af8bfc44bcb504ce4ad2b00c634f36352ccc605e6",
-    "sha256": "41523dadb29e80c5c84e4b9243e343eb4fa75998285caed920cd1f9810dd3caa",
+    "sha256": "46285e63a56de2c1ad2c36b1d2591ac862bc0b0c285d6a2a25b5c4fe3e86c133",
     "width": 1022,
     "height": 1536,
-    "bytes": 154524,
+    "bytes": 122178,
     "lifecycle": "provisional",
-    "provenance": "user-supplied-portrait"
+    "provenance": "user-supplied-portrait",
+    "reencode": "Same pixels; WebP quality 86 from 41523dadb29e"
   },
   {
     "file": "pulgo-yeokda-poster.webp",
@@ -154,5 +160,17 @@
     "lifecycle": "provisional",
     "provenance": "authentic-portrait",
     "derivation": "Full-frame Lanczos resize; WebP quality 88; original ICC profile retained; no crop or retouch."
+  },
+  {
+    "file": "artist-portrait-1800.webp",
+    "source": "home-runtime:artist-portrait.jpg",
+    "sourceSha256": "0a83b329f6ee07cb52cefe54057c6a047ad797099adf179ac0a8a0e6e3d99fdf",
+    "sha256": "af0395e92e6ecae610b41dccf7f7a8da12214fc88e6a4ec806643e994f35215e",
+    "width": 1800,
+    "height": 2700,
+    "bytes": 132276,
+    "lifecycle": "provisional",
+    "provenance": "authentic-portrait",
+    "derivation": "Full-frame, same pixels; WebP quality 88; original ICC profile retained; no crop or retouch."
   }
 ]

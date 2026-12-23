@@ -4,6 +4,7 @@ import type { SemanticRoute } from '../routing/locale-contract.ts'
 import { routeHref } from '../spike/paths.ts'
 import { navigationModel } from './model.ts'
 import { createMenuReveal, type MenuPhase } from './menu-reveal.ts'
+import { createHeaderTuck } from './header-tuck.ts'
 import { ModeSwitch } from '../entry/ModeSwitch.tsx'
 
 interface Props { catalog: readonly SemanticRoute[]; mainId: string }
@@ -14,6 +15,7 @@ export function EditorialNavigation({ catalog, mainId }: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
   const restoreFocus = useRef(false)
+  const header = useRef<HTMLElement>(null)
   const reveal = useRef<ReturnType<typeof createMenuReveal> | null>(null)
   const [phase, setPhase] = useState<MenuPhase>('closed')
   const ko = model.lang === 'ko'
@@ -34,6 +36,15 @@ export function EditorialNavigation({ catalog, mainId }: Props) {
       trigger.current?.focus({ preventScroll: true })
     }
   }, [phase])
+
+  useEffect(() => {
+    // The transparent header must not sit on top of text being read: scroll down leaves only the menu symbol.
+    const track = createHeaderTuck()
+    const scroll = () => { header.current!.dataset.tucked = String(track(scrollY)) }
+    scroll()
+    window.addEventListener('scroll', scroll, { passive: true })
+    return () => window.removeEventListener('scroll', scroll)
+  }, [])
 
   useEffect(() => {
     // Route activation/history must not wait for an exit animation or leave a modal over the new page.
@@ -59,7 +70,7 @@ export function EditorialNavigation({ catalog, mainId }: Props) {
 
   return <>
     <a className="skip-link" href={`#${mainId}`}>{ko ? '본문으로 이동' : 'Skip to content'}</a>
-    <header className="editorial-navigation adaptive-navigation" data-menu-active={phase !== 'closed'}>
+    <header ref={header} className="editorial-navigation adaptive-navigation" data-menu-active={phase !== 'closed'}>
       <Link className="nav-signature" to={routeHref(model.home)} aria-label={ko ? '조윤경 홈' : 'Cho Youn Kyoung home'} lang="en">CHO YOUN KYOUNG</Link>
       <button ref={trigger} className="menu-toggle menu-trigger" aria-label="MENU" aria-haspopup="dialog" aria-expanded={phase !== 'closed'}
         aria-controls="navigation-menu" onClick={() => reveal.current?.open()}>{triggerGraphic}</button>

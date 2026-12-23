@@ -21,6 +21,8 @@ publication boundary was superseded by the Pages revision below; their analysis 
 by the current audio owner above.
 
 User authorized a new concept and implementation, independent of legacy layout/function order.
+> 2026-12-23: 수록곡 칸의 어두운 바탕과 큰 CD는 곡마다 다른 수묵 산으로 바뀌었다 ([설계 §6](review/STRINGS-LANDSCAPE-DESIGN.md)). 산은 재생 시각을 따라 흐르고, 듣고 있는 곡만 옆으로 끌어 옮긴다.
+
 Owner: `src/album-detail`; localhost routes `/album/:slug/` in the existing 4180 development shell.
 Concept: “한 장의 종이에서, 한 줄의 소리로.” Oversized type and one paper object → explicit OPEN →
 printed editorial layers/reader → dark listening scene → people → another record → WORKS.

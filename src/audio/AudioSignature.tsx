@@ -10,7 +10,8 @@ import { globalPlayback } from './global-playback.ts'
 type DepthSample = SignatureAudioSample & { z?: number }
 type DepthPair = Record<'haegeum' | 'janggu', SignatureAudioPoint & { z?: number }>
 
-/** Persistent paint owner. Page owners keep computing the destinations while their paint is borrowed. */
+/** Persistent paint owner. Page owners keep computing the destinations while their paint is borrowed.
+ * A page without its own pair gets the points inside the player bar only. */
 export function AudioSignature() {
   const surface = useRef<HTMLCanvasElement>(null)
   useEffect(() => {
@@ -18,9 +19,9 @@ export function AudioSignature() {
     if (!candidate) return
     const context = candidate
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-    let frame = 0, previous = 0, phase = .7, width = 0, height = 0, dirty = true
-    let points: SignatureAudioPair | null = null, mode: 'page' | 'enter' | 'docked' | 'return' | 'tail' = 'page'
-    let modeSince = 0, settled = 0, seek: HTMLElement | null = null, box: DOMRect | null = null
+    let frame = 0, previous = 0, width = 0, height = 0, dirty = true
+    let points: SignatureAudioPair | null = null, mode: 'page' | 'enter' | 'docked' | 'leave' | 'return' | 'tail' = 'page'
+    let modeSince = 0, settled = 0, shown = 1, seek: HTMLElement | null = null, box: DOMRect | null = null
     let player: HTMLElement | null = null, playerBox: DOMRect | null = null
     const histories: Record<'haegeum' | 'janggu', DepthSample[]> = { haegeum: [], janggu: [] }
     const depth = { haegeum: 0, janggu: 0 }, orbit = createJangguOrbit()
@@ -46,15 +47,13 @@ export function AudioSignature() {
       canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr)
       context!.setTransform(dpr, 0, 0, dpr, 0, 0)
     }
-    function ambient(now: number): SignatureAudioPair {
-      return {
-        haegeum: { x: width * .14, y: height * .52 + Math.sin(phase) * 12, vx: 0, vy: Math.cos(phase) * 12, time: now },
-        janggu: { x: width * .86, y: height * .6 + Math.sin(phase * .7) * 8, vx: 0, vy: Math.cos(phase * .7) * 5.6, time: now },
-      }
-    }
     function copy(pair: SignatureAudioPair) {
       points = { haegeum: { ...pair.haegeum }, janggu: { ...pair.janggu } }
       for (const id of twoPointContract.order) histories[id] = pair[id].trail?.map(sample => ({ ...sample })) ?? [{ x: pair[id].x, y: pair[id].y, time: pair[id].time }]
+    }
+    function release() {
+      signatureAudioHandoff.setActive(false); mode = 'page'; points = null
+      histories.haegeum.length = 0; histories.janggu.length = 0
     }
     function playerTargets(now: number, dt: number): DepthPair {
       const signal = globalPlayback.sample(dt), bounds = box!
@@ -127,7 +126,7 @@ export function AudioSignature() {
     function draw(now: number, append: boolean) {
       context!.clearRect(0, 0, width, height)
       context.save()
-      if (mode === 'docked' && playerBox) {
+      if ((mode === 'docked' || mode === 'leave') && playerBox) {
         // Also contain old trail samples after a responsive resize. Entry/return retain their page handoff.
         context.beginPath(); context.rect(playerBox.left + 3, playerBox.top + 3, playerBox.width - 6, playerBox.height - 6); context.clip()
       }
@@ -149,7 +148,7 @@ export function AudioSignature() {
             if (((b.z ?? 0) < 0) !== far) continue
             const fresh = Math.max(0, 1 - (now - b.time) / twoPointContract.moving.trailMs)
             const near = Math.max(0, Math.min(1, (b.z ?? 0) + .5))
-            context!.globalAlpha = fresh ** twoPointContract.moving.fadeExponent * twoPointContract.moving.opacity * (.5 + near * .5)
+            context!.globalAlpha = fresh ** twoPointContract.moving.fadeExponent * twoPointContract.moving.opacity * (.5 + near * .5) * shown
             context!.lineWidth = Math.max(.15, twoPointContract.moving.trailWidth * fresh * (.65 + near * .7))
             context!.beginPath(); context!.moveTo(a.x, a.y); context!.lineTo(b.x, b.y); context!.stroke()
           }
@@ -162,19 +161,31 @@ export function AudioSignature() {
       frame = 0
       if (document.hidden) { previous = 0; return }
       const dt = previous ? Math.min(.04, (now - previous) / 1000) : 1 / 60
-      previous = now; phase += dt
+      previous = now
       if (dirty || !seek?.isConnected) measure()
       const active = globalPlayback.snapshot().active, page = signatureAudioHandoff.getPagePair()
-      if (active && box && (mode === 'page' || mode === 'tail' || mode === 'return')) {
-        if (!points || mode === 'page') copy(signatureAudioHandoff.getPagePair(ambient(now))!)
-        signatureAudioHandoff.setActive(true); mode = 'enter'; modeSince = now; settled = 0
-      } else if (!active && (mode === 'enter' || mode === 'docked')) { mode = 'return'; modeSince = now; settled = 0 }
+      if (active && box) {
+        if (mode === 'leave') mode = 'docked'
+        else if (!page && mode !== 'docked') {
+          copy(playerTargets(now, 0)); shown = 0
+          signatureAudioHandoff.setActive(true); mode = 'docked'
+        } else if (page && mode !== 'enter' && mode !== 'docked') {
+          if (!points || mode === 'page') { copy(page); shown = 1 }
+          signatureAudioHandoff.setActive(true); mode = 'enter'; modeSince = now; settled = 0
+        }
+      } else if (!active) {
+        if (page && (mode === 'enter' || mode === 'docked')) { mode = 'return'; modeSince = now; settled = 0 }
+        else if (!page && mode === 'docked') mode = 'leave'
+        // The page took its pair away mid-flight; the next page must not inherit the trail.
+        else if (!page && mode !== 'leave') release()
+        if (mode === 'leave' && (!playerBox || shown <= 0)) release()
+      }
       canvas.dataset.phase = mode
       if (mode === 'page' || !points) { context.clearRect(0, 0, width, height); previous = 0; return }
       if (reduced.matches) {
         context.clearRect(0, 0, width, height)
         histories.haegeum.length = 0; histories.janggu.length = 0
-        if (!active) { signatureAudioHandoff.setActive(false); mode = 'page'; points = null; return }
+        if (!active) { release(); return }
         for (const [index, id] of twoPointContract.order.entries()) {
           const x = box!.left + box!.width * (index ? .72 : .39), y = box!.top + box!.height / 2 + (index ? 13 : -13)
           points[id] = { x, y, vx: 0, vy: 0, time: now }
@@ -187,13 +198,15 @@ export function AudioSignature() {
         draw(now, false)
         if (!histories.haegeum.length && !histories.janggu.length) { mode = 'page'; points = null; previous = 0; return }
       } else {
-        const targets: DepthPair = mode === 'return' ? signatureAudioHandoff.getPagePair(ambient(now))! : playerTargets(now, dt)
+        const inside = mode === 'docked' || mode === 'leave'
+        const targets: DepthPair = mode === 'return' && page ? page : playerTargets(now, dt)
+        shown = Math.max(0, Math.min(1, shown + (mode === 'leave' ? -dt : dt) / .25))
         let distance = 0, velocityGap = 0
         for (const id of twoPointContract.order) {
           const point = points[id], target = targets[id]
-          const rate = mode === 'docked' ? id === 'janggu' ? 15 : 8 : id === 'haegeum' ? 10 : 11
+          const rate = inside ? id === 'janggu' ? 15 : 8 : id === 'haegeum' ? 10 : 11
           // Let the outgoing tangent carry the first part of a new flight before steering inward.
-          const steering = mode === 'enter' || mode === 'return' ? Math.min(1, .04 + (now - modeSince) / 550) : 1
+          const steering = inside ? 1 : Math.min(1, .04 + (now - modeSince) / 550)
           follow(point, target, dt, rate * steering)
           depth[id] += ((target.z ?? 0) - depth[id]) * (1 - Math.exp(-8 * dt))
           distance += Math.hypot(point.x - target.x, point.y - target.y)
@@ -203,7 +216,7 @@ export function AudioSignature() {
         draw(now, true)
         if (mode === 'return') {
           settled = distance < 2 && velocityGap < 18 ? settled + 1 : 0
-          if (settled > 5 || !page && now - modeSince > 2200) {
+          if (settled > 5) {
             signatureAudioHandoff.setActive(false); mode = 'tail'
           }
         }

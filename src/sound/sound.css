@@ -4,8 +4,6 @@
 .sound-surface { position: sticky; top: 0; block-size: max(620px, 100svh); color: var(--color-ink); isolation: isolate; }
 [data-sound-ready="false"] .sound-surface > :not(audio, .sound-anchor) { clip-path: inset(0 0 calc((1 - var(--sound-entry)) * 100%) 0); }
 .sound-anchor { position: absolute; top: calc(80svh + var(--space-9)); left: 0; inline-size: 1px; block-size: 1px; }
-.sound-index { position: absolute; top: 23%; left: 6.5%; display: flex; align-items: baseline; gap: var(--space-6); font-family: var(--font-ui); font-size: var(--micro); letter-spacing: .12em; }
-.sound-index > span:first-child { font-family: var(--font-display); font-size: 2.7rem; letter-spacing: -.05em; }
 .listen-composition { position: absolute; top: 48%; left: 52%; right: 6.5%; pointer-events: auto; }
 .listen-trigger { display: flex; align-items: baseline; justify-content: space-between; inline-size: 100%; padding: 0 0 .06em; border: 0; background: none; color: var(--color-ink); cursor: pointer; font-family: var(--font-display); font-weight: 400; font-size: clamp(4rem, 10.8vw, 13rem); letter-spacing: -.047em; line-height: 1; text-align: left; }
 .listen-trigger:disabled { cursor: default; color: var(--text-secondary); }
@@ -39,8 +37,6 @@
 @media (max-width:639px) {
   .continues-to-sound { --scroll-distance: 235svh; }
   .sound-surface { block-size: max(540px,100svh); }
-  .sound-index { top: 18%; left: 7.5%; gap: 24px; }
-  .sound-index > span:first-child { font-size: 2rem; }
   .listen-composition { top: 42%; left: 20%; right: 7.5%; }
   .listen-trigger { font-size: 18.5vw; min-block-size: 64px; }
   .sound-state, .sound-clock { font-size: var(--micro); margin-block-start: 12px; }

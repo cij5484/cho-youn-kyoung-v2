@@ -55,6 +55,12 @@ Sitemap includes **13** primary URLs: ENTRY + Immersive HOME/WORKS/ABOUT/MEDIA/C
 3 performances. No Classic duplicates, bare aliases, previews, fixtures, internal app or query/hash URLs.
 No fabricated lastmod. Primary URL tags, canonical and OG URL agree. robots declares the production sitemap.
 
+## Readable HTML before JavaScript — 2026-12-23 local revision
+
+Each production document carries its own heading, text and links inside `#root`, generated from the same records by
+`src/seo/static-body.ts`. React replaces it. It stays invisible for 8 seconds or until scripting is off, so visitors
+never see a flash. `tests/production-artifact.test.ts` checks the text and that no development tools ship.
+
 ## Existing URLs and limits
 
 Read-only live audit: V1 robots200 allows crawling; its sitemap200 contains root only. V1 uses HashRouter:

@@ -10,7 +10,7 @@
 }
 .works-page :where(a) { text-decoration: none; }
 .works-opening-top, .works-opening-bottom { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.works-opening-top { font-size: 10px; font-weight: 500; letter-spacing: .09em; }
+.works-opening-top { font-size: 12px; font-weight: 500; letter-spacing: .09em; }
 .works-opening-top > a { display: inline-flex; gap: 24px; align-items: center; min-block-size: 44px; }
 .works-opening h1 { margin: 4px 0 4px -.02em; font-family: var(--font-display); font-size: clamp(110px, 16vw, 270px); font-weight: 450; line-height: .95; letter-spacing: -.065em; }
 .works-title-stop { color: var(--color-accent); }
@@ -40,11 +40,11 @@
 .works-threshold-rule { flex: 1; block-size: 1px; background: var(--color-ink); transform-origin: left; transform: scaleX(calc(.25 + var(--convergence) * .75)); }
 .works-archive-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 30px; border-bottom: 1px solid var(--color-hairline); padding: 5px 0; position: relative; z-index: 12; scroll-margin-top: 112px; }
 .works-filters { display: flex; flex-wrap: wrap; column-gap: clamp(16px, 3vw, 46px); }
-.works-filters > button { display: flex; gap: 10px; align-items: center; padding: 0; min-block-size: 44px; font-size: 11px; letter-spacing: .04em; color: var(--color-muted-text); }
+.works-filters > button { display: flex; gap: 10px; align-items: center; padding: 0; min-block-size: 44px; font-size: 12px; letter-spacing: .04em; color: var(--color-muted-text); }
 .works-filters > button[aria-pressed="true"] { color: var(--color-ink); }
 .works-filters > button[aria-pressed="true"]::before { content: ''; inline-size: 5px; block-size: 5px; background: currentColor; }
-.works-filter-count { align-self: flex-start; padding-top: 6px; font-size: 9px; }
-.works-archive-descriptor { font-size: 9px; letter-spacing: .08em; color: var(--color-muted-text); }
+.works-filter-count { align-self: flex-start; padding-top: 6px; font-size: 12px; }
+.works-archive-descriptor { font-size: 12px; letter-spacing: .08em; color: var(--color-muted-text); }
 .works-announcement { position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
 .works-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(84px, 11vw, 174px) var(--grid-gap); list-style: none; padding: 0; margin: 50px 0 120px; align-items: start; }
 .works-card { min-inline-size: 0; transform-origin: top left; position: relative; }
@@ -65,7 +65,7 @@
 .works-card[data-kind="performance"] .works-image-material { clip-path: inset(0); filter: drop-shadow(0 3px 4px #17171512); }
 .works-record-caption { margin-top: 22px; }
 .works-record-caption h2 { font-family: var(--font-display-ko); font-size: clamp(16px, 1.45vw, 23px); font-weight: 450; line-height: 1.6; word-break: keep-all; letter-spacing: -.035em; }
-.works-record-caption p { display: flex; align-items: baseline; gap: 12px; margin-top: 8px; font-size: 11px; color: var(--color-muted-text); }
+.works-record-caption p { display: flex; align-items: baseline; gap: 12px; margin-top: 8px; font-size: 12px; color: var(--color-muted-text); }
 .works-record-caption time { display: inline-block; transition: transform 350ms var(--works-ease); }
 .works-caption-arrow { margin-left: auto; font-size: 18px; transition: transform 350ms var(--works-ease); }
 .works-record-link:focus-visible { outline: none; }
@@ -78,14 +78,14 @@
 .works-index { border-top: 1px solid var(--color-ink); scroll-margin-top: 110px; }
 .works-index-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 28px 0 38px; }
 .works-index-heading h2 { font-family: var(--font-display); font-size: clamp(38px, 5vw, 72px); line-height: 1; letter-spacing: -.045em; }
-.works-index-heading h2 span { font-family: var(--font-ui); font-size: 11px; letter-spacing: 0; vertical-align: middle; }
-.works-index-heading > span { font-size: 11px; color: var(--color-muted-text); }
+.works-index-heading h2 span { font-family: var(--font-ui); font-size: 12px; letter-spacing: 0; vertical-align: middle; }
+.works-index-heading > span { font-size: 12px; color: var(--color-muted-text); }
 .works-index-list { list-style: none; padding: 0; margin: 0; }
 .works-index-list a { display: grid; grid-template-columns: 120px 1fr 130px 20px; gap: 20px; align-items: baseline; min-block-size: 64px; padding: 20px 0; border-top: 1px solid var(--color-hairline); }
-.works-index-list time, .works-index-type { font-size: 10px; color: var(--color-muted-text); }
+.works-index-list time, .works-index-type { font-size: 12px; color: var(--color-muted-text); }
 .works-index-name { font-family: var(--font-display-ko); font-size: clamp(15px, 1.4vw, 21px); line-height: 1.55; word-break: keep-all; }
 .works-index-list a > span:last-child { text-align: right; }
-.works-source-note { margin-top: 28px; font-size: 11px; color: var(--color-muted-text); }
+.works-source-note { margin-top: 28px; font-size: 12px; color: var(--color-muted-text); }
 @media (hover: hover) and (pointer: fine) {
   .works-record-link:hover .works-caption-arrow { transform: translate(3px, -3px); }
   .works-card[data-kind="album"] .works-record-link:hover .works-image-material { transform: perspective(1100px) translateY(-4px) rotateY(calc(-2deg + var(--material-x) * 3deg)) rotateX(calc(var(--material-y) * -1.5deg)); filter: drop-shadow(6px 16px 10px #34251432); }
@@ -101,14 +101,14 @@
   .works-world-label-performance { font-size: 9vw; bottom: 44px; }
   .works-world-date { font-size: 80px; left: 55%; top: 25%; }
   .works-index-list a { grid-template-columns: 88px 1fr 90px 16px; gap: 12px; }
-  .works-index-type { font-size: 8px; }
+  .works-index-type { font-size: 12px; }
 }
 @media (max-width: 600px) {
   .works-page { padding-top: 100px; padding-bottom: 72px; }
-  .works-opening-top { font-size: 8px; letter-spacing: .04em; }
+  .works-opening-top { font-size: 12px; letter-spacing: .04em; }
   .works-opening-top > a { gap: 10px; }
   .works-opening h1 { margin-top: 12px; font-size: clamp(100px, 28vw, 164px); }
-  .works-opening-bottom { margin-top: 23px; margin-bottom: 34px; gap: 8px; font-size: 10px; }
+  .works-opening-bottom { margin-top: 23px; margin-bottom: 34px; gap: 8px; font-size: 12px; }
   .works-opening-bottom > span { font-size: 16px; white-space: nowrap; }
   .works-worlds { block-size: clamp(800px, 240vw, 1110px); margin-top: 26px; }
   .works-world-label-album { top: 0; left: 0; font-size: 23vw; }
@@ -120,8 +120,8 @@
   .works-threshold { margin-top: 18px; margin-bottom: 18px; gap: 20px; }
   .works-threshold > span:first-child { font-size: 44px; }
   .works-filters { justify-content: space-between; flex-wrap: nowrap; inline-size: 100%; column-gap: 12px; }
-  .works-filters > button { font-size: 9px; gap: 5px; }
-  .works-filter-count { font-size: 8px; }
+  .works-filters > button { font-size: 12px; gap: 5px; }
+  .works-filter-count { font-size: 12px; }
   .works-grid { gap: 58px 14px; margin-top: 32px; margin-bottom: 72px; }
   .works-card[data-emphasis="portal"][data-kind="album"] { grid-column: 1 / span 6; }
   .works-card[data-emphasis="portal"][data-kind="performance"] { grid-column: 8 / span 5; }
@@ -131,9 +131,9 @@
   .works-card[data-kind="performance"][data-emphasis="major"] { grid-column: 2 / span 10; }
   .works-record-caption { margin-top: 18px; }
   .works-record-caption h2 { font-size: 18px; }
-  .works-record-caption p { font-size: 11px; }
+  .works-record-caption p { font-size: 12px; }
   .works-card[data-emphasis="portal"] .works-record-caption h2 { font-size: 13px; line-height: 1.7; }
-  .works-card[data-emphasis="portal"] .works-record-caption p { flex-wrap: wrap; gap: 2px 8px; font-size: 10px; }
+  .works-card[data-emphasis="portal"] .works-record-caption p { flex-wrap: wrap; gap: 2px 8px; font-size: 12px; }
   .works-page[data-filter="albums"] .works-card:nth-child(n), .works-page[data-filter="performances"] .works-card:nth-child(n) { grid-column: 1 / -1; margin-top: 0; }
   .works-page[data-filter="albums"] .works-card[data-emphasis="portal"] h2, .works-page[data-filter="performances"] .works-card[data-emphasis="portal"] h2 { font-size: 18px; }
   .works-page:not([data-worlds-ready="true"]) .works-card:nth-child(n) { grid-column: 1 / -1; }

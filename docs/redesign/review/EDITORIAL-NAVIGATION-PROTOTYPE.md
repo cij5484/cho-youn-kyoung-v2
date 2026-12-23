@@ -223,3 +223,9 @@ Type/lint, six model/timing checks and development-preview build passed. Local b
 control top12/bottom56px and panel top68px, with45-degree open rotation. Full browser suite not run.
 User subsequently authorized PR/merge for Mac continuation. This follow-up is included in that delivery;
 the owning PR/Pages checks record the final commit and deployment result.
+
+## Header while reading — 2026-12-23 local revision
+
+The transparent header used to print over page text. Scrolling down more than 24px now fades the artist name and the word
+MENU and leaves only the plus symbol; scrolling up, the page top, hover or keyboard focus brings the words back. The
+MENU button stays in place and operable throughout, and the measured header box does not change.

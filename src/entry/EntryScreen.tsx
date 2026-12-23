@@ -68,10 +68,10 @@ export default function EntryScreen({ href }: { href: (mode: Edition) => string 
     setActive(mode); if (mode === 'immersive') setLoaded(true)
   }
   return <div className="entry-screen" data-active={active || 'balanced'}>
-    <header className="entry-header"><span>CHO YOUN KYOUNG</span><span>HAEGEUM ARTIST</span></header>
+    <header className="entry-header"><span>CHO YOUN KYOUNG</span><span>해금 연주자</span></header>
     <main className="entry-split" onPointerLeave={() => { if (matchMedia('(hover: hover)').matches) { setActive(null); setSelected(null) } }}
       onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) { setActive(null); setSelected(null) } }}>
-      {(['classic', 'immersive'] as const).map((mode, index) => <section key={mode} className={`entry-side entry-${mode}`}
+      {(['classic', 'immersive'] as const).map(mode => <section key={mode} className={`entry-side entry-${mode}`}
         onPointerEnter={event => { if (event.pointerType === 'mouse') preview(mode) }} onFocus={() => preview(mode)} aria-label={mode === 'classic' ? 'Classic — 사진과 기록' : 'Immersive — 공간과 음악'}>
         <div className="entry-world" aria-hidden="true">
           {mode === 'classic' ? <div className="entry-classic-portrait">{Array.from({ length: 7 }, (_, slice) => <div className="entry-slice" key={slice} style={{ '--slice': slice, clipPath: `inset(0 ${Math.max(0, 100 - (slice + 1) * 100 / 7 - .15)}% 0 ${Math.max(0, slice * 100 / 7 - .15)}%)` } as CSSProperties}><img src={portrait} alt="" decoding="async"/></div>)}</div>
@@ -81,11 +81,11 @@ export default function EntryScreen({ href }: { href: (mode: Edition) => string 
           if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
           if (selected !== mode) { event.preventDefault(); setSelected(mode); preview(mode) }
         }} aria-label={`${mode === 'classic' ? 'Classic' : 'Immersive'} ${selected === mode ? '접속' : '미리보기'}`}>
-          <span className="entry-choice-copy"><span className="entry-number">0{index + 1}</span><span className="entry-title">{mode === 'classic' ? 'Classic' : 'Immersive'}<i>.</i></span>
+          <span className="entry-choice-copy"><span className="entry-title">{mode === 'classic' ? 'Classic' : 'Immersive'}</span>
           <span className="entry-description">{mode === 'classic' ? '사진과 기록' : '공간과 음악'}</span></span>
         </a>
       </section>)}
     </main>
-    <footer className="entry-footer"><span>조윤경</span><span role="status">SELECT AN EXPERIENCE</span></footer>
+    <footer className="entry-footer"><span>조윤경</span></footer>
   </div>
 }

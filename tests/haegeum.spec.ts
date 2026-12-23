@@ -107,7 +107,7 @@ test('keyboard skip, menu Esc restore, scroll release and semantic KO/EN counter
   await expect(page.locator('dialog')).toHaveAttribute('data-phase','open');await page.keyboard.press('Escape');await expect(page.locator('dialog')).not.toBeVisible();await expect(button).toBeFocused()
   await button.press('Enter');await expect(page.locator('dialog')).toHaveAttribute('data-phase','open');await page.getByRole('link',{name:'English',exact:true}).click()
   await expect(page).toHaveURL(/\/en\/?$/);await expect(page.locator('html')).toHaveAttribute('lang','en');await expect(page.locator('.haegeum-experience')).toBeVisible()
-  const skip=page.getByRole('link',{name:'SKIP SEQUENCE ↓',exact:true});await skip.focus();await expect(skip).toBeInViewport();await skip.press('Enter');await expect(page.locator('#haegeum-end')).toBeFocused()
+  const skip=page.getByRole('link',{name:'건너뛰기',exact:true});await skip.focus();await expect(skip).toBeInViewport();await skip.press('Enter');await expect(page.locator('#haegeum-end')).toBeFocused()
   expect(await page.evaluate(()=>document.body.style.overflow)).not.toBe('hidden')
   await page.screenshot({path:info.outputPath('keyboard-boundary.png')})
 })

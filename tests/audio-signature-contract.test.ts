@@ -24,6 +24,26 @@ test('authored energy damping, player bounds and continuous handoff remain intac
   assert.ok(compact.includes('cy + (projectedY - cy) * (width <= 600 ? .28 : 1)'))
   assert.doesNotMatch(renderer, /projectedY < cy|box.height \/ 2 - 20/)
   assert.ok(compact.includes('point[position] = target[position] + target[velocity] * dt + (delta + step) * decay'))
-  assert.match(renderer, /copy\(signatureAudioHandoff\.getPagePair\(ambient\(now\)\)!\)/)
+  assert.ok(compact.includes("if (!points || mode === 'page') { copy(page); shown = 1 }"))
+  assert.ok(compact.includes("mode === 'return' && page ? page : playerTargets(now, dt)"))
   assert.match(renderer, /signatureAudioHandoff\.setActive\(false\); mode = 'tail'/)
+})
+
+test('a page without its own pair keeps both points inside the player bar', () => {
+  // The page alone decides: no invented starting position outside the bar.
+  assert.match(renderer, /page = signatureAudioHandoff\.getPagePair\(\)/)
+  assert.doesNotMatch(renderer, /ambient\(|getPagePair\([^)]/)
+  assert.ok(compact.includes("else if (!page && mode !== 'docked') { copy(playerTargets(now, 0)); shown = 0 signatureAudioHandoff.setActive(true); mode = 'docked' }"))
+  // Stop fades in place, a quick restart resumes there, and a pair lost mid-flight ends at once.
+  assert.ok(compact.includes("else if (!page && mode === 'docked') mode = 'leave'"))
+  assert.ok(compact.includes("if (mode === 'leave') mode = 'docked'"))
+  assert.ok(compact.includes("else if (!page && mode !== 'leave') release()"))
+  assert.ok(compact.includes("if (mode === 'leave' && (!playerBox || shown <= 0)) release()"))
+  // Letting go gives HOME its own points back, and the fade really runs down.
+  assert.ok(compact.includes("function release() { signatureAudioHandoff.setActive(false); mode = 'page'; points = null"))
+  assert.ok(compact.includes("shown = Math.max(0, Math.min(1, shown + (mode === 'leave' ? -dt : dt) / .25))"))
+  // Both in-bar states are clipped to the bar and share the fade.
+  assert.ok(compact.includes("if ((mode === 'docked' || mode === 'leave') && playerBox) {"))
+  assert.ok(compact.includes('context.rect(playerBox.left + 3, playerBox.top + 3, playerBox.width - 6, playerBox.height - 6); context.clip()'))
+  assert.match(renderer, /globalAlpha = .*\* shown\n/)
 })

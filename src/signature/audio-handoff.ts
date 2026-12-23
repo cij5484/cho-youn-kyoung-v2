@@ -20,13 +20,12 @@ export const signatureAudioHandoff = {
     if (id) { const pair = pages.get(owner); if (pair) delete pair[id] }
     else pages.delete(owner)
   },
-  getPagePair(fallback?: SignatureAudioPair): SignatureAudioPair | null {
+  getPagePair(): SignatureAudioPair | null {
     const pair: Partial<SignatureAudioPair> = {}
     for (const current of pages.values()) for (const id of ['haegeum', 'janggu'] as const) {
       const point = current[id]
       if (point && (!pair[id] || point.time >= pair[id]!.time)) pair[id] = point
     }
-    pair.haegeum ??= fallback?.haegeum; pair.janggu ??= fallback?.janggu
     return pair.haegeum && pair.janggu ? pair as SignatureAudioPair : null
   },
   isActive: () => active,

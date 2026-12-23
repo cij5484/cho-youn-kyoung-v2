@@ -56,7 +56,7 @@
 .performance-time-entry h3 { font:400 clamp(29px,3vw,46px)/1.4 var(--font-display-ko); letter-spacing:-.06em; margin:16px 0; word-break:keep-all; }
 .performance-time-composer { font:12px/1.7 var(--font-ui); letter-spacing:.03em; }
 .performance-time-note { font:14px/1.9 var(--font-body); word-break:keep-all; margin-top:18px !important; max-width:46em; }
-.performance-time-instrumentation { font:11px/1.8 var(--font-ui); color:var(--text-secondary); margin-top:16px !important; }
+.performance-time-instrumentation { font:13px/1.8 var(--font-ui); color:var(--text-secondary); margin-top:16px !important; }
 .performance-time-path[data-motion=active] { height:650svh; }
 .performance-time-path[data-motion=active] .performance-time-stage { position:sticky; top:70px; height:calc(100svh - 70px); overflow:hidden; }
 .performance-time-path[data-motion=active] .performance-time-map { height:38%; margin:16px 0 0; }
@@ -99,11 +99,11 @@
   .performance-time-year { font-size:70px; }
   .performance-time-path[data-motion=active] .performance-time-entry h3 { font-size:30px; margin:10px 0; }
   .performance-time-note { font-size:12px; line-height:1.85; margin-top:12px !important; }
-  .performance-time-instrumentation { font-size:10px; }
+  .performance-time-instrumentation { font-size:13px; }
   .performance-time-path[data-overview=true] .performance-time-readings { grid-template-columns:repeat(2,1fr); gap:12px 20px; }
   .performance-time-path[data-overview=true] .performance-time-entry { padding:10px 0; }
   .performance-time-path[data-overview=true] .performance-time-year { font-size:32px; }
   .performance-time-path[data-overview=true] .performance-time-entry h3 { font-size:18px; }
-  .performance-time-path[data-overview=true] .performance-time-composer { font-size:10px; }
+  .performance-time-path[data-overview=true] .performance-time-composer { font-size:12px; }
   .performance-time-landmark text { font-size:16px; }
 }

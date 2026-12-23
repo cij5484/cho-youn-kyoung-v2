@@ -215,3 +215,46 @@ receipt. No deployment, WORKS or following HOME scene.
   those regions; other percussive candidates remain unverified. Evidence retains original pre-feedback extraction.
 - Result/evidence own actual Full/browser/performance/video outcomes. New B is for visual review, not automatic
   QUALITY APPROVED/FROZEN/canonical selection. No delivery, deployment, WORKS or following HOME Scene.
+
+## 2026-12-23 — Foundation pass before the next design stage
+
+User approved Stage 1 fixes with the present design retained, and asked for a much stronger design using three.js next.
+Minimum small text is 12px outside the protected HOME 04 scene. The header reduces to its menu symbol while reading down.
+[HANDOFF §26](../../../CODEX-HANDOFF.md) owns status and checks. 3D direction choice stays with the user.
+
+User wording rule: keep on-screen text to a minimum and write it the way a person would. Numbered section labels,
+English labels that repeat the heading, slogans, usage hints and decorative full stops are out; plain Korean headings
+and the artist's own printed words, credits and dates stay. The Haegeum stages name the part shown: 주아, 유현과 중현,
+울림통, 해금. This supersedes the older label lists in HOME and the Haegeum transition guide. HOME 04's own heading is
+unchanged until the user decides, and `AI-GENERATED VISUAL STUDY` stays while that generated picture is used.
+
+## 2026-12-23 — Strings and Landscape, stage 1
+
+The user picked both sketches, approved the [design](STRINGS-LANDSCAPE-DESIGN.md) and asked to start. Stage 1 covers only
+how the strings and the 29 landscapes look, and a quieter set of subpages. Both scenes stay in their Labs until the user
+has seen them. The two coloured lines now belong to HOME; subpages keep the two points inside the player bar only.
+The user also asked that work run one task at a time, because it shares a computer that is in use.
+
+## 2026-12-23 — Strings and Landscape, stage 2
+
+After seeing stage 1 the user asked for stage 2, movement and speed. Both scenes now move with the recordings' stored
+analysis on a silent clock, still only in their Labs. Pages, the player and HOME are unchanged until stage 3.
+
+## 2026-12-23 — Wording pass and stage 2 review fixes
+
+The user asked for as few explanations and phrases as possible and nothing that shows up again and again, and allowed a
+review through the Gemini command line. Only the public wording of the site was sent. Repeated facts, labels and closing lines were
+removed on ABOUT, MEDIA, CONTACT, WORKS, album and performance pages; artist, work, venue and article names are unchanged.
+Kept against the outside advice: the label on generated pictures and the English page titles. HOME 04 is untouched.
+The separate code review of stage 2 found ten faults; all are fixed. Nothing is committed or deployed.
+
+## 2026-12-23 — Strings and Landscape, stage 3
+
+The user asked for stage 3. The strings replace the entry chooser and the LISTEN lines, the landscapes replace the dark
+album track section. This supersedes the B2 bow drawing and the P2K comparisons; the first 155svh of HOME, the LISTEN playback rules,
+HOME 04 and every address are unchanged. Local only: publishing needs the user's separate word.
+
+## 2026-12-23 — Entry and LISTEN back to the earlier screens
+
+After seeing stage 3 the user preferred the earlier entry chooser and HOME LISTEN. Both are restored, with their B2 bow drawing and P2K
+comparisons; this cancels their part of the stage 3 entry above. The shorter wording stays. The album landscapes stay for review.

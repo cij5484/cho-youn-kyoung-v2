@@ -2,6 +2,11 @@
 
 2026-09-09 / user-approved sitewide identity, WORKS A locally implemented, future pages unimplemented.
 
+> **2026-12-23 변경 (사용자 승인: [설계 §4](STRINGS-LANDSCAPE-DESIGN.md)).** 두 점은 HOME에만 남는다. WORKS, 음반, 공연, MEDIA, ABOUT,
+> CONTACT의 선과 `AlbumSignaturePair` `WorksSignaturePair`는 지웠다. 음악을 틀면 HOME에서는 지금처럼 재생 막대로 날아가고,
+> 자기 점이 없는 페이지에서는 재생 막대 안에서만 나타났다 사라진다. ABOUT 확대 사진첩의 두 리본은 이 변경에 들어가지 않았다.
+> 아래에서 이와 다른 내용(WORKS A 적용, Future page roles, "마지막 가시 영역까지 남긴다")은 지난 기록이다.
+
 **같은 두 존재, 다른 페이지 choreography.** HOME은 기존 canonical owner를 유지한다.
 공통 identity의 코드 owner는 `src/signature/two-point-contract.ts`이며 HOME runtime의 재작성/대체가 아니다.
 

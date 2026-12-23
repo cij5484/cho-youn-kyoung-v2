@@ -48,7 +48,7 @@ not visual quality approval. Existing uncommitted audio work is preserved separa
   Performance branch; the existing Album entry behavior is unchanged.
   Archive uses two full-frame leaflet derivatives with provenance in `src/performance-detail/source-manifest.json`.
   Phase 4 (2026-09-12) restores the V1 full program notes in the existing text reader, including the solo work’s historical paragraph. Its source context remains distinct from the artist note; no invented reconciliation. See [restoration audit](review/V1-CONTENT-RESTORATION.md).
-- Existing navigation and `AlbumSignaturePair` anchor/handoff contract are reused. Native dialog provides full-size
+- Existing navigation is reused; the red/violet signature lines were removed on 2026-12-23. Native dialog provides full-size
   printed material viewing, keyboard navigation and zoom, plus complete text reading on compact screens.
   Native scroll drives the sticky scene sequence; reduced motion retains ordinary readable sections.
 - Current motion reference is the actual SVGMaskScrollTransition source, with GSAP explicitly authorized.

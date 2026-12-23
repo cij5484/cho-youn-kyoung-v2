@@ -102,7 +102,7 @@ export function TimePathProgram({ program, onRead }: { program: TimeProgram[]; o
 
   return <section ref={root} id="performance-program" className="performance-time-path" data-motion="static" style={{ '--time-count': program.length } as CSSProperties} aria-labelledby={`${uid}-title`}>
     <div className="performance-time-stage">
-      <header className="performance-time-header"><p className="performance-kicker">PROGRAM</p><h2 id={`${uid}-title`}>곡목</h2></header>
+      <header className="performance-time-header"><h2 id={`${uid}-title`}>곡목</h2></header>
       <nav className="performance-time-nav" aria-label="프로그램 연도">{program.map((work, index) => <button key={`${work.year}-${work.title}`} type="button" data-time-year={index} onClick={() => navigate(index)}>{work.year ?? String(index + 1).padStart(2, '0')}</button>)}</nav>
       <svg className="performance-time-map" viewBox="0 0 1000 600" role="group" aria-label="연도별 곡 해설 선택">
         <defs>{initial.segments.map((d, index) => <path key={index} d={d} data-time-segment/>)}</defs>

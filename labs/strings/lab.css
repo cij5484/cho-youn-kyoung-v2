@@ -1,0 +1,43 @@
+html,body{height:100%;margin:0;overflow:hidden;background:var(--color-canvas);color:var(--color-ink)}
+.stage,.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage canvas{opacity:0;transition:opacity .5s}
+.stage[data-state=ready] canvas{opacity:1}
+main{position:absolute;inset:0;transition:color .14s linear .43s}
+/* The dark ground exists only in the picture: without it the text stays ink. It turns when the ground passes mid tone. */
+body[data-dark]:has(.stage[data-state=ready]) main{color:#f1ebdf;transition-delay:.63s}
+body[data-framing=entry] main[data-for=listen],body[data-framing=listen] main[data-for=entry],body[data-bare] .lab{display:none}
+main>*{position:absolute;margin:0;line-height:1;white-space:nowrap}
+main a,main button{display:inline-flex;align-items:center;min-height:48px;padding:0;border:0;background:none;color:inherit;text-decoration:none;cursor:pointer;font:500 clamp(18px,1.55vw,24px)/1 var(--font-display-ko)}
+main :is(a,button):focus-visible{outline:2px solid currentColor;outline-offset:6px}
+.listen{gap:.6em}
+.listen i{width:.62em;height:.72em;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.listen[data-playing] i{clip-path:polygon(0 0,34% 0,34% 100%,66% 100%,66% 0,100% 0,100% 100%,66% 100%,66% 100%,0 100%)}
+
+/* near and far: the shots in src/strings/scene.ts, plus room for each string at its widest. */
+body{--near:22vw;--far:78.8vw;--air:clamp(18px,2.4vw,44px);--left:calc(var(--near) + var(--air));--right:calc(100vw - var(--far) + var(--air));--foot:max(clamp(20px,5svh,56px),env(safe-area-inset-bottom))}
+body[data-framing=listen]{--near:20.4vw;--far:79.6vw;--air:clamp(12px,1.2vw,24px)}
+
+[data-for=entry] h1{left:50vw;top:58svh;translate:-50% -50%;font:500 min(15.5vw,34svh)/1 var(--font-display-ko);letter-spacing:-.02em}
+.instrument{left:var(--left);bottom:calc(var(--foot) + 15px);font:500 clamp(18px,1.55vw,24px)/1 var(--font-display-ko)}
+[data-for=entry] .listen{left:50vw;translate:-50% 0;bottom:var(--foot)}
+.enter{right:var(--right);bottom:var(--foot)}
+main .classic{right:clamp(18px,2.6vw,44px);bottom:var(--foot);font:500 clamp(15px,1.15vw,18px)/1 var(--font-display)}
+
+[data-for=listen] h1{left:calc((var(--near) + var(--far))/2);top:63svh;translate:-50% -50%;font:500 min(17.4vw,44svh)/.8 var(--font-display);letter-spacing:-.018em}
+.piece{left:var(--left);bottom:calc(var(--foot) + 16px);font:400 clamp(14px,1.15vw,18px)/1 var(--font-display-ko)}
+[data-for=listen] .listen{right:var(--right);bottom:var(--foot)}
+
+@media (max-aspect-ratio:4/5){
+  body{--near:19vw;--far:83vw;--air:clamp(10px,3vw,30px)}
+  body[data-framing=listen]{--near:22vw;--far:81vw;--air:clamp(8px,2vw,20px)}
+  [data-for=entry] h1{left:50vw;top:55svh;writing-mode:vertical-rl;font-size:min(38vw,19svh);letter-spacing:.02em}
+  [data-for=listen] h1{top:52svh;writing-mode:vertical-rl;font-size:min(34vw,15.5svh)}
+  .instrument{bottom:auto;top:27svh}
+  [data-for=entry] .listen{left:var(--left);translate:none}
+  main .classic{right:var(--right);bottom:calc(var(--foot) + 60px)}
+  .piece{bottom:calc(var(--foot) + 62px);line-height:1.6}
+  .piece span{display:block}
+  [data-for=listen] .listen{right:auto;left:var(--left)}
+}
+.lab{position:absolute;left:0;top:0;display:flex;background:#fff;color:#111;border:1px solid #111;font:12px/1 sans-serif;opacity:.85}
+.lab>*{padding:10px 12px;border:0;border-right:1px solid #111;background:none;color:inherit;font:inherit;text-decoration:none;cursor:pointer}

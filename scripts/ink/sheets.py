@@ -1,0 +1,11 @@
+SHEETS.update(peaks1=('land',7,.02,3),peaks2=('land',7,.02,2))
+SHEETS.update(dome=('land',7,.02,1))
+SEAL['peaks1-1']=[[(24,285),(12,470)]]
+SHEETS.update(hills1=('land',7,.02,3))
+SHEETS.update(hills2=('land',9,.05,2),far1=('land',11,.02,4),falls=('land',9,.004,2),cliffs=(('land','tree','land'),7,.02,3),pine1=('tree',12,.05,1),pines2=('tree',11,.03,3))
+REACH['cliffs-1']=2
+SHEETS.update(willow=('tree',40,.01,1),reeds=('plant',14,.02,3),banks=('land',14,.02,3),boats=('body',14,.02,4),people=('body',12,.02,4),cranes=('body',10,.02,5),geese=('body',10,.02,6),
+ plum=('tree',24,.03,2),pillars=('land',9,.02,3),waves=('body',14,.02,4),grove=('plant',24,.05,2),bamboo=('plant',22,.03,3),maples=(('land','tree'),14,.05,2),rapids=('body',14,.03,3),snow=('snow',18,.03,3),
+ temple=(('land','body'),12,.03,2),village=('land',12,.03,2),tower=('land',10,.03,2),screens=('land',10,.03,3),spreadpine=(('tree','body'),14,.05,2),birds=('body',10,.01,6))
+SHEETS.update(peaks3=('land',9,.03,2))
+REACH.update({'maples-1':2,'screens-1':2,'screens-2':2})

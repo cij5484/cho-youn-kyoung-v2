@@ -3,9 +3,7 @@
 .atmospheric-stage { position: sticky; top: 0; height: 100svh; overflow: clip; touch-action: pinch-zoom; cursor: grab; }
 .atmospheric-stage[data-dragging="true"] { cursor: grabbing; user-select: none; }
 .atmospheric-heading { position: absolute; top: clamp(100px, 13svh, 140px); left: max(var(--page-gutter), calc((100vw - 1660px) / 2)); z-index: 1; }
-.atmospheric-heading p { font: 9px var(--font-ui); letter-spacing: .14em; }
 .atmospheric-heading h1 { margin: 10px 0 0 -.045em; font: 450 clamp(84px, 9vw, 145px)/.9 var(--font-display); letter-spacing: -.065em; }
-.atmospheric-heading h1 span { color: var(--color-accent); }
 .works-helix-space { position: absolute; inset: 0; perspective: 1100px; transform-style: preserve-3d; pointer-events: none; }
 .works-helix-card { position: absolute; left: 43%; top: 49%; width: 200px; margin: 0; transform-style: preserve-3d; backface-visibility: hidden; }
 .works-helix-card img { display: block; width: 100%; height: auto; box-shadow: 0 10px 30px #27201612; }
@@ -20,16 +18,16 @@
 .works-helix-caption :is(.works-helix-kicker,.works-helix-meta,a) { opacity: 0; transform: translateY(10px); transition: opacity .2s, transform .2s; }
 .works-helix-caption[data-caption-state="in"] :is(.works-helix-kicker,.works-helix-meta,a) { opacity: 1; transform: translateY(0); transition-duration: .4s; transition-delay: .5s; }
 .works-helix-caption[data-caption-state="in"] .works-helix-kicker { transition-delay: .22s; }
-.works-helix-kicker { font: 10px var(--font-ui); letter-spacing: .1em; }
+.works-helix-kicker { font: 12px var(--font-ui); letter-spacing: .1em; }
 .works-helix-caption h2 { margin: 18px 0 12px; font: 450 clamp(24px, 2.5vw, 40px)/1.4 var(--font-display-ko); letter-spacing: -.05em; word-break: keep-all; }
-.works-helix-meta { display: grid; gap: 8px; font: 11px/1.7 var(--font-body); color: var(--color-muted-text); }
+.works-helix-meta { display: grid; gap: 8px; font: 13px/1.7 var(--font-body); color: var(--color-muted-text); }
 .works-helix-caption a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 18px; font-size: 12px; text-decoration: none; border-bottom: 1px solid var(--color-ink); }
 .works-helix-steps { position: absolute; bottom: 55px; left: 50%; transform: translateX(-50%); display: flex; gap: clamp(6px, 1.5vw, 24px); }
 .works-helix-steps button { position: relative; min-width: 36px; min-height: 44px; font: 14px var(--font-display); color: var(--color-muted-text); }
 .works-helix-steps button::after { content: ''; position: absolute; bottom: 0; left: 15%; width: 70%; height: 1px; background: currentColor; transform: scaleX(0); transition: transform .3s; }
 .works-helix-steps button[aria-current="true"] { color: var(--color-ink); }
 .works-helix-steps button[aria-current="true"]::after { transform: scaleX(1); }
-.atmospheric-index { position: absolute; right: var(--page-gutter); bottom: 55px; display: flex; align-items: center; min-height: 44px; font: 11px var(--font-ui); text-decoration: none; }
+.atmospheric-index { position: absolute; right: var(--page-gutter); bottom: 55px; display: flex; align-items: center; min-height: 44px; font: 12px var(--font-ui); text-decoration: none; }
 .works-helix :is(a,button):focus-visible { outline: 2px solid var(--color-ink); outline-offset: 5px; }
 .works-helix .atmospheric-archive { opacity: var(--works-assembly, 0); }
 .works-helix .atmospheric-archive-inner::before { background: transparent; }
@@ -43,8 +41,8 @@
   .works-helix-card { left: 50%; top: 45%; }
   .works-helix-captions { left: var(--page-gutter); right: var(--page-gutter); top: 72%; }
   .works-helix-caption h2 { font-size: clamp(24px, 5vw, 34px); margin: 8px 0; }
-  .works-helix-kicker { font-size: 9px; }
-  .works-helix-meta { display: flex; flex-wrap: wrap; gap: 5px 16px; font-size: 10px; }
+  .works-helix-kicker { font-size: 12px; }
+  .works-helix-meta { display: flex; flex-wrap: wrap; gap: 5px 16px; font-size: 13px; }
   .works-helix-caption a { position: absolute; right: 0; top: 0; margin: 0; }
   .works-helix-steps { bottom: 18px; left: var(--page-gutter); transform: none; gap: 3px; }
   .works-helix-steps button { min-width: 30px; }

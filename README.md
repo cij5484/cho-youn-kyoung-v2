@@ -300,6 +300,19 @@ buffered replay, 320px caption, Safari focus/type-mask 보완. Full 38 Node +255
 정확한 결과는 완료 보고를 따릅니다. 배포 없음. **REVIEW READY / FREEZE CANDIDATE → STOP → 사용자 승인**.
 
 
+### 3D 장면 — 현재 (2026-12-23)
+
+음반 수록곡의 수묵 산은 `src/landscape`가 `src/gl/stage.ts` 위에서 그립니다. 두 줄 장면(`src/strings`)은 사용자가 이전 화면을 골라 페이지에서 뺐고, 따로 보는 화면만 남아 있습니다.
+[설계](docs/redesign/review/STRINGS-LANDSCAPE-DESIGN.md)가 정본입니다.
+
+```sh
+npm run dev:strings      # 4187, 줄만 따로 보기
+npm run dev:landscape    # 4188, 산만 따로 보기
+npm run test:scenes
+```
+
+산의 모습이 바뀌면 정지 그림도 다시 뽑습니다. 사이트를 켜 둔 채 `node scripts/capture-scene-stills.mjs http://127.0.0.1:4180`.
+
 ### P2I — SOUND Bow Contact Choreography (development only)
 
 Start `npm.cmd run dev:sound`. [Canonical B2 / LONG 460ms / Electric Violet](http://127.0.0.1:4179/) has no comparison UI. Development comparisons: [A · line only](http://127.0.0.1:4179/?compare=a),

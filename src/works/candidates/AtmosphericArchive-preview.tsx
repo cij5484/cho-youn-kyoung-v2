@@ -42,10 +42,10 @@ export function AtmosphericArchivePreview({ filter }: { filter: WorksFilter }) {
       return <li key={record.id} data-preview-row="" data-preview-active={index === 0}>
         <a href={albumStudyHref(record)} onClick={enter} data-preview-source={asset.src}
           data-preview-aspect={asset.width / asset.height} data-preview-title={record.title}
-          data-preview-date={workDate(record)} data-work-id={record.id}>
+          data-work-id={record.id}>
           <span className="archive-preview-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
           <span className="archive-preview-name">{record.title.replace(/^조윤경\s+/, '')}
-            <span className="archive-preview-meta">{record.venue ?? (record.releaseState === 'announced' ? '발매 예정' : 'ALBUM')}</span>
+            <span className="archive-preview-meta">{record.venue ?? (record.releaseState === 'announced' ? '발매 예정' : '음반')}</span>
           </span>
           <time dateTime={record.date ?? String(record.year)}>{workDate(record)}</time>
           <span className="archive-preview-arrow" aria-hidden="true">↗</span>
@@ -57,7 +57,6 @@ export function AtmosphericArchivePreview({ filter }: { filter: WorksFilter }) {
         <img src={image.src} width={image.width} height={image.height} data-preview-aspect={image.width / image.height} alt={first.title} loading="lazy" decoding="async" />
         <div className="archive-preview-canvas" aria-hidden="true" />
       </a>
-      <figcaption><span data-preview-caption="">{first.title}</span><span data-preview-year="">{workDate(first)}</span></figcaption>
     </figure>
   </div>
 }
