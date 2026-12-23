@@ -1,6 +1,6 @@
 .sound-experience { position: relative; --sound-entry: 0; --sound-release: 0; }
 .continues-to-sound { --scroll-distance: 235svh; }
-.sound-region { position: absolute; inset: 155svh 0 0; pointer-events: none; }
+.sound-region { position: absolute; inset: calc(155svh + var(--lead, 0px)) 0 0; pointer-events: none; }
 .sound-surface { position: sticky; top: 0; block-size: max(620px, 100svh); color: var(--color-ink); isolation: isolate; }
 [data-sound-ready="false"] .sound-surface > :not(audio, .sound-anchor) { clip-path: inset(0 0 calc((1 - var(--sound-entry)) * 100%) 0); }
 .sound-anchor { position: absolute; top: calc(80svh + var(--space-9)); left: 0; inline-size: 1px; block-size: 1px; }

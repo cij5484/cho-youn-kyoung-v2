@@ -1,4 +1,4 @@
-import { measureSoundScrollGeometry, soundFocusFrame } from './scroll-geometry.ts'
+import { openingLead, measureSoundScrollGeometry, soundFocusFrame } from './scroll-geometry.ts'
 
 /** The same authored denominator as Hero; mobile can land inside its additional end hold. */
 export function soundFocusTarget(root: HTMLElement) {
@@ -11,7 +11,7 @@ export function soundFocusTarget(root: HTMLElement) {
     return { top: scrollY + panel.getBoundingClientRect().top - obstruction, progress: 1 }
   }
   const frame = soundFocusFrame(measureSoundScrollGeometry(scene, stage), stage.offsetHeight, obstruction)
-  return { top: scrollY + scene.getBoundingClientRect().top + frame.offset, progress: frame.progress }
+  return { top: scrollY + scene.getBoundingClientRect().top + openingLead(scene) + frame.offset, progress: frame.progress }
 }
 
 /** One activation, one native smooth scroll. Direct user input cancels; no scroll listener re-snaps. */

@@ -121,16 +121,18 @@ export function mountWorksHelix(root: HTMLElement) {
     go(stop + direction)
   }
   function inOpening() {
-    return !reduced.matches && scrollY >= start - height*.2 && scrollY < start + range - 2
+    return !reduced.matches && scrollY >= start - 2 && scrollY < start + range - 2
       && !document.querySelector('dialog[open]')
   }
   function wheel(event: WheelEvent) {
+    // Coming down out of the ink: this gesture ends at the first work, the next one moves on.
+    if (scrollY < start - 2) { wheelTime = event.timeStamp; wheelConsumed = true; return }
     const delta = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX
     const returning = delta < 0 && Math.abs(scrollY-start-range) < 3 && !reduced.matches && !document.querySelector('dialog[open]')
     if (event.ctrlKey || (!inOpening() && !returning)) return
     if (!delta || (progressAtScroll() === 0 && delta < 0 && !animation)) return
     event.preventDefault()
-    const now = performance.now(), fresh = now - wheelTime > 180
+    const now = event.timeStamp, fresh = now - wheelTime > 180
     wheelTime = now
     if (fresh) wheelConsumed = false
     if (animation || wheelConsumed) { wheelDistance = 0; wheelConsumed = true; return }

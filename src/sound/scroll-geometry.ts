@@ -8,14 +8,17 @@ export function soundScrollGeometry(actualTravel: number, haegeumOffset: number,
   return { travel, hold: actual - travel }
 }
 
+/** Scrolling spent on the silk before the poster's own timeline begins. */
+export function openingLead(scene: HTMLElement) { return scene.querySelector<HTMLElement>('.silk-lead')?.offsetHeight ?? 0 }
+
 export function measureSoundScrollGeometry(scene: HTMLElement, stage: HTMLElement): SoundScrollGeometry {
-  const actualTravel = scene.offsetHeight - stage.offsetHeight
+  const lead = openingLead(scene), actualTravel = scene.offsetHeight - stage.offsetHeight - lead
   // CSS explicitly opts in only at the mobile breakpoint with motion enabled.
   // An absent marker keeps every existing desktop/Lab destination and denominator unchanged.
   const mobilePacing = getComputedStyle(scene).getPropertyValue('--sound-mobile-pacing').trim() === '1'
   if (!mobilePacing) return soundScrollGeometry(actualTravel, 0, false)
   const region = scene.parentElement?.querySelector<HTMLElement>('.sound-region')
-  return soundScrollGeometry(actualTravel, region?.offsetTop ?? 0, true)
+  return soundScrollGeometry(actualTravel, (region?.offsetTop ?? 0) - lead, true)
 }
 
 /** LISTEN, Revisit and SceneMagnet share one canonical landing; this never starts audio. */

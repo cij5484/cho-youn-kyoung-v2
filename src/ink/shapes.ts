@@ -1,7 +1,7 @@
 /** Where every grain of ink sits in each picture. Four numbers a grain: x, y, z and how dark (below zero: the moving bow). Half the screen's height is 1. */
-export interface Shapes { haegeum: Float32Array; faces: Float32Array; land: Float32Array; kind: Float32Array; name: Float32Array; seed: Float32Array
+export interface Shapes { haegeum: Float32Array; faces: Float32Array; land: Float32Array; kind: Float32Array; seed: Float32Array
   /** The finished paintings, as corners: x, y, z, how dark, and where on the sheet. */
-  prints: { at: Float32Array; uv: Float32Array; kind: Float32Array }; lettering: HTMLCanvasElement; board: readonly [number, number] }
+  prints: { at: Float32Array; uv: Float32Array; kind: Float32Array } }
 type Point = readonly [x: number, y: number, z: number, nx: number, ny: number, nz: number, tone: number]
 
 const TAU = Math.PI * 2
@@ -93,17 +93,21 @@ function sampler(data: Uint8ClampedArray, stride: number, [x0, y0, w, h]: readon
   }
 }
 
-export function shape(count: number, picture: HTMLImageElement, aspect: number, distance: number): Shapes {
-  const random = dice(11), portrait = aspect < .8, out: Shapes = { haegeum: new Float32Array(count * 4), faces: new Float32Array(count * 3), land: new Float32Array(count * 4), kind: new Float32Array(count), name: new Float32Array(count * 4), seed: Float32Array.from({ length: count * 4 }, random), prints: { at: new Float32Array(0), uv: new Float32Array(0), kind: new Float32Array(0) }, lettering: document.createElement('canvas'), board: [1, 1] }
-  for (let i = 0; i < count; i++) { const [x, y, z, nx, ny, nz, tone] = haegeum(random); out.haegeum.set([(x - 520) / 843, (765 - y) / 843, z / 843, tone], i * 4); out.faces.set([nx, -ny, nz], i * 3) }
+/** Stops now and then, so that the page can breathe between the pieces. */
+export function* shape(count: number, picture: HTMLImageElement, aspect: number, distance: number): Generator<undefined, Shapes> {
+  const random = dice(11), out: Shapes = { haegeum: new Float32Array(count * 4), faces: new Float32Array(count * 3), land: new Float32Array(count * 4), kind: new Float32Array(count), seed: Float32Array.from({ length: count * 4 }, random), prints: { at: new Float32Array(0), uv: new Float32Array(0), kind: new Float32Array(0) } }
+  for (let i = 0; i < count; i++) { if (i % 6000 === 0) yield; const [x, y, z, nx, ny, nz, tone] = haegeum(random); out.haegeum.set([(x - 520) / 843, (765 - y) / 843, z / 843, tone], i * 4); out.faces.set([nx, -ny, nz], i * 3) }
 
   const canvas = document.createElement('canvas'), c = canvas.getContext('2d', { willReadFrequently: true })!
   canvas.width = picture.naturalWidth; canvas.height = picture.naturalHeight; c.drawImage(picture, 0, 0)
-  let data = c.getImageData(0, 0, canvas.width, canvas.height).data, stride = canvas.width, first = 0
+  const data = c.getImageData(0, 0, canvas.width, canvas.height).data, stride = canvas.width
+  let first = 0
   const corners: number[] = [], places: number[] = [], kinds: number[] = []
   for (const part of parts(aspect)) {
+    yield
     const at = sampler(data, stride, RECT[part.of]), [, , w, h] = RECT[part.of], far = (distance - part.z) / distance, last = Math.min(count, first + Math.round(part.share * count)), height = part.width * h / w
     for (let i = first; i < last; i++) {
+      if (i % 6000 === 0) yield
       const [u, v, dark] = at(random), mirrored = part.kind < 2 && random() < .24, up = (1 - v) * height
       const y = mirrored ? part.y - up * .62 - .012 : part.y + up
       out.land.set([(part.x + (u - .5) * part.width) * far, y * far, part.z, dark * part.tone * (mirrored ? .36 : 1)], i * 4)
@@ -121,15 +125,5 @@ export function shape(count: number, picture: HTMLImageElement, aspect: number, 
   for (let i = first; i < count; i++) { out.land.set([(random() * 2 - 1) * aspect * 1.2, WATER - random() * .5, random() * .8 - .6, .16], i * 4); out.kind[i] = .5 }
 
   out.prints = { at: new Float32Array(corners), uv: new Float32Array(places), kind: new Float32Array(kinds) }
-  const words = portrait ? ['CHO', 'YOUN', 'KYOUNG'] : ['CHO YOUN', 'KYOUNG'], W = 1400, H = Math.round(W / (portrait ? 1.05 : 2.1))
-  const pad = out.lettering, c2 = pad.getContext('2d', { willReadFrequently: true })!; c2.canvas.width = W; c2.canvas.height = H; c2.fillStyle = '#000'; c2.fillRect(0, 0, W, H); c2.fillStyle = '#fff'; c2.textAlign = 'center'; c2.font = "500 300px 'Cormorant Lab'"
-  const size = 300 * Math.min(W * .97 / Math.max(...words.map(word => c2.measureText(word).width)), H * .98 / words.length / 230); c2.font = `500 ${size}px 'Cormorant Lab'`
-  words.forEach((word, i) => c2.fillText(word, W / 2, H / 2 + (i - (words.length - 1) / 2) * size * .84 + size * .31))
-  data = c2.getImageData(0, 0, W, H).data; stride = W
-  const letters = sampler(data, stride, [0, 0, W, H]), width = Math.min(aspect * 1.72, 2.5), height = width * H / W; out.board = [width, height]
-  for (let i = 0; i < count; i++) {
-    const [u, v] = letters(random), stray = i % 16 === 0, far = random() ** 2
-    out.name.set([(u - .5) * width + (stray ? (random() - .5) * .5 * far : 0), (.5 - v) * height + (stray ? -random() * .5 * far : 0), (random() - .5) * .09, stray ? .3 : 1], i * 4)
-  }
   return out
 }

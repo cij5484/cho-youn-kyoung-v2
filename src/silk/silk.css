@@ -1,0 +1,9 @@
+.sound-experience[data-silk] { --lead: 125svh; }
+.silk-lead { position: absolute; inset-block-start: 0; block-size: var(--lead); inline-size: 0; pointer-events: none; }
+.silk-opening { position: absolute; inset: 0; z-index: 10; pointer-events: none; }
+.silk-opening canvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+.silk-opening img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; transition: opacity .5s, visibility .5s; }
+.silk-opening[data-state="ready"] img { opacity: 0; visibility: hidden; }
+[data-silk="closed"] .poster-scroll { z-index: 11; color: #fff; }
+/* Difference turns white into green over violet. */
+:root:has([data-silk="closed"]) .editorial-navigation.adaptive-navigation { mix-blend-mode: normal; }

@@ -271,3 +271,10 @@ direction to be proposed and approved, not part of this work.
 
 The user liked both proposed three.js directions, violet silk and ink grains, so both were built as a Lab
 ([guide](SHOWPIECE-PROTOTYPES.md)). No page changed. The choice, and measurement on real devices, are open.
+
+## 2026-12-23 — Silk on HOME, ink ahead of WORKS
+
+The user chose places for both prototypes and called the gold name on the silk dated. The silk now covers the HOME first
+screen and is drawn aside by scrolling, with the poster's own lettering standing in its folds; the ink leads in to the
+works. This is an authorized addition to the protected Hero: the poster itself is unchanged
+([guide](SHOWPIECE-PROTOTYPES.md)). The Lab was removed. Not deployed.

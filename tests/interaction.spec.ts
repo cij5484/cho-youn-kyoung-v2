@@ -7,7 +7,7 @@ async function ready(page:Page,path='/'){
   await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.querySelectorAll<HTMLImageElement>('.sound-experience img')].map(i=>i.decode().catch(()=>{})))})
 }
 async function seek(page:Page,p:number){
-  await page.evaluate(p=>{const s=document.querySelector<HTMLElement>('.poster-scene')!;scrollTo(0,s.offsetTop+(s.offsetHeight-s.querySelector<HTMLElement>('.poster-stage')!.offsetHeight)*p)},p)
+  await page.evaluate(p=>{const s=document.querySelector<HTMLElement>('.poster-scene')!;const lead=s.querySelector<HTMLElement>('.silk-lead')?.offsetHeight??0;scrollTo(0,s.offsetTop+lead+(s.offsetHeight-lead-s.querySelector<HTMLElement>('.poster-stage')!.offsetHeight)*p)},p)
   await expect.poll(()=>page.locator('.poster-scene').evaluate((e,p)=>Math.abs(Number(e.dataset.targetProgress)-p)<.001&&e.dataset.progress===e.dataset.targetProgress,p)).toBe(true)
   // The independent visual renderer consumes the settled scroll state on its next frame.
   await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))))

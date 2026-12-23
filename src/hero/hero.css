@@ -6,7 +6,7 @@
 .bold-hero {
   --scroll: 0; --aperture: 1; --source-next: 0; --pointer-x: 0; --pointer-y: 0;
   --hero-height: max(620px, 100svh); --scroll-distance: clamp(320px, 48svh, 600px);
-  position: relative; block-size: calc(var(--hero-height) + var(--scroll-distance));
+  position: relative; block-size: calc(var(--hero-height) + var(--scroll-distance) + var(--lead, 0px));
 }
 .poster-stage {
   --photo-left: 26.5%; --photo-right: 0%; --photo-top: 0%; --photo-bottom: 0%;

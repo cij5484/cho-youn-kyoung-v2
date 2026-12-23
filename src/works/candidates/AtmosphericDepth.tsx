@@ -6,6 +6,7 @@ import { atmosphericImages as workImages } from './atmospheric-assets.ts'
 import { AtmosphericArchive } from './AtmosphericArchive.tsx'
 import { mountWorksHelix } from './works-helix-motion.ts'
 import { albumStudyHref } from '../../album-detail/album-navigation.ts'
+import { InkOpening } from '../../ink/InkOpening.tsx'
 import './atmospheric.css'
 
 /** Scroll owns one reversible CSS 3D sculpture and its handoff to the actual archive. */
@@ -14,6 +15,7 @@ export function AtmosphericDepth() {
   const location = useLocation()
   useLayoutEffect(() => mountWorksHelix(root.current!), [])
   return <div className="atmospheric-experience">
+    <InkOpening/>
     <section ref={root} className="atmospheric-depth works-helix" data-state="ready" aria-labelledby="atmospheric-title">
       <div className="atmospheric-stage">
         <header className="atmospheric-heading"><h1 id="atmospheric-title">Works</h1></header>

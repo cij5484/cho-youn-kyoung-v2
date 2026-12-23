@@ -1,4 +1,5 @@
 import { soundFocusTarget } from '../sound/focus-frame.ts'
+import { openingLead } from '../sound/scroll-geometry.ts'
 
 export const homeSceneIndex = [
   { id: 'hero', number: '01', label: '처음' },
@@ -32,7 +33,7 @@ export function getSceneDestination(scene: HomeSceneDestination, host: ParentNod
   const staticScene = poster?.dataset.motion === 'reduced'
   const ordinary = (element: HTMLElement | null, focus = element): Destination | null => element && focus
     ? { top: Math.max(0, topOf(element) - clearance), focus } : null
-  if (scene === 'hero') return poster ? { top: Math.max(0, topOf(poster)), focus: poster.querySelector<HTMLElement>('#artist-name') ?? poster } : null
+  if (scene === 'hero') return poster ? { top: Math.max(0, topOf(poster) + openingLead(poster)), focus: poster.querySelector<HTMLElement>('#artist-name') ?? poster } : null
   if (scene === 'haegeum') {
     if (!poster) return null
     if (staticScene) return ordinary(poster.querySelector<HTMLElement>('.instrument-static'))
@@ -41,8 +42,8 @@ export function getSceneDestination(scene: HomeSceneDestination, host: ParentNod
     if (!stage) return null
     // The SOUND region starts at the end of Haegeum's existing 155svh travel. Measuring it
     // preserves the real shared denominator, including short/mobile viewports.
-    const travel = soundRegion?.offsetTop ?? poster.offsetHeight - stage.offsetHeight
-    return { top: sceneFrameTop(topOf(poster), travel, sceneDestinationFrames.haegeum), focus: poster.querySelector<HTMLElement>('.instrument-static h2') ?? poster }
+    const lead = openingLead(poster), travel = (soundRegion?.offsetTop ?? poster.offsetHeight - stage.offsetHeight) - lead
+    return { top: sceneFrameTop(topOf(poster) + lead, travel, sceneDestinationFrames.haegeum), focus: poster.querySelector<HTMLElement>('.instrument-static h2') ?? poster }
   }
   if (scene === 'sound') {
     const sound = host.querySelector<HTMLElement>('.sound-experience')

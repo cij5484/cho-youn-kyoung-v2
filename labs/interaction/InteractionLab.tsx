@@ -7,6 +7,7 @@ import { normalizePath, resolveLanguageSwitch } from '../../src/routing/locale-c
 import { WorksExperience } from '../../src/works/WorksExperience.tsx'
 import { HomeExperience } from '../../src/home/experience/HomeExperience.tsx'
 import { SoundComposition } from '../../src/sound/SoundComposition.tsx'
+import { SilkOpening } from '../../src/silk/SilkOpening.tsx'
 import { GlyphLabel } from '../../src/interaction-prototype/GlyphLabel.tsx'
 import { createInteractionRenderer } from '../../src/interaction-prototype/renderer.ts'
 import { spatialContinuation } from '../../src/interaction-prototype/continuation.ts'
@@ -49,6 +50,7 @@ export function InteractionLab(){
     {localAlbumStudy() && <GlobalAudioPlayer/>}
     <main id="interaction-main" tabIndex={-1}>
       {untranslated ? <section className="lab-destination page-frame"><h1>English translation unavailable.</h1><Link to={koreanPath} lang="ko">한국어 페이지 보기 →</Link></section> : isHome ? <>
+      <SilkOpening key={`silk-${location.pathname}`}/>
       <SoundComposition key={location.pathname} locale={locale} visual="bow-contact" trail="long" activity="bold" violet="electric" preset="HOME_SIGNATURE" renderActionLabel={type?cascade:undefined} continuation={points?spatialContinuation:undefined} analysisFallback={janggu?(locale==='ko'?'해금은 정적 표시 · 장구는 사전 타격 추정값으로 표시합니다.':'Static Haegeum · Janggu uses precomputed percussion candidates.'):undefined}/>
       <HomeClosing key={`closing:${location.pathname}`} locale={locale}/>
       {import.meta.env.DEV&&study&&<section className="type-study page-frame" aria-label="글자 전환 비교">

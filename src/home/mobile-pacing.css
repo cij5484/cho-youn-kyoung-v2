@@ -5,7 +5,7 @@
     /* 1.5× viewing distance for the same intro curves, followed by the existing 55svh hold. */
     --scroll-distance:407.5svh;
   }
-  .sound-experience:not([data-sound-static="true"]) .sound-region { top:232.5svh; }
+  .sound-experience:not([data-sound-static="true"]) .sound-region { top:calc(232.5svh + var(--lead, 0px)); }
   .sound-experience:not([data-sound-static="true"]) .sound-anchor { top:calc(120svh + var(--space-9)); }
   .home-closing .works-scene { min-height:340svh; }
   .home-closing .stage-artist-sequence { height:440svh; }
