@@ -721,13 +721,19 @@ the [plan](docs/redesign/review/STRINGS-LANDSCAPE-PLAN.md) owns scope. **No comm
 - Checks of that state: types and ESLint clean; unit sound 21, interaction 17, scenes 18, experience 20, navigation 10, content 21, SEO 10,
   locale 8 pass; works 11 pass and the same 6 fail as before this work; browser interaction 13 and sound 45 pass.
   Not run: Full gate, physical phones.
-- **Painted scrolls for the album tracks — IN PROGRESS, continued in a cloud session from 2026-12-23.** After seeing the first landscapes the
+- **Painted scrolls for the album tracks — IMPLEMENTED 2026-12-23, waiting for the user's review.** After seeing the first landscapes the
   user asked for real Korean ink painting instead of shader mountains, a different picture for every piece, and an ink-black line with
   the marks of a brush instead of the violet one. The movement itself was liked and stays. While it was being made the user rejected
   a wall of thin pointed rocks and overlapping mountains: keep peaks broad, and let nothing lie over another (`tangled` in `compose.ts`).
   `src/landscape/scenes.ts` holds the 29 pictures: sanjo after Kim Hong-do and Jeong Seon, 영산회상 after 고산구곡, 평조회상 after 소상팔경.
   The painted parts are generated (Codex CLI) and stay marked provisional; `scripts/ink` keeps the sheets, cuts them and packs one sheet per album.
-- Next: STOP for the user's view of the album landscapes. Publishing needs the user's separate word.
+  All 29 were looked at on 1440×900 (or the same shape, smaller) and 390×844 at several moments. Phones now scale distances with sizes, so the main subject
+  is always in view; snow mountains are cut along drawn skylines; pointed parts are gone; long lists on low screens keep clear of the line.
+- Checks of that state: types, ESLint and unit suites pass, works 11 pass and the same 6 fail as on `0d6502f`. Seeking in the player works in the
+  production build (silent stand-in recordings: the recordings' host was out of reach in the cloud, so that build's last step did not run).
+  Not measured after these changes: speed on a real graphics card or phone. Landscape code is about 15 KB compressed against 12 KB.
+- Next: STOP for the user's view of the album landscapes. Publishing needs the user's separate word. The user also wants a showy, original
+  three.js production (never the enlarged strings): propose directions first.
 
 ## Current A Atmospheric Depth refinement — 2026-09-09 / LOCAL ONLY
 

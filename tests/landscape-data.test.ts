@@ -6,7 +6,7 @@ import { gzipSync } from 'node:zlib'
 import recordings from '../src/audio/recordings.json' with { type: 'json' }
 import type { AudioFeatureData } from '../src/audio/features.ts'
 import { loadLandscape, type PackedAlbum, type PackedTrack } from '../src/landscape/data.ts'
-import { compose, SHEET, sounding, span, tangled, voice } from '../src/landscape/compose.ts'
+import { compose, PHONE, SHEET, sounding, span, tangled, voice } from '../src/landscape/compose.ts'
 import { scenes } from '../src/landscape/scenes.ts'
 import atlases from '../src/landscape/assets/parts.json' with { type: 'json' }
 
@@ -21,6 +21,8 @@ const all = (await Promise.all(folders.map(stored))).flatMap(text => (JSON.parse
 const atlas = (track: PackedTrack) => (atlases as unknown as Record<string, { size: number[]; parts: Record<string, number[]> }>)[track.trackId.split(':')[1]]
 const wide = (track: PackedTrack) => (part: string) => { const [, , w, h] = atlas(track).parts[part]; return w / h }
 const scale = (track: PackedTrack) => SHEET / span(track), scroll = (track: PackedTrack) => compose(track, scenes[track.trackId], scale(track), wide(track))
+// A narrow sheet holds .66 of the seconds' width, and everything on it is PHONE.size as large.
+const phone = (track: PackedTrack) => scale(track) * .66 / PHONE.size, onPhone = (track: PackedTrack) => compose(track, scenes[track.trackId], phone(track), wide(track), PHONE.first)
 const mean = (values: ArrayLike<number>) => Array.from(values).reduce((a, b) => a + b, 0) / values.length
 
 test('the four stored files are exactly what the recordings give, small enough, in album order', async () => {
@@ -79,9 +81,9 @@ test('no opening looks empty, and after the last sound the land runs out into op
 })
 
 test('no mountain lies over another: each keeps its own outline', () => {
-  for (const track of all) {
-    const land = scroll(track).filter(one => one.kind === 0 && one.z > -150)
-    land.forEach((a, i) => land.slice(i + 1).forEach(b => assert.ok(tangled(a, b, scale(track), wide(track)) < .2, `${track.trackId}: ${a.part} at ${a.at}, ${b.part} at ${b.at}`)))
+  for (const track of all) for (const [stands, perSecond] of [[scroll(track), scale(track)], [onPhone(track), phone(track)]] as const) {
+    const land = stands.filter(one => one.kind === 0 && one.z > -150)
+    land.forEach((a, i) => land.slice(i + 1).forEach(b => assert.ok(tangled(a, b, perSecond, wide(track)) < .2, `${track.trackId}: ${a.part} at ${a.at}, ${b.part} at ${b.at}`)))
   }
 })
 

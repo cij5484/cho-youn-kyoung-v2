@@ -31,7 +31,8 @@ export interface Scene {
   mist?: { z: number; high: number; gap: number; ink?: number; lift?: number }[]
   /** Stays under the bow while the land goes by. */
   rides?: { part: string; high: number }
-  flies?: { part: string; count: number; high: number; z: number; lift: number }
+  /** low: on a phone the flock crosses under the mountains instead, no higher than this. */
+  flies?: { part: string; count: number; high: number; z: number; lift: number; low?: number }
   /** px on a tall screen; phase 1 is lit from the right, -1 from the left. It crosses the sky once in the piece. */
   moon?: { size: number; phase?: 1 | -1 }
   /** Grey wash of the sky, strokes on the water, rain: 0 to 1. */
@@ -59,7 +60,7 @@ export const scenes: Record<string, Scene> = {
     mist: [{ z: -96, high: 11, gap: 58 }], rides: { part: 'ferry', high: 7 }, water: 1, line: 1.4, wind: .5,
   },
   'album:jiyounghee:02_jungmori': {
-    layers: [horizon(['far-needles', 'far-noble'], [15, 24]), mountains(['wood', 'hill-a', 'hill-b'], [24, 36], { gap: 60 }), middle(['pines-a', 'pines-b', 'pines-c'], [13, 19], { gap: 34 }), near(['rider', 'pavilion', 'walker'], [6, 7], { z: -20, gap: 74, faces: true, opens: [.3, .5] }), near(['pine'], [36, 44], { gap: 128, least: .5 })],
+    layers: [horizon(['far-noble', 'far-rolling'], [15, 22]), mountains(['hill-b', 'hill-a', 'ridge-a'], [22, 34], { gap: 64 }), middle(['pines-a', 'pines-b', 'pines-c'], [13, 19], { gap: 34 }), near(['rider', 'pavilion', 'walker'], [6, 7], { z: -20, gap: 74, faces: true, opens: [.3, .5] }), near(['pine'], [36, 44], { gap: 128, least: .5 }), near(['sand', 'reeds-a'], [6, 9], { z: 8, gap: 104, sway: .03 })],
     mist: [{ z: -92, high: 12, gap: 54 }], wind: .4, line: 4,
   },
   'album:jiyounghee:03_jungjungmori': {
@@ -68,32 +69,32 @@ export const scenes: Record<string, Scene> = {
   },
   'album:jiyounghee:04_gutgeori': {
     layers: [horizon(['far-rolling', 'far-noble']), mountains(['hill-b', 'ridge-a'], [16, 24], { gap: 70 }), middle(['pines-a', 'pines-c'], [12, 18], { gap: 50, opens: [.55, .85] }), near(['crane-a', 'crane-b'], [8, 9], { z: -30, gap: 46, opens: [.3, .5] }), near(['reeds-b', 'reeds-a'], [8, 13], { z: 2, gap: 44, sway: .07 })],
-    mist: [{ z: -90, high: 10, gap: 60 }], flies: { part: 'crane', count: 3, high: 8, z: -62, lift: 30 }, water: .5, line: 2.4, wind: 1,
+    mist: [{ z: -90, high: 10, gap: 60 }], flies: { part: 'crane', count: 3, high: 8, z: -62, lift: 30, low: 8 }, water: .5, line: 2.4, wind: 1,
   },
   'album:jiyounghee:05_jajinmori': {
-    layers: [horizon(['far-needles'], [16, 24]), mountains(['falls'], [48, 56], { z: -92, gap: 104, faces: true, opens: [.36, .6] }), middle(['cliff', 'spires'], [24, 34], { gap: 66 }), near(['boulders', 'ledge', 'boulders'], [7, 14], { gap: 40 })],
-    mist: [{ z: -66, high: 13, gap: 40 }], line: 5, wind: .7,
+    layers: [horizon(['far-noble'], [15, 21]), mountains(['falls'], [48, 58], { z: -62, gap: 104, faces: true, opens: [.36, .6] }), middle(['hill-a', 'cliff'], [22, 32], { z: -88, gap: 70 }), near(['boulders', 'ledge', 'boulders'], [8, 15], { z: -16, gap: 44 }), near(['reeds-a'], [8, 11], { z: 8, gap: 96, sway: .06, opens: [.3, .7] })],
+    mist: [{ z: -56, high: 10, gap: 46 }], line: 5, wind: .7,
   },
   'album:jiyounghee:06_short-sanjo': {
-    layers: [horizon(['far-needles'], [15, 23], { gap: 80 }), mountains(['peak-a', 'peak-b', 'dome'], [32, 46], { gap: 62 }), middle(['wood', 'crags'], [13, 21], { gap: 58 }), near(['pines-c', 'pines-a', 'ledge'], [8, 13], { z: -40, gap: 58 })],
-    mist: [{ z: -98, high: 13, gap: 44 }, { z: -58, high: 9, gap: 56 }], line: 5, wind: .4,
+    layers: [horizon(['far-noble', 'far-rolling'], [14, 21], { gap: 80 }), mountains(['peak-a', 'dome', 'peak-b'], [34, 48], { z: -92, gap: 66 }), middle(['hill-a', 'ridge-b'], [12, 18], { z: -76, gap: 66 }), near(['pines-c', 'pines-a', 'ledge'], [8, 13], { z: -40, gap: 58 }), near(['boulders', 'reeds-b'], [8, 11], { z: 4, gap: 104, sway: .02, opens: [.25, .7] })],
+    mist: [{ z: -84, high: 13, gap: 44 }, { z: -56, high: 9, gap: 56 }], line: 5, wind: .4,
   },
 
   // 한범수류: an angler before the first sound, Inwang after rain, the cliff over the White Horse River, plum blossom, the pillars in the sea, a grove under the moon
   'album:hanbeomsu:01_daseureum': {
     layers: [horizon(['far-noble'], [17, 24]), mountains(['ridge-a'], [11, 16], { gap: 90 }), near(['reeds-b'], [7, 10], { z: 4, gap: 90, sway: .05, least: .5 })],
-    mist: [{ z: -110, high: 12, gap: 46 }], rides: { part: 'angler', high: 6 }, water: .9, line: .8, wind: .3,
+    mist: [{ z: -110, high: 12, gap: 46 }], rides: { part: 'angler', high: 6 }, water: 0.35, line: .8, wind: .3,
   },
   'album:hanbeomsu:02_long-sanjo_jinyang': {
-    layers: [horizon(['far-noble', 'far-rolling']), mountains(['dome', 'hill-a'], [34, 46], { gap: 88, slow: 7 }), middle(['pines-c', 'hill-c', 'pines-a'], [9, 15], { crowd: .5 }), near(['houses', 'pines-b'], [6, 9], { z: -40, gap: 84 })],
-    mist: [{ z: -100, high: 15, gap: 36 }, { z: -58, high: 9, gap: 46 }], line: 4, wind: .4,
+    layers: [horizon(['far-noble', 'far-rolling']), mountains(['dome', 'hill-a'], [34, 46], { z: -98, gap: 88, slow: 7 }), middle(['pines-c', 'hill-c', 'pines-a'], [9, 15], { crowd: .5 }), near(['houses', 'pines-b'], [6, 9], { z: -40, gap: 84 }), near(['rocks', 'reeds-b'], [7, 9], { z: 4, gap: 104, sway: .02, opens: [.25, .7] })],
+    mist: [{ z: -90, high: 14, gap: 36 }, { z: -58, high: 9, gap: 46 }], line: 4, wind: .4,
   },
   'album:hanbeomsu:03_long-sanjo_jungmori': {
     layers: [horizon(['far-rolling', 'far-noble']), mountains(['ridge-b', 'hill-a'], [14, 22], { gap: 76 }), middle(['tower', 'cliff'], [32, 42], { z: -66, gap: 92, opens: [.45, .7] }), middle(['shore', 'pines-c'], [6, 9], { z: -52, gap: 60 }), near(['rocks', 'reeds-a'], [6, 9], { z: 6, gap: 84, sway: .04 })],
     mist: [{ z: -92, high: 11, gap: 60 }], rides: { part: 'sail', high: 11 }, water: 1, line: 1.4, wind: .6,
   },
   'album:hanbeomsu:04_long-sanjo_jungjungmori': {
-    layers: [horizon(['far-rolling', 'far-noble']), mountains(['hill-b', 'ridge-a'], [13, 20], { gap: 80 }), middle(['houses', 'hill-c'], [7, 10], { gap: 70 }), near(['plum', 'plum-young'], [30, 38], { gap: 60, opens: [.36, .6] })],
+    layers: [horizon(['far-rolling', 'far-noble']), mountains(['hill-b', 'ridge-a'], [13, 20], { gap: 80 }), middle(['shore', 'houses'], [6, 8], { z: -58, gap: 70 }), near(['plum', 'plum-young'], [30, 38], { gap: 48, opens: [.36, .6] }), near(['rocks'], [6, 8], { z: 4, gap: 110 })],
     mist: [{ z: -90, high: 10, gap: 58 }], flakes: [3.4, .16, .2], line: 3, wind: .8,
   },
   'album:hanbeomsu:05_long-sanjo_jajinmori': {
@@ -112,7 +113,7 @@ export const scenes: Record<string, Scene> = {
   },
   'album:yeongsan:02_jungnyeongsan': {
     layers: [horizon(['far-rolling', 'far-flat']), mountains(['ridge-b', 'hill-b'], [14, 23], { gap: 82, slow: 7 }), middle(['azalea', 'shore', 'hill-c'], [9, 14], { gap: 56, opens: [.4, .62] }), near(['azalea', 'rapids-c'], [9, 13], { z: -8, gap: 96 })],
-    mist: [{ z: -94, high: 11, gap: 56 }], flakes: [3, .1, .18], water: .9, line: 1.6, wind: .4,
+    mist: [{ z: -94, high: 11, gap: 56 }], flakes: [3, .1, .18], water: 0.6, line: 1.6, wind: .4,
   },
   'album:yeongsan:03_seryongsan': {
     layers: [horizon(['far-rolling', 'far-noble']), mountains(['hill-a', 'ridge-a'], [15, 24], { gap: 82 }), middle(['screen'], [19, 25], { gap: 84, opens: [.46, .7] }), near(['umbrella'], [17, 21], { gap: 82, sway: .006 }), near(['rapids-b', 'shore'], [4, 6], { z: 4, gap: 80 })],
@@ -120,15 +121,15 @@ export const scenes: Record<string, Scene> = {
   },
   'album:yeongsan:04_garakdeori': {
     layers: [horizon(['far-noble', 'far-flat']), mountains(['ridge-a', 'ridge-b'], [13, 20], { gap: 90 }), middle(['cliff'], [32, 40], { z: -60, gap: 92, opens: [.42, .66] }), middle(['pines-c', 'pines-a'], [7, 13], { z: -48, gap: 58 })],
-    mist: [{ z: -90, high: 10, gap: 56 }], moon: { size: 78 }, water: .9, line: 1.8, wind: .5,
+    mist: [{ z: -90, high: 10, gap: 56 }], moon: { size: 78 }, water: 0.6, line: 1.8, wind: .5,
   },
   'album:yeongsan:05_sanghyeondodeuri': {
     layers: [horizon(['far-rolling', 'far-noble']), mountains(['hill-b', 'hill-c', 'ridge-b'], [15, 24], { gap: 76 }), middle(['study'], [12, 14], { z: -48, gap: 120, faces: true, opens: [.44, .62] }), middle(['shore', 'pines-c'], [5, 8], { z: -58, gap: 66 }), near(['reeds-a', 'rapids-c'], [6, 9], { z: 4, gap: 78, sway: .05 })],
-    moon: { size: 44, phase: 1 }, water: .8, line: 1.8, wind: .5,
+    moon: { size: 44, phase: 1 }, water: 0.45, line: 1.8, wind: .5,
   },
   'album:yeongsan:06_hahyeondodeuri': {
     layers: [horizon(['far-flat', 'far-rolling']), middle(['cliff', 'ledge'], [24, 33], { z: -84, gap: 104, opens: [.55, .8] }), middle(['ridge-b', 'shore'], [7, 12], { z: -100, gap: 88 }), near(['reeds-a', 'reeds-b'], [7, 11], { z: 4, gap: 74, sway: .06 })],
-    rides: { part: 'angler', high: 6 }, moon: { size: 40, phase: -1 }, water: 1, line: 1, wind: .6,
+    rides: { part: 'angler', high: 6 }, moon: { size: 40, phase: -1 }, water: 0.8, line: 1, wind: .6,
   },
   'album:yeongsan:07_yeombuldodeuri': {
     layers: [horizon(['far-noble', 'far-rolling']), mountains(['ridge-a', 'hill-a'], [14, 23], { gap: 84 }), middle(['maple-a', 'maple-b'], [24, 33], { gap: 62, opens: [.4, .64] }), near(['maple-b', 'rapids-b'], [8, 14], { z: -10, gap: 88 })],
@@ -136,16 +137,16 @@ export const scenes: Record<string, Scene> = {
   },
   'album:yeongsan:08_taryeong': {
     layers: [horizon(['far-rolling', 'far-noble']), mountains(['hill-b', 'hill-a'], [15, 24], { gap: 78, ink: .8 }), middle(['rapids-a'], [8, 11], { z: -54, gap: 58, opens: [.4, .62] }), middle(['pines-a', 'umbrella'], [11, 15], { z: -70, gap: 68 }), near(['rapids-c', 'rapids-b'], [6, 9], { z: -4, gap: 56 })],
-    moon: { size: 60 }, water: .8, line: 2.6, wind: .6,
+    moon: { size: 60 }, water: 0.5, line: 2.6, wind: .6,
   },
   'album:yeongsan:09_gunak': {
-    layers: [horizon(['snow-b'], [15, 21], { gap: 92 }), mountains(['snow-a', 'snow-b', 'snow-c'], [26, 38], { gap: 62, opens: [.4, .62] }), middle(['snow-c', 'pines-c'], [10, 15], { gap: 60 }), near(['rapids-b', 'ledge'], [5, 9], { z: -20, gap: 78 })],
+    layers: [horizon(['snow-b'], [15, 21], { gap: 92 }), mountains(['snow-a', 'snow-b', 'snow-c'], [26, 38], { gap: 62, opens: [.4, .62] }), middle(['snow-c', 'pines-c'], [10, 15], { gap: 60 }), near(['rapids-b', 'ledge'], [6, 10], { z: -8, gap: 78 })],
     flakes: [2.4, .12, -.9], sky: .075, line: 3, wind: .5,
   },
 
   // 평조회상, the eight views: a hamlet as the mist lifts, evening snow over the river, night rain, the fishing village, the autumn moon, the temple bell, geese coming down, sails coming home
   'album:pyeongjo:01_sangryeongsan': {
-    layers: [horizon(['far-noble', 'far-rolling'], [14, 21]), mountains(['hill-a', 'ridge-a'], [18, 28], { gap: 84, slow: 8 }), middle(['hamlet'], [12, 15], { z: -66, gap: 104, opens: [.44, .64] }), middle(['pines-c', 'bridge'], [6, 8], { z: -50, gap: 78, faces: true })],
+    layers: [horizon(['far-noble', 'far-rolling'], [14, 21]), mountains(['hill-a', 'ridge-a'], [18, 28], { gap: 84, slow: 8 }), middle(['hamlet'], [12, 15], { z: -66, gap: 104, opens: [.44, .64] }), middle(['pines-c', 'bridge'], [6, 8], { z: -46, gap: 78, faces: true }), near(['reeds-b', 'sand'], [7, 9], { z: 6, gap: 104, sway: .03, opens: [.25, .7] })],
     mist: [{ z: -98, high: 15, gap: 34 }, { z: -58, high: 9, gap: 44 }], line: 1.8, wind: .3,
   },
   'album:pyeongjo:02_jungnyeongsan': {
@@ -158,22 +159,22 @@ export const scenes: Record<string, Scene> = {
   },
   'album:pyeongjo:04_garakdeori': {
     layers: [horizon(['far-noble', 'far-flat']), mountains(['ridge-b', 'ridge-a'], [12, 19], { gap: 88 }), middle(['village'], [13, 16], { z: -54, gap: 104, opens: [.42, .62] }), middle(['shore', 'reeds-b'], [5, 7], { z: -40, gap: 66 }), near(['reeds-a', 'sand'], [6, 9], { z: 6, gap: 76, sway: .05 })],
-    moon: { size: 74 }, flies: { part: 'goose', count: 2, high: 3, z: -80, lift: 32 }, water: .8, line: 1.8, wind: .6,
+    moon: { size: 74 }, flies: { part: 'goose', count: 2, high: 3, z: -80, lift: 32 }, water: 0.5, line: 1.8, wind: .6,
   },
   'album:pyeongjo:05_sanghyeondodeuri': {
     layers: [horizon(['far-flat', 'far-rolling']), middle(['hall'], [22, 26], { z: -70, gap: 132, faces: true, opens: [.5, .7] }), middle(['ridge-a', 'shore'], [6, 10], { z: -104, gap: 84 }), near(['reeds-b', 'reeds-a'], [6, 9], { z: 6, gap: 84, sway: .05 })],
-    moon: { size: 70, phase: 1 }, water: 1, line: 1.2, wind: .5,
+    moon: { size: 70, phase: 1 }, water: 0.7, line: 1.2, wind: .5,
   },
   'album:pyeongjo:06_yeombuldodeuri': {
-    layers: [horizon(['far-noble', 'far-rolling'], [14, 20]), mountains(['hill-a', 'hill-b'], [19, 28], { gap: 78 }), middle(['temple'], [15, 18], { z: -72, gap: 116, opens: [.44, .64] }), middle(['pines-a', 'pines-c'], [9, 14], { z: -56, gap: 58 }), near(['bridge'], [7, 8], { gap: 128, faces: true, opens: [.62, .86] })],
+    layers: [horizon(['far-noble', 'far-rolling'], [14, 20]), mountains(['hill-a', 'hill-b'], [19, 28], { gap: 78 }), middle(['temple'], [15, 18], { z: -72, gap: 116, opens: [.44, .64] }), middle(['pines-a', 'pines-c'], [9, 14], { z: -56, gap: 58 }), near(['bridge'], [7, 8], { gap: 128, faces: true, opens: [.62, .86] }), near(['reeds-a'], [7, 10], { z: 6, gap: 104, sway: .05 })],
     mist: [{ z: -92, high: 13, gap: 40 }, { z: -62, high: 8, gap: 48 }], line: 2, wind: .3,
   },
   'album:pyeongjo:07_taryeong': {
     layers: [horizon(['far-flat', 'far-rolling'], [9, 15]), middle(['sand', 'shore'], [4, 6], { z: -58, gap: 62 }), near(['geese-rest', 'goose-stand', 'goose-land'], [3.4, 4.6], { z: -36, gap: 24, opens: [.36, .56] }), near(['reeds-a', 'reeds-b'], [13, 20], { z: -10, gap: 50, sway: .06, opens: [.5, .78] })],
-    flies: { part: 'goose', count: 7, high: 4.4, z: -62, lift: 32 }, water: .6, line: 1.8, wind: .9,
+    flies: { part: 'goose', count: 7, high: 4.4, z: -62, lift: 32, low: 10 }, water: .6, line: 1.8, wind: .9,
   },
   'album:pyeongjo:08_gunak': {
     layers: [horizon(['far-noble', 'far-rolling'], [14, 22]), mountains(['hill-a', 'ridge-b', 'hill-b'], [15, 24], { gap: 82 }), middle(['sail'], [8, 11], { z: -66, gap: 34, faces: true, least: .2, opens: [.36, .56] }), near(['reeds-a', 'sand'], [6, 9], { z: 6, gap: 92, sway: .05 })],
-    rides: { part: 'sail', high: 12 }, flies: { part: 'goose', count: 3, high: 3, z: -90, lift: 36 }, water: 1, line: 1.6, wind: .8,
+    rides: { part: 'sail', high: 12 }, flies: { part: 'goose', count: 3, high: 3, z: -90, lift: 36, low: 9 }, water: 1, line: 1.6, wind: .8,
   },
 }

@@ -6,6 +6,8 @@ export const RATE = 5
 export const LEAD = 16
 /** World units one sheet of paper shows from side to side: a slow piece needs more seconds to cross it. */
 export const SHEET = 118
+/** On a phone the picture is this much smaller, distances included, and its first sheet ends sooner. */
+export const PHONE = { size: .64, first: .66 }
 const clamp = (x: number, low = 0, high = 1) => Math.min(high, Math.max(low, x))
 const mix = (a: number, b: number, t: number) => a + (b - a) * t
 export const seedOf = (text: string) => { let h = 2166136261; for (const c of text) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (h >>> 0) % 997 }
@@ -89,9 +91,9 @@ export function tangled(a: Stand, b: Stand, perSecond: number, wide: (part: stri
 
 /**
  * Where everything in one piece's scroll stands. Loud swells raise tall things, silence leaves the paper empty.
- * perSecond: world units one second takes; wide: width over height of a part. Far to near, ready to be drawn in that order.
+ * perSecond: world units one second takes, at full size; wide: width over height of a part; first: how much of the first sheet is in view. Far to near, ready to be drawn in that order.
  */
-export function compose(track: PackedTrack, scene: Scene, perSecond: number, wide: (part: string) => number): Stand[] {
+export function compose(track: PackedTrack, scene: Scene, perSecond: number, wide: (part: string) => number, first = 1): Stand[] {
   const seed = seedOf(track.trackId), quick = voice(track)[1], { start, end } = sounding(quick), sheet = SHEET / perSecond
   const source = { phrase: decode(track.phrase), energy: decode(track.energy), onsets: decode(track.onsets) }
   const stands: Stand[] = []
@@ -110,7 +112,7 @@ export function compose(track: PackedTrack, scene: Scene, perSecond: number, wid
     const spots = swells(curve, gap, layer.least ?? .3, own).map(i => ({ at: i / RATE - LEAD, loud: curve[i] })).filter(spot => spot.at > start && spot.at <= end)
     // The first sheet always has something to look at, where the eye lands; the loudest moment there decides the place.
     if (layer.opens) {
-      const [from, to] = layer.opens.map(share => Math.round((LEAD + start + share * sheet) * RATE))
+      const [from, to] = layer.opens.map(share => Math.round((LEAD + start + share * first * sheet) * RATE))
       let best = from
       for (let i = from; i <= to; i++) if (curve[i] > curve[best]) best = i
       const at = best / RATE - LEAD
@@ -147,6 +149,15 @@ export function compose(track: PackedTrack, scene: Scene, perSecond: number, wid
       }
     })
   }
+  // The view is never without a mountain or a tree for long: the widest gaps get a low one.
+  const layer = scene.layers.find(({ z, row }) => z > -150 && !row)!, most = 92 * first / perSecond
+  for (let tries = 0, i = 1; tries < 60; tries++) {
+    const at = stands.filter(one => one.kind === 0 && one.z > -150 && one.high >= 5).map(one => one.at).sort((a, b) => a - b)
+    while (i < at.length && (at[i] - at[i - 1] <= most || at[i] > end)) i++
+    if (i >= at.length) break
+    const n = noise(seed + at[i]), middle = mix(at[i - 1], at[i], .5), part = layer.parts[Math.floor(n * layer.parts.length)]
+    if (!settle({ kind: 0, part, at: middle, z: layer.z, high: mix(...layer.high, .2), flip: !layer.faces && n > .5, ink: (layer.ink ?? 1) * .85, lift: 0, sway: 0, seed: n * .99 }, (at[i] - at[i - 1]) * perSecond * .3)) i++
+  }
   const from = start - .3 * sheet, to = end + sheet
   scene.mist?.forEach(({ z, high, gap, ink = .9, lift = 0 }, k) => {
     for (let at = from, i = 0; at < to; i++, at += gap * mix(.7, 1.3, noise(seed + i * 5.1 + k)) / perSecond) {
@@ -155,9 +166,9 @@ export function compose(track: PackedTrack, scene: Scene, perSecond: number, wid
     }
   })
   if (scene.rides) stands.push({ kind: 3, part: scene.rides.part, at: 0, z: -13, high: scene.rides.high, flip: false, ink: 1, lift: 0, sway: 0, seed: 0 })
-  if (scene.flies) for (let i = 0; i < scene.flies.count; i++) { // a loose wedge
+  if (scene.flies) for (let i = 0; i < scene.flies.count; i++) { // a loose wedge, wings clear of each other; the part holds three pictures of the bird
     const { part, high, z, lift } = scene.flies, row = Math.ceil(i / 2), h = (n: number) => noise(seed + i * 13.3 + n)
-    stands.push({ kind: 4, part, at: 46 - row * high * 1.25 - h(1) * high * .6, z: z - i * .5, high: high * mix(.86, 1.08, h(2)), flip: false, ink: mix(.75, 1, h(3)), lift: lift + (i % 2 ? 1 : -1) * row * high * mix(.3, .55, h(4)), sway: 0, seed: h(5) })
+    stands.push({ kind: 4, part, at: 46 - row * high * wide(part) / 3 * 1.1 - h(1) * high * .4, z: z - i * .5, high: high * mix(.86, 1.08, h(2)), flip: false, ink: mix(.75, 1, h(3)), lift: lift + (i % 2 ? 1 : -1) * row * high * mix(.3, .55, h(4)), sway: 0, seed: h(5) })
   }
   return stands.sort((a, b) => a.z - b.z)
 }

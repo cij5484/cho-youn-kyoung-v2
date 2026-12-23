@@ -3,7 +3,7 @@ precision highp float; precision highp int;
 uniform sampler2D uData, uInk, uPaper;
 uniform int uFrom, uTo, uRows;
 uniform float uMorph, uFade, uClock, uGust, uAt[2]; // uAt: the moment now under the bow, in world units along each scroll; uGust: how hard the wind blows now
-uniform float uUnits[2], uLead, uSkew, uFocal; uniform vec2 uRes, uFoot; uniform vec3 uCalm;
+uniform float uUnits[2], uLead, uSkew, uFocal; uniform vec2 uRes, uFoot, uHaze; uniform vec3 uCalm;
 vec4 texel(int slot, int i) { return i < 0 || i >= uRows * 1024 ? vec4(0.) : texelFetch(uData, ivec2(i & 1023, slot * uRows + (i >> 10)), 0); }
 vec4 heard(int slot, float u) { float i = (u / uUnits[slot] + uLead) * 5.; int a = int(floor(i)); return mix(texel(slot, a), texel(slot, a + 1), fract(i)); }
 float hash(float n) { return fract(sin(n * 127.1) * 43758.5453); }
@@ -122,9 +122,9 @@ float water(int s) {
   float gap = 3.4, row = p.z / gap, id = floor(row), u = p.x - stand(p.z) + uAt[s], f = (fract(row) - .5) * gap;
   float bend = (cloud(vec2(u * .3, id)) - .5) * 1.1 + (hash(id + .5) - .5) * 1.5, on = cloud(vec2(u * .085 + hash(id) * 60. - uClock * .05, id * 3.)) * .7 + cloud(vec2(u * .45 + uClock * .11, id * 5. + uClock * .09)) * .3;
   float px = length(p - uEye) / uFocal * length(ray) / -ray.y, thick = (.03 + px * .5) * (.5 + on);
-  return smoothstep(thick + px * .6, thick * .2, abs(f - bend)) * smoothstep(.6, .84, on) * uWater[s] * .2 * smoothstep(-74., -40., p.z);
+  return smoothstep(thick + px * .6, thick * .2, abs(f - bend)) * smoothstep(.6, .84, on - .17 * (1. - uWater[s])) * mix(.6, 1., uWater[s]) * .19 * smoothstep(-74., -40., p.z);
 }
-float behind(int s) { return uSky[s] * (.55 + .54 * cloud(c / 260. + 4.) + .36 * cloud(c / 90.)) * smoothstep(.2, .62, at.y) * smoothstep(uCalm.x, uCalm.x + .42, at.x) + moon(s) + water(s); }
+float behind(int s) { return uSky[s] * (.55 + .54 * cloud(c / 260. + 4.) + .36 * cloud(c / 90.)) * smoothstep(uHaze.x, uHaze.y, at.y + (cloud(c / 170. + 2.) - .5) * .16) * smoothstep(uCalm.x, uCalm.x + .42, at.x) + moon(s) + water(s); }
 /** Petals, leaves or snow. x: size in px, y: speed, z: ink; below zero it is snow, lighter than its sky. */
 float flakes(vec3 kind) {
   float sum = 0.;

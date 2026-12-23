@@ -7,7 +7,7 @@ def smooth(a,b,x): t=np.clip((x-a)/(b-a),0,1); return t*t*(3-2*t)
 # sheet: (how it covers, how far apart two strokes of one part may lie in px, least share of ink to count, how many)
 #  land: everything under its skyline; body: everything inside its outline; plant: only where there is ink
 HERE=os.path.dirname(os.path.abspath(__file__)); PARTS=os.path.join(HERE,'../../.cache/ink-parts'); os.makedirs(PARTS,exist_ok=True)
-SHEETS={}; LEAK=.5; REACH={}; SEAL={} # an outline the brush left open
+SHEETS={}; LEAK=.5; REACH={}; SKYLINE={}; SEAL={} # an outline the brush left open
 exec(open(f'{HERE}/sheets.py',encoding='utf-8').read())
 def pic(a): return Image.fromarray(a.round().clip(0,255).astype('uint8')).copy()
 def blur(a,r): return np.asarray(pic(a*255).filter(ImageFilter.GaussianBlur(r))).astype(float)/255
@@ -48,7 +48,7 @@ def split(g,reach,least,count):
 def cover_of(g,kind,gap=3,seal=(),reach=9):
     h,w=g.shape; ink=255-g
     if kind=='plant': return smooth(6,95,ink)
-    solid=ink>(7 if kind=='snow' else 34)
+    solid=ink>34
     if kind=='tree': # small gaps inside a stroke are covered, the air between branches is not
         P=10; shut=shrink(grow(np.pad(solid,P),5),5); shut=(shut&grow(shrink(shut,4),5))[P:-P,P:-P] # twigs hide nothing
         return np.maximum(smooth(.42,.7,blur(shut.astype(float),2.4))*.96,smooth(6,95,ink))
@@ -62,7 +62,7 @@ def cover_of(g,kind,gap=3,seal=(),reach=9):
     k=max(3,w//reach)|1; foot=np.pad(foot,k//2,mode='edge'); foot=np.lib.stride_tricks.sliding_window_view(foot,k).max(1)
     k=max(3,w//13)|1; foot=np.convolve(np.pad(foot,k//2,mode='edge'),np.hanning(k+2)[1:-1]/np.hanning(k+2).sum(),'valid')
     y=np.arange(h)[:,None]; under=smooth(-.5,1.5,y-top[None]); fade=1-smooth(0,1,(y-(foot[None]-.17*h))/(.17*h))
-    if kind not in ('wall','snow'):
+    if kind!='wall':
         # The sky may also come in under a branch: whatever is reached from above through bare paper, without passing the mist at the foot.
         P=gap+3; wall=grow(np.pad(ink>18,P),gap); lines=pic(wall*255.); [ImageDraw.Draw(lines).line([(x+P,y+P) for x,y in line],255,3) for line in seal]; wall=np.asarray(lines)>127; ys=np.arange(h+2*P)[:,None]-P
         wall|=ys>np.pad(foot,P,mode='edge')[None]-.2*h; wall[:P-gap]=False
@@ -77,9 +77,15 @@ def cover_of(g,kind,gap=3,seal=(),reach=9):
         if lost<LEAK: under=np.where(open_,0,1.)*(y>=0)
         else: print('leak, skyline kept',end='')
     # In the mist nothing has an edge.
-    crisp=blur(np.pad(under,((30,0),(30,30))),11)[30:,30:-30] if kind=='snow' else blur(under,.7) # snow stands in its own grey sky, which has no edge
-    soft=blur(np.pad(under,((0,0),(40,40)))*1.,16)[:,40:-40]; low=smooth(-.06*h,.03*h,y-(foot[None]-.2*h))
+    crisp=blur(under,.7); soft=blur(np.pad(under,((0,0),(40,40)))*1.,16)[:,40:-40]; low=smooth(-.06*h,.03*h,y-(foot[None]-.2*h))
     return np.maximum((crisp*(1-low)+soft*low)*fade,smooth(6,95,ink)*.9)
+def snow_of(g,line):
+    """Snow is bare paper under a drawn skyline. The wash painted behind it goes: the scene has a sky of its own. Twigs stay."""
+    h,w=g.shape; xs,ys=zip(*line); top=np.interp(np.arange(w),xs,ys,left=h,right=h)[None]; y=np.arange(h)[:,None]
+    below=blur((y>=top-1).astype(float),.7); ink=255-g; ink=ink*np.maximum(below,smooth(60,105,ink))
+    x=np.arange(w)[None]; side=smooth(0,.17*w,np.minimum(x-xs[0],xs[-1]-x)); slope=1-(1-side)*smooth(0,.12*h,y-top) # its flanks run out into the snowfall
+    cover=below*slope*(1-smooth(.3,.95,(y-top)/np.maximum(h*.98-top,1)))
+    return 255-ink,np.maximum(cover,smooth(6,95,ink)*.9)
 NAME=['']; INK=dict(far1=246,cranes=246,geese=246,people=244); FAINT={}
 def run(name):
     NAME[0]=name
@@ -88,7 +94,9 @@ def run(name):
     for n,(k,b) in enumerate(found,1):
         pad=6; y0,y1=max(0,b[0]-pad),min(g.shape[0],b[1]+pad); x0,x1=max(0,b[2]-pad),min(g.shape[1],b[3]+pad)
         part=np.where(lab[y0:y1,x0:x1]==k,g[y0:y1,x0:x1],255.)
-        c=cover_of(part,kind[n-1] if isinstance(kind,tuple) else kind,gap,SEAL.get(f'{name}-{n}',()),REACH.get(f'{name}-{n}',9)); out.append((f'{name}-{n}',part,c))
+        if f'{name}-{n}' in SKYLINE: part,c=snow_of(part,SKYLINE[f'{name}-{n}'])
+        else: c=cover_of(part,kind[n-1] if isinstance(kind,tuple) else kind,gap,SEAL.get(f'{name}-{n}',()),REACH.get(f'{name}-{n}',9))
+        out.append((f'{name}-{n}',part,c))
         Image.merge('LA',[pic(part),pic(c*255)]).save(f'{PARTS}/{name}-{n}.png')
     return out
 if __name__=='__main__':

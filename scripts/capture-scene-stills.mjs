@@ -1,6 +1,6 @@
 // Photographs the album landscapes at rest, for the moment before they are drawn and for devices that cannot draw them.
 // Run it again when a scene looks different: node scripts/capture-scene-stills.mjs <address of a running site> [part of a file name]
-/* global document, scrollBy, createImageBitmap, OffscreenCanvas */
+/* global HTMLCanvasElement, document, scrollBy, createImageBitmap, OffscreenCanvas */
 import { mkdir, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import { chromium } from '@playwright/test'
@@ -10,10 +10,16 @@ const [site, only = ''] = process.argv.slice(2), LIMIT = 90_000
 if (!site) throw new Error('Usage: node scripts/capture-scene-stills.mjs <address of a running site> [part of a file name]')
 const scenes = atmosphericCatalog.filter(record => record.type === 'album').map(({ id }) => ({ file: `src/album-detail/assets/land-${id.slice(6)}`, path: `/immersive/album/${id.slice(6)}/`, host: '.album-land' }))
 const shapes = [{ name: 'wide', width: 1600, height: 1000, deviceScaleFactor: 1 }, { name: 'tall', width: 390, height: 844, deviceScaleFactor: 1.5 }]
-const browser = await chromium.launch({ args: ['--mute-audio', '--enable-gpu', '--ignore-gpu-blocklist', ...(process.platform === 'win32' ? ['--use-angle=d3d11'] : [])] })
+// SOFT=1: no graphics card. The stage turns software drawing away, so the page is told not to ask.
+const soft = process.env.SOFT === '1', gpu = soft ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : process.platform === 'win32' ? ['--enable-gpu', '--use-angle=d3d11'] : ['--enable-gpu']
+const browser = await chromium.launch({ args: ['--mute-audio', '--ignore-gpu-blocklist', ...gpu] })
 try {
   for (const { name, width, height, deviceScaleFactor } of shapes) {
     const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor, reducedMotion: 'reduce' })
+    if (soft) await page.addInitScript(() => {
+      const get = HTMLCanvasElement.prototype.getContext
+      HTMLCanvasElement.prototype.getContext = function (kind, options) { return get.call(this, kind, { ...options, failIfMajorPerformanceCaveat: false }) }
+    })
     for (const { file, path, host } of scenes.filter(scene => `${scene.file}-${name}`.includes(only))) {
       await page.goto(new URL(path, site).href)
       const picture = page.locator(host)

@@ -258,3 +258,11 @@ HOME 04 and every address are unchanged. Local only: publishing needs the user's
 
 After seeing stage 3 the user preferred the earlier entry chooser and HOME LISTEN. Both are restored, with their B2 bow drawing and P2K
 comparisons; this cancels their part of the stage 3 entry above. The shorter wording stays. The album landscapes stay for review.
+
+## 2026-12-23 — Ink paintings for the album tracks
+
+The user asked for Korean ink painting instead of shader mountains, a different picture for every piece, refined movement and an ink-black
+brush line instead of the violet one, and rejected walls of pointed or overlapping rocks. Design §6.2–6.4 and §8 now say so. The landscape code
+is about 15 KB compressed against the 12 KB target because it holds 29 scenes; the target awaits the user's word. Nothing is published.
+The user also said the site still lacks a showy, original three.js production; the enlarged strings are excluded from it. That is a new
+direction to be proposed and approved, not part of this work.

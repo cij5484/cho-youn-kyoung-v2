@@ -1,8 +1,8 @@
 # name in src/landscape/scenes.ts: which cut part (or three pictures of one bird), and its share of the size it was painted at
 PARTS={
- 'far-needles':('far1-1',.55),'far-rolling':('far1-2',.5),'far-noble':('far1-3',.55),'far-flat':('far1-4',.45),
+ 'far-rolling':('far1-2',.5),'far-noble':('far1-3',.55),'far-flat':('far1-4',.45),
  'hill-a':('hills1-1',.72),'hill-b':('hills1-2',.72),'hill-c':('hills1-3',.72),'ridge-a':('hills2-1',.6),'ridge-b':('hills2-2',.6),
- 'peak-a':('peaks3-1',.72),'peak-b':('peaks3-2',.72),'spires':('peaks1-1',.7),'crags':('peaks1-3',.7),'wood':('peaks2-2',.62),'dome':('dome-1',.62),
+ 'peak-a':('peaks3-1',.72),'peak-b':('peaks3-2',.72),'dome':('dome-1',.62),
  'snow-a':('snow-1',.68),'snow-b':('snow-2',.68),'snow-c':('snow-3',.68),
  'falls':('falls-1',.7),'cliff':('cliffs-1',.66),'boulders':('cliffs-2',.66),'ledge':('cliffs-3',.58),
  'sand':('banks-1',.55),'shore':('banks-2',.55),'rocks':('banks-3',.55),'rapids-a':('rapids-1',.62),'rapids-b':('rapids-2',.62),'rapids-c':('rapids-3',.62),

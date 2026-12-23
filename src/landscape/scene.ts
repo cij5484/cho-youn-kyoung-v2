@@ -4,7 +4,7 @@ import { AddEquation, BufferAttribute, BufferGeometry, CustomBlending, DataTextu
 import type { StageScene } from '../gl/stage.ts'
 import paperUrl from './assets/hanji.webp'
 import atlases from './assets/parts.json' with { type: 'json' }
-import { character, compose, LEAD, RATE, sounding, SHEET, span, voice } from './compose.ts'
+import { character, compose, LEAD, PHONE, RATE, sounding, SHEET, span, voice } from './compose.ts'
 import type { PackedAlbum } from './data.ts'
 import { scenes, type Scene as Recipe } from './scenes.ts'
 import { GLIDE } from './scrub.ts'
@@ -46,7 +46,7 @@ export function createLandscapeScene(renderer: WebGLRenderer, album: PackedAlbum
   const shared: Record<string, IUniform> = {
     uData: { value: data }, uInk: { value: null }, uPaper: { value: null }, uFrom: { value: 0 }, uTo: { value: 0 }, uRows: { value: rows }, uMorph: { value: 0 }, uFade: { value: 0 }, uClock: { value: 0 }, uGust: { value: 0 },
     uAt: { value: at }, uBegin: { value: begin }, uUnits: { value: units }, uLines: { value: lines }, uLead: { value: LEAD }, uSkew: { value: 0 }, uHigh: { value: 1 }, uFocal: { value: 1 }, uRes: { value: new Vector2() },
-    uCalm: { value: new Vector3() }, uFoot: { value: new Vector2() }, uGap: { value: new Vector4(...FALL) },
+    uCalm: { value: new Vector3() }, uFoot: { value: new Vector2() }, uHaze: { value: new Vector2() }, uGap: { value: new Vector4(...FALL) },
   }
   let loading = 2, disposed = false
   // `blank` means nothing: no ink that covers anything, no fibre in the paper. A missing image leaves plain paper and the line.
@@ -104,7 +104,7 @@ export function createLandscapeScene(renderer: WebGLRenderer, album: PackedAlbum
   }
   /** Lays one painted track out on the sheet as it is now. */
   function settle(slot: number) {
-    const track = painted[slot], { pace, court, start, recipe } = forms[track], stands = compose(album.tracks[track], recipe, scale(track), part => { const [, , w, h] = atlas.parts[part] ?? [0, 0, 1, 1]; return w / h })
+    const track = painted[slot], { pace, court, start, recipe } = forms[track], size = shared.uHigh.value as number, stands = compose(album.tracks[track], recipe, scale(track) / size, part => { const [, , w, h] = atlas.parts[part] ?? [0, 0, 1, 1]; return w / h }, portrait ? PHONE.first : 1)
     units[slot] = scale(track); at[slot] = place(track, moments[slot]); begin[slot] = start * units[slot]
     look(pace, court)
     const m = camera.projectionMatrix.clone().multiply(camera.matrixWorldInverse).elements, high = shared.uHigh.value as number, rooms = new Map<number, number>()
@@ -121,10 +121,12 @@ export function createLandscapeScene(renderer: WebGLRenderer, album: PackedAlbum
       }
       return rooms.get(key)!
     }
+    // A flock keeps its shape: on a phone it is drawn smaller as a whole and hangs below the edge of the sheet.
+    const flock = stands.filter(one => one.kind === 4), small = portrait ? .72 : 1, peak = Math.max(0, ...flock.map(one => one.lift + one.high)), top = Math.min(peak, portrait && recipe.flies?.low || peak, ...flock.map(one => room(one.z)))
     const spot = new Float32Array(stands.length * 4), cell = spot.slice(), way = spot.slice(), more = new Float32Array(stands.length * 3)
     stands.forEach((one, i) => {
       const [x, y, w, h] = atlas.parts[one.part] ?? [0, 0, 1, 1], frames = one.kind === 4 ? 3 : 1, width = w / frames, across = one.kind === 1 ? one.sway : width / h, inset = .5
-      spot.set([one.kind > 2 ? one.at : one.at * units[slot], one.z, Math.min(one.high, room(one.z) - one.lift), one.lift], i * 4)
+      spot.set([one.kind > 2 ? one.at * size * (one.kind === 4 ? small : 1) : one.at * units[slot], one.z, one.kind === 4 ? one.high * small : Math.min(one.high, room(one.z) - one.lift), one.kind === 4 ? top - (peak - one.lift) * small : one.lift], i * 4)
       const from = (x + inset) / atlas.size[0], to = (x + width - inset) / atlas.size[0]
       cell.set([one.flip ? to : from, (y + inset) / atlas.size[1], one.flip ? from : to, (y + h - inset) / atlas.size[1]], i * 4)
       way.set([one.kind, one.ink, one.seed + (one.part === 'falls' ? 1.01 : 0), one.kind === 1 ? 0 : one.sway], i * 4)
@@ -216,10 +218,10 @@ export function createLandscapeScene(renderer: WebGLRenderer, album: PackedAlbum
       portrait = width / height < .8; wide = width; tall = height
       sheet.setSize(w, h); dpr.value = ratio
       camera.aspect = width / height; shared.uRes.value.set(w, h); shared.uFocal.value = h / (2 * Math.tan(camera.fov * Math.PI / 360))
-      shared.uHigh.value = portrait ? .6 : 1
+      shared.uHigh.value = portrait ? PHONE.size : 1
       // Clean paper for the words: the left third, or on a phone everything under the picture.
-      // On a phone held sideways the list fills that third to the bottom, so the line may not cross it.
-      shared.uCalm.value.set(portrait ? -.4 : .36, portrait ? -.3 : .47, portrait || height > 560 ? -1 : .3); shared.uFoot.value.set(portrait ? .53 : -.2, portrait ? .58 : -.1)
+      // On a low screen (a phone held sideways, a small laptop) a long list reaches down to the line, which then stays off that third.
+      shared.uCalm.value.set(portrait ? -.4 : .36, portrait ? -.3 : .47, portrait || Math.min(150, Math.max(96, height * .15)) + 60 + album.tracks.length * 44 < height * .74 ? -1 : .3); shared.uFoot.value.set(portrait ? .53 : -.2, portrait ? .58 : -.1); shared.uHaze.value.set(portrait ? .6 : .2, portrait ? .98 : .62)
       if (before !== `${wide} ${tall}`) painted.forEach((track, slot) => { if (track >= 0) settle(slot) })
     },
     loading: () => loading > 0,
