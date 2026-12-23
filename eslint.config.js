@@ -17,7 +17,7 @@ export default defineConfig([
     extends: [js.configs.recommended, tseslint.configs.recommended],
   },
   {
-    files: ['src/**/*.{ts,tsx}', 'preview/**/*.{ts,tsx}', 'labs/navigation/**/*.{ts,tsx}', 'labs/hero/**/*.{ts,tsx}', 'labs/haegeum/**/*.{ts,tsx}', 'labs/sound/**/*.{ts,tsx}', 'labs/interaction/**/*.{ts,tsx}', 'labs/strings/**/*.{ts,tsx}', 'labs/landscape/**/*.{ts,tsx}'],
+    files: ['src/**/*.{ts,tsx}', 'preview/**/*.{ts,tsx}', 'labs/navigation/**/*.{ts,tsx}', 'labs/hero/**/*.{ts,tsx}', 'labs/haegeum/**/*.{ts,tsx}', 'labs/sound/**/*.{ts,tsx}', 'labs/interaction/**/*.{ts,tsx}', 'labs/strings/**/*.{ts,tsx}', 'labs/landscape/**/*.{ts,tsx}', 'labs/showpiece/**/*.{ts,tsx}'],
     languageOptions: { globals: globals.browser },
     extends: [
       reactHooks.configs.flat.recommended,

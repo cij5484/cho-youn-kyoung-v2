@@ -687,6 +687,8 @@ the [plan](docs/redesign/review/STRINGS-LANDSCAPE-PLAN.md) owns scope. **No comm
 
 - Two silk strings and the bow hair (`src/strings`, `npm run dev:strings`) and an ink landscape for all 29 tracks
   (`src/landscape`, `npm run dev:landscape`) began as Labs; only the landscape is now on a page.
+  A later Lab, `labs/showpiece` (silk and ink, `npm run dev:showpiece`), awaits the user's choice:
+  [guide](docs/redesign/review/SHOWPIECE-PROTOTYPES.md).
   Landscape shapes come from the stored analysis of each recording. Its brush and paper images are generated and provisional.
 - `src/gl/stage.ts` is the shared canvas: asleep when hidden or still, lower resolution while a slow device moves, sharp
   again after a pause, a fallback state without WebGL.

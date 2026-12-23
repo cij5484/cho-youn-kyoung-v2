@@ -41,6 +41,7 @@
     "vite.interaction.config.ts",
     "vite.strings.config.ts",
     "vite.landscape.config.ts",
+    "vite.showpiece.config.ts",
     "playwright.production-works.config.ts",
     "playwright.interaction.config.ts",
     "playwright.home.config.ts"

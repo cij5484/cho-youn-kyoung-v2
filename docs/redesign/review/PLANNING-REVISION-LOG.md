@@ -266,3 +266,8 @@ brush line instead of the violet one, and rejected walls of pointed or overlappi
 is about 15 KB compressed against the 12 KB target because it holds 29 scenes; the target awaits the user's word. Nothing is published.
 The user also said the site still lacks a showy, original three.js production; the enlarged strings are excluded from it. That is a new
 direction to be proposed and approved, not part of this work.
+
+## 2026-12-23 — Two showpiece prototypes
+
+The user liked both proposed three.js directions, violet silk and ink grains, so both were built as a Lab
+([guide](SHOWPIECE-PROTOTYPES.md)). No page changed. The choice, and measurement on real devices, are open.

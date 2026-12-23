@@ -42,6 +42,7 @@
     "dev:sound": "vite --config vite.sound.config.ts",
     "dev:strings": "vite --config vite.strings.config.ts",
     "dev:landscape": "vite --config vite.landscape.config.ts",
+    "dev:showpiece": "vite --config vite.showpiece.config.ts",
     "test:scenes": "node --test tests/gl-stage.test.ts tests/strings-response.test.ts tests/landscape-data.test.ts",
     "test:sound:contract": "node --test tests/sound-choreography.test.ts tests/feature-motion.test.ts tests/audio-features.test.mjs tests/sound-scroll-geometry.test.ts",
     "test:sound": "npm run test:sound:contract && playwright test --config playwright.sound.config.ts",
