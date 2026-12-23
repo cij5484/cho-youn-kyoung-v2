@@ -1,0 +1,9 @@
+.moon-water { position: fixed; inset: 0; block-size: 100svh; pointer-events: none; }
+.moon-water canvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; opacity: 0; transition: opacity .6s; }
+:root[data-moon] .moon-water canvas { opacity: 1; }
+:root[data-moon] .hero-shell { background: none; }
+:root[data-moon] .contact-page { position: relative; background: none; color: #f4eddf; --color-hairline: transparent; --color-ink: #f4eddf; --color-muted-text: #fff; --text-secondary: #f4eddf; }
+/* The scene paints these letters, above the water and in it. They stay real text for a tap, a copy or a reader. */
+:root[data-moon] .contact-email, :root[data-moon] .contact-email:hover { color: transparent; }
+:root[data-moon] .contact-email::selection { background: #f4eddf55; }
+:root[data-moon] .editorial-navigation.adaptive-navigation { mix-blend-mode: normal; }

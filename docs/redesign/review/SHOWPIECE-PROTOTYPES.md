@@ -24,3 +24,15 @@ for the silk on HOME and the ink on ALBUMS. The Lab that held them has been remo
 
 Measured in the cloud container only: one cloth step about 5.4 ms (desktop) and 3.2 ms (phone layout).
 **Not measured:** a real graphics card, a real phone, Safari.
+
+## Moonlit water — prototype for CONTACT, not adopted
+
+`npm run dev:moon-water` → http://127.0.0.1:4189/labs/moon-water/ (`labs/moon-water/`). It stands behind the real CONTACT page
+there; production does not contain it. The user asked for the prototype and has not chosen it yet.
+
+- The mail address stands on the shore line and is mirrored in the water with the moon, the mountain, the crane and the boat.
+  A hand or finger stirs a simulated surface; left alone, a drop falls now and then with the stored loudness. No sound.
+- The address stays a real link, selectable, and the copy button is unchanged; the scene only paints the letters.
+- It uses pictures the site already has (`src/ink/assets/shapes.webp`, `hanji.webp`), so nothing new is downloaded but code.
+- Reduced motion and software drawing leave the page as it is now.
+- **Not measured:** a real graphics card, a real phone, Safari.
