@@ -173,7 +173,7 @@ function Exhibition({ album: record }: { album: AlbumExhibit }) {
         <h2 id="album-listen-title">{t('수록곡', 'Tracks')}</h2>
         <ol>{album.tracks.map((item, index) => {
           const current = track === index, length = item.printedDuration || (lengths[index] ? clock(lengths[index]) : '')
-          return <li key={item.title}><button aria-current={current || undefined} onClick={() => void play(index)} disabled={!item.audioUrl} aria-label={`${two(index + 1)} ${item.title} ${current && playing ? t('일시정지', 'pause') : t('재생', 'play')}`}>
+          return <li key={item.title}><button aria-current={current || undefined} onClick={() => void play(index)} disabled={!item.audioUrl} aria-label={t(`${two(index + 1)} ${item.title} ${current && playing ? '일시 정지' : '재생'}`, `${current && playing ? 'Pause' : 'Play'} ${two(index + 1)} ${item.title}`)}>
             <span>{item.title}</span><span className="album-track-time">{current ? `${clock(playback.seconds)} / ${length}` : length}</span>
           </button></li>
         })}</ol>

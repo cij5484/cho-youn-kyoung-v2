@@ -33,7 +33,7 @@ const albumSummaries: Record<string, string> = {
   'ji-young-hee-ryu-haegeum-sanjo-2026': '지영희류 해금산조의 긴산조와 짧은산조를 여섯 트랙에 담았습니다.',
   'yeongsan-hoesang-2026': '상령산부터 군악까지, 영산회상 아홉 곡을 담은 조윤경의 해금정악 음반입니다.',
   'pyeongjo-hoesang-2026': '상령산부터 군악까지, 평조회상 여덟 곡을 담은 조윤경의 해금정악 음반입니다.',
-  'han-beom-su-haegeum-sanjo-2020': '다스름, 긴 산조와 짧은 산조를 담은 조윤경의 한범수류 해금산조 음반입니다.',
+  'han-beom-su-haegeum-sanjo-2020': '다스름, 긴산조와 짧은산조를 담은 조윤경의 한범수류 해금산조 음반입니다.',
 }
 
 const albumPages: SeoPage[] = atmosphericCatalog.filter(record => record.type === 'album').map(record => {

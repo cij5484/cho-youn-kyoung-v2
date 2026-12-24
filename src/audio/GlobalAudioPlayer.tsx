@@ -42,7 +42,7 @@ export function GlobalAudioPlayer() {
   }, [volumeOpen])
   return <><AudioSignature/>{createPortal(<>
     {album && <aside className="album-mini-player" data-playing={playing} aria-label={t('앨범 플레이어', 'Album player')}>
-      <button onClick={() => globalPlayback.toggle()} aria-label={playing ? t('일시정지', 'Pause') : t('재생', 'Play')}>{playing ? 'Ⅱ' : '▶'}</button>
+      <button onClick={() => globalPlayback.toggle()} aria-label={playing ? t('일시 정지', 'Pause') : t('재생', 'Play')}>{playing ? 'Ⅱ' : '▶'}</button>
       <Link to={inEnglish(`/album/${album.slug}/`, en)} className="album-mini-title" aria-label={t(`${album.subtitle} 앨범 보기`, `View album, ${album.subtitle}`)}><span>{album.subtitle}</span><strong>{two(track + 1)} {album.tracks[track].title}</strong></Link>
       <div className="album-mini-seek">
       <div ref={volumeControl} className="album-volume" onPointerEnter={event => { if (event.pointerType === 'mouse' && !event.currentTarget.querySelector('.album-volume-open')?.getClientRects().length) setVolumeOpen(true) }}

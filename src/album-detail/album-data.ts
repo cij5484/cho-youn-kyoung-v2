@@ -123,16 +123,16 @@ const details: Record<string, Omit<AlbumExhibit, 'slug' | 'title' | 'year' | 'fr
   },
   'han-beom-su-haegeum-sanjo-2020': {
     subtitle: '한범수류', mood: 'ink', statement: '해금과 산조',
-    summary: '한범수류 해금산조. 다스름, 긴 산조와 짧은 산조.',
+    summary: '한범수류 해금산조. 다스름, 긴산조와 짧은산조.',
     back: hanbeomsuBack, disc: hanbeomsuDisc,
     // Public legacy maps its booklet cover to both interior panels; no physical inside claim.
     inside: hanbeomsuBooklet01, trayInside: hanbeomsuBooklet01,
     booklet: [hanbeomsuBooklet01, hanbeomsuBooklet02, hanbeomsuBooklet03, hanbeomsuBooklet04, hanbeomsuBooklet05, hanbeomsuBooklet06, hanbeomsuBooklet07, hanbeomsuBooklet08, hanbeomsuBooklet09, hanbeomsuBooklet10, hanbeomsuBooklet11],
     // Legacy record has no printed timings for this album; preserve absence instead of guessing.
     tracks: [
-      { title: '다스름', printedDuration: '', audioUrl: 'https://pub-dd5041e867ea448a9d025ebe26192631.r2.dev/hanbeomsu/01_daseureum.mp3' }, { title: '긴 산조 - 진양', printedDuration: '', audioUrl: 'https://pub-dd5041e867ea448a9d025ebe26192631.r2.dev/hanbeomsu/02_long-sanjo_jinyang.mp3' },
-      { title: '긴 산조 - 중모리', printedDuration: '', audioUrl: 'https://pub-dd5041e867ea448a9d025ebe26192631.r2.dev/hanbeomsu/03_long-sanjo_jungmori.mp3' }, { title: '긴 산조 - 중중모리', printedDuration: '', audioUrl: 'https://pub-dd5041e867ea448a9d025ebe26192631.r2.dev/hanbeomsu/04_long-sanjo_jungjungmori.mp3' },
-      { title: '긴 산조 - 자진모리', printedDuration: '', audioUrl: 'https://pub-dd5041e867ea448a9d025ebe26192631.r2.dev/hanbeomsu/05_long-sanjo_jajinmori.mp3' }, { title: '짧은 산조', printedDuration: '', audioUrl: 'https://pub-dd5041e867ea448a9d025ebe26192631.r2.dev/hanbeomsu/06_short-sanjo.mp3' },
+      { title: '다스름', printedDuration: '', audioUrl: 'https://pub-dd5041e867ea448a9d025ebe26192631.r2.dev/hanbeomsu/01_daseureum.mp3' }, { title: '긴산조 - 진양', printedDuration: '', audioUrl: 'https://pub-dd5041e867ea448a9d025ebe26192631.r2.dev/hanbeomsu/02_long-sanjo_jinyang.mp3' },
+      { title: '긴산조 - 중모리', printedDuration: '', audioUrl: 'https://pub-dd5041e867ea448a9d025ebe26192631.r2.dev/hanbeomsu/03_long-sanjo_jungmori.mp3' }, { title: '긴산조 - 중중모리', printedDuration: '', audioUrl: 'https://pub-dd5041e867ea448a9d025ebe26192631.r2.dev/hanbeomsu/04_long-sanjo_jungjungmori.mp3' },
+      { title: '긴산조 - 자진모리', printedDuration: '', audioUrl: 'https://pub-dd5041e867ea448a9d025ebe26192631.r2.dev/hanbeomsu/05_long-sanjo_jajinmori.mp3' }, { title: '짧은산조', printedDuration: '', audioUrl: 'https://pub-dd5041e867ea448a9d025ebe26192631.r2.dev/hanbeomsu/06_short-sanjo.mp3' },
     ],
     credits: [
       { role: '프로듀싱', name: '조윤경' }, { role: '녹음 · 믹싱 · 마스터링', name: '이음사운드' },

@@ -247,8 +247,8 @@ export function PortraitGallery({ selection, onClose }: {
     }
   }, [selection, onClose])
 
-  return <dialog className="about-gallery" ref={dialog} data-phase="opening" aria-label={t('초상 나선 갤러리', 'Portrait gallery')} onCancel={event => { event.preventDefault(); event.stopPropagation(); closeAction.current() }}>
-    <header><span>PORTRAITS / CHO YOUN KYOUNG</span><button type="button" onClick={() => closeAction.current()} aria-label={t('Close — 나선 닫기', 'Close gallery')}>Close</button></header>
+  return <dialog className="about-gallery" ref={dialog} data-phase="opening" aria-label={t('사진 갤러리', 'Portrait gallery')} onCancel={event => { event.preventDefault(); event.stopPropagation(); closeAction.current() }}>
+    <header><span>PORTRAITS / CHO YOUN KYOUNG</span><button type="button" onClick={() => closeAction.current()} aria-label={t('Close — 갤러리 닫기', 'Close gallery')}>Close</button></header>
     <div className="about-gallery-scene" ref={scene}>
       {twoPointContract.order.flatMap(id => Array.from({ length: 48 }, (_, index) => <i key={`${id}-${index}`} aria-hidden="true" className="about-gallery-signature" style={{ background: twoPointContract.points[id].color }}/>))}
       {shown.map((portrait, index) => <button type="button" className="about-gallery-card" key={portrait.src} style={{ '--portrait-aspect': portrait.aspect } as CSSProperties}

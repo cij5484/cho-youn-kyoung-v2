@@ -24,7 +24,7 @@ function mount() {
   const playing = () => { if (!sound.paused && state.album) emit({ playing: true, active: true, error: '' }) }
   const paused = () => { if (sound.paused) emit({ playing: false }) }
   const ended = () => { void response?.setTrack(null); emit({ playing: false, active: false }) }
-  const failed = () => { if (state.album && sound.error) { void response?.setTrack(null); emit({ playing: false, active: false, error: '음원을 불러오지 못했습니다. 다시 재생해주세요.' }) } }
+  const failed = () => { if (state.album && sound.error) { void response?.setTrack(null); emit({ playing: false, active: false, error: '음원을 불러오지 못했습니다. 다시 재생해 주세요.' }) } }
   const volume = () => {
     if (!sound.muted && sound.volume > 0) audibleVolume = sound.volume
     emit({ volume: sound.muted ? 0 : sound.volume })
@@ -67,7 +67,7 @@ async function play(album: AlbumExhibit, index: number) {
     // Unlock both in the original gesture. Analysis failure must not cancel native playback.
     await Promise.all([response?.activate(), sound.play()])
   } catch {
-    if (token === intent && media === sound) { void response?.setTrack(null); emit({ playing: false, active: false, error: '재생하지 못했습니다. 다시 재생해주세요.' }) }
+    if (token === intent && media === sound) { void response?.setTrack(null); emit({ playing: false, active: false, error: '재생하지 못했습니다. 다시 재생해 주세요.' }) }
   }
 }
 export const globalPlayback = {

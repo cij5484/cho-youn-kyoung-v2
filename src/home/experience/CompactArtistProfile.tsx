@@ -26,7 +26,7 @@ export function CompactArtistProfile({ titleId, locale }: { titleId: string; loc
       <li>국립부산국악원 기악단 단원</li>
       <li>한양대학교 음악학박사<span lang="en">(D.M.A.)</span></li>
       <li>국가무형유산 「종묘제례악」 이수자</li>
-      <li>제27회 온나라국악경연대회 해금부문 금상</li>
+      <li>제27회 온나라국악경연대회 해금 부문 금상</li>
     </ul>
     <EditorialLink to="/about/" locale={locale}>전체 프로필 보기</EditorialLink>
   </div>

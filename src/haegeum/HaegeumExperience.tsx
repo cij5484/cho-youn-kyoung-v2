@@ -10,7 +10,7 @@ const stages = [
   { word: 'LINE', subject: '주아', english: 'Pegs', englishAlt: 'The head and tuning pegs of a haegeum beside Cho Youn Kyoung in a violet hanbok', image: head, crop: 'head' },
   { word: 'TENSION', subject: '유현과 중현', english: 'Two strings', englishAlt: 'The bow meeting the two strings of the haegeum Cho Youn Kyoung is playing', image: playing, crop: 'bow' },
   { word: 'RESONANCE', subject: '울림통', english: 'Sound box', englishAlt: 'The wooden sound box of the haegeum', image: { ...playing, alt: '연주 사진 속 실제 해금 울림통과 목재 표면' }, crop: 'body' },
-  { word: 'HAEGEUM', subject: '해금', english: 'Haegeum', englishAlt: 'AI-generated visual reference of a whole haegeum on beige. Not a photograph of a real instrument.', image: full, crop: 'full' },
+  { word: 'HAEGEUM', subject: '해금', english: 'Haegeum', englishAlt: 'AI-generated visual reference of a whole haegeum on a beige background. Not a photograph of a real instrument.', image: full, crop: 'full' },
 ]
 const disclosure = sourceDisclosure(full)
 // Optional continuation uses the existing native timeline contract; standalone P2F defaults stay frozen.

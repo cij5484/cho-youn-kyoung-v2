@@ -4,7 +4,7 @@ import { resolve } from 'node:path'
 
 // Separate Classic checkout/build; no source, CSS or dependencies enter the V2 app.
 const repository = fileURLToPath(new URL('..', import.meta.url))
-export const CLASSIC_SHA = 'cc23ec22ab0a18dbcf102928723bc51e6eabda90'
+export const CLASSIC_SHA = '523b0d99738d23ae71bfd939cf3ae1ece223b290'
 
 export function buildClassic({
   directory = process.env.CLASSIC_REPOSITORY || resolve(repository, '../cho-youn-kyoung'),

@@ -20,7 +20,7 @@ export function SoundSurface({ root, locale, source, visual, trail, activity, vi
   const word=active ? 'PAUSE' : state.phase==='ended' ? 'REPLAY' : state.phase==='paused' ? 'RESUME' : state.phase==='error' ? 'RETRY' : 'LISTEN'
   const action=locale==='ko' ? active ? '미리듣기 일시 정지' : state.phase==='ended' ? '미리듣기 다시 듣기' : state.phase==='paused' ? '미리듣기 계속 듣기' : '미리듣기 재생' : active ? 'Pause preview' : state.phase==='ended' ? 'Replay preview' : state.phase==='paused' ? 'Resume preview' : 'Play preview'
   return <div className="sound-surface" data-playback={state.phase}>
-    <h2 id="sound-title" className="hero-visually-hidden">{locale==='ko' ? '해금 소리' : 'The sound of Haegeum'}</h2>
+    <h2 id="sound-title" className="hero-visually-hidden">{locale==='ko' ? '해금 소리' : 'The sound of the haegeum'}</h2>
     <div className="sound-static-lines" aria-hidden="true"><span /><span /><i className="sound-static-contact" /></div>
     <div className="listen-composition">
       <button className="listen-trigger" type="button" onClick={()=>controller.current?.toggle()} disabled={!src} aria-label={action} aria-describedby="sound-caption sound-state">

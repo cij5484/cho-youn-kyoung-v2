@@ -39,8 +39,8 @@ export const performance: PerformanceRecord = {
   ...record, variant: 'svg-mask', poster: atmosphericImages.pulgo,
   performers: record.performers.map(person => ({ ...person, portrait: portraits[person.name] })),
   archive: [
-    { src: outer, preview: outerPreview, label: '리플렛 · 바깥면', width: 4000, height: 1419 },
-    { src: inner, preview: innerPreview, label: '리플렛 · 안쪽면', width: 4000, height: 1419 },
+    { src: outer, preview: outerPreview, label: '리플릿 · 바깥면', width: 4000, height: 1419 },
+    { src: inner, preview: innerPreview, label: '리플릿 · 안쪽면', width: 4000, height: 1419 },
   ],
 }
 

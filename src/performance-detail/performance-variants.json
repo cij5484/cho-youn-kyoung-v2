@@ -90,13 +90,13 @@
     "archive": [
       {
         "src": "sanjo-outer",
-        "label": "리플렛 · 바깥면",
+        "label": "리플릿 · 바깥면",
         "width": 2048,
         "height": 957
       },
       {
         "src": "sanjo-inner",
-        "label": "리플렛 · 안쪽면",
+        "label": "리플릿 · 안쪽면",
         "width": 2048,
         "height": 957
       }
@@ -109,7 +109,7 @@
         "href": "https://choyounkyoung.com/assets/performances/sanjo-gil-2026-08-16/downloads/poster.pdf"
       },
       {
-        "label": "리플렛 PDF",
+        "label": "리플릿 PDF",
         "href": "https://choyounkyoung.com/assets/performances/sanjo-gil-2026-08-16/downloads/leaflet.pdf"
       }
     ]
@@ -253,13 +253,13 @@
     "archive": [
       {
         "src": "recital-outer",
-        "label": "리플렛 · 바깥면",
+        "label": "리플릿 · 바깥면",
         "width": 3000,
         "height": 1402
       },
       {
         "src": "recital-inner",
-        "label": "리플렛 · 안쪽면",
+        "label": "리플릿 · 안쪽면",
         "width": 3000,
         "height": 1402
       }
@@ -272,7 +272,7 @@
         "href": "https://choyounkyoung.com/assets/performances/haegeum-2026-08-02/downloads/poster.pdf"
       },
       {
-        "label": "리플렛 PDF",
+        "label": "리플릿 PDF",
         "href": "https://choyounkyoung.com/assets/performances/haegeum-2026-08-02/downloads/leaflet.pdf"
       }
     ],

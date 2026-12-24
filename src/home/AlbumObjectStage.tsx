@@ -33,7 +33,7 @@ export function AlbumObjectStage({ selected, onSelect, locale, renderObject = pr
     <div className="album-presentation" data-selected-album={album.reference.id} style={{'--exchange-duration':`${albumObjectTuning.exchangeDuration}ms`} as CSSProperties}>
       <div className="album-light-memory" aria-hidden="true"/>
       <div className="album-object-shadow" aria-hidden="true"/>
-      <div ref={surface} className="album-object-surface" role="group" tabIndex={0} aria-label={t(`${album.title.ko.value} 입체 표지`, `${name(album)}, album object`)} aria-describedby="album-object-hint">
+      <div ref={surface} className="album-object-surface" role="group" tabIndex={0} aria-label={t(`${album.title.ko.value} 입체 표지`, `${name(album)}, album package`)} aria-describedby="album-object-hint">
         {homeAlbums.map((item,index)=>{const offset=((index-selected+4)%3)-1;return <div key={item.reference.id} className="album-exchange-slot" data-active={index===selected} style={{'--slot-offset':offset} as CSSProperties}><div className="album-object-pose">{renderObject({album:item})}</div></div>})}
       </div>
       <div className="album-handling"><p id="album-object-hint" className="hero-visually-hidden">{t('끌거나 좌우 화살표 키로 돌려 볼 수 있습니다.', 'Drag or use the left and right arrow keys to turn.')}</p><div className="album-side-controls" aria-label={t('앨범 면 선택', 'Side of the album')}><button type="button" onClick={() => turn.current(0)}>{t('앞면', 'Front')}</button><span aria-hidden="true">/</span><button type="button" onClick={() => turn.current(180)}>{t('뒷면', 'Back')}</button></div></div>

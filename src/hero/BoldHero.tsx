@@ -22,8 +22,8 @@ export function HeroPoster({ continuationId, children }: { continuationId: strin
   return <div className="poster-stage">
       <h1 id="artist-name" className="hero-visually-hidden" lang="en">CHO YOUN KYOUNG</h1>
       <div className="poster-type poster-type-back" aria-hidden="true" lang="en"><Name /></div>
-      <figure className="portrait-plane" lang={lang} aria-label={t('조윤경의 보라 한복 옆·뒤태에서 해금이 보이는 모습으로 이어지는 사진', 'Cho Youn Kyoung in a violet hanbok, turning until the haegeum comes into view')}>
-        <img className="portrait portrait-initial" src={initialPortrait} srcSet={`${initialSmall} 640w, ${initialPortrait} 1023w`} sizes={sizes} width="1023" height="1537" fetchPriority="high" alt={t('보라 한복을 입은 조윤경의 옆·뒤태', 'Cho Youn Kyoung in a violet hanbok, seen from the side and behind')} />
+      <figure className="portrait-plane" lang={lang} aria-label={t('보라색 한복을 입은 조윤경의 뒷모습에서 해금을 든 모습으로 이어지는 사진', 'Cho Youn Kyoung in a violet hanbok, turning until the haegeum comes into view')}>
+        <img className="portrait portrait-initial" src={initialPortrait} srcSet={`${initialSmall} 640w, ${initialPortrait} 1023w`} sizes={sizes} width="1023" height="1537" fetchPriority="high" alt={t('보라색 한복을 입고 뒤돌아 옆얼굴을 보이는 조윤경', 'Cho Youn Kyoung in a violet hanbok, seen from the side and behind')} />
         <div className="portrait-next" aria-hidden="true"><img className="portrait portrait-instrument" src={instrumentPortrait} srcSet={`${instrumentSmall} 640w, ${instrumentPortrait} 1024w`} sizes={sizes} width="1024" height="1536" decoding="async" alt="" /></div>
       </figure>
       <div className="poster-type poster-type-front" aria-hidden="true" lang="en"><Name /></div>

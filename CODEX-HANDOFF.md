@@ -9,6 +9,10 @@
   printed; Lee Young-seop, Tteolginamu, new.生 (Sae.saeng), the venues, school names and recital titles await confirmation.
   `englishPages` in `src/seo/content.ts` drives the files, sitemap, hreflang and the KO/EN switch.
 
+- Wording of both sites reviewed with Gemini and corrected (user request 2026-12-24; not on `main`): 리플릿, 북릿, 연둣빛,
+  긴산조 / 짧은산조, 해금 상령산풀이, 해금 부문, D.M.A., spoken labels. Waiting for the artist: 한범수 "여러 관악기", "청각적 시선",
+  "오늘 연주는", Ji Young-hee's year of death, 국가무형문화재 in one profile, English degrees and "certified trainee".
+
 ## Sharing pictures and group name — released 2026-12-24
 
 - `scripts/share-pictures.py` makes the 1200 × 630 pictures in `src/seo/share` that messengers show for an address: the
@@ -53,7 +57,7 @@ Released as `fc9a3f1`: `alignment.ts` no longer yields NaN while the second Hero
 ## Classic upkeep — released 2026-12-24
 
 The user asked for the lesser findings too: Korean line breaks, type below 11px, crowded layouts (산조길 note, 시대를 잇다 poster, album credits), tap areas and
-picture weight. A work in Classic's lists now needs a small picture at `public/assets/cards/<id>.webp`. V2 pins Classic `cc23ec22ab0a18dbcf102928723bc51e6eabda90`.
+picture weight. A work in Classic's lists now needs a small picture at `public/assets/cards/<id>.webp`. V2 pins Classic `523b0d99738d23ae71bfd939cf3ae1ece223b290`.
 Released as `29d0df0` and checked on choyounkyoung.com.
 
 ## Classic opens with 평조회상 — released 2026-12-24

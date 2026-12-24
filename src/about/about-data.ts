@@ -39,7 +39,7 @@ export const portraits = [
   { src: formalPortrait, thumbnail: formalPortraitThumbnail, alt: '검정 정장을 입고 손을 모은 조윤경의 공식 프로필 사진', label: 'Portrait', aspect: 2 / 3 },
   { src: standingPortrait, thumbnail: standingPortraitThumbnail, alt: '검은 의상을 입고 해금과 활을 든 채 서 있는 조윤경의 측면 사진', label: '해금과 활', aspect: 1600 / 2400 },
   { src: lightHanbokPortrait, thumbnail: lightHanbokPortraitThumbnail, alt: '밝은 한복을 입고 해금을 들고 서 있는 조윤경의 전신 사진', label: '해금', aspect: 1569 / 2400 },
-  { src: traditionalPortrait, thumbnail: traditionalPortraitThumbnail, alt: '연두빛 한복을 입고 전통 머리장식을 한 조윤경', label: 'Portrait', aspect: 1600 / 2400 },
+  { src: traditionalPortrait, thumbnail: traditionalPortraitThumbnail, alt: '연둣빛 한복을 입고 전통 머리 장식을 한 조윤경', label: 'Portrait', aspect: 1600 / 2400 },
   { src: blackHanbokPortrait, thumbnail: blackHanbokPortraitThumbnail, alt: '검은 한복을 입고 붉은 띠를 두른 조윤경', label: 'Portrait', aspect: 1591 / 2400 },
   { src: seatedVioletPortrait, thumbnail: seatedVioletPortraitThumbnail, alt: '보라색 한복을 입고 앉아 해금과 활을 든 조윤경의 전신 사진', label: '해금과 활', aspect: 1024 / 1536 },
   { src: backVioletPortrait, thumbnail: backVioletPortraitThumbnail, alt: '보라색 한복을 입고 해금과 함께 뒷모습을 보이는 조윤경의 전신 사진', label: '해금', aspect: 1023 / 1537 },
@@ -65,7 +65,7 @@ export const careerGroups = [
     '한양대학교 음악학박사(D.M.A.)',
   ] },
   { title: '수상', items: [
-    '제27회 온나라국악경연대회 해금부문 금상',
+    '제27회 온나라국악경연대회 해금 부문 금상',
   ] },
   { title: '주요 경력', items: [
     '前 국립부산국악원 기악단 수석',

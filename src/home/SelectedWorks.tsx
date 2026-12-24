@@ -21,7 +21,7 @@ export function SelectedWorks({onSelect,locale}:{onSelect:(work:HomeWork)=>void;
       <header className="works-header"><div><p className="section-index">04 — SELECTED WORKS</p><h2 id="works-heading">{en ? <>Scenes left <em>by sound.</em></> : <>소리가 남긴 <em>장면들.</em></>}</h2></div></header>
       <div className="works-board">
         {selectedWorks.map((work,i)=>{const img=homeImage(work.image);return <article className={`selected-work work-${i+1}`} key={work.reference.id} data-work-index={i} style={{'--work-aspect':img.width!/img.height!} as CSSProperties}>
-          <a href={work.reference.kind==='album'?'#album-object':work.reference.id===featuredPerformance.reference.id?'#performance':appHref(inEnglish(contentPath(work), en))} onClick={()=>onSelect(work)} aria-label={t(`${work.title.ko.value} ${work.reference.kind==='album'?'앨범 오브제':'공연'} 보기`, `View ${name(work)}`)}>
+          <a href={work.reference.kind==='album'?'#album-object':work.reference.id===featuredPerformance.reference.id?'#performance':appHref(inEnglish(contentPath(work), en))} onClick={()=>onSelect(work)} aria-label={t(`${work.title.ko.value} ${work.reference.kind==='album'?'앨범':'공연'} 보기`, `View ${name(work)}`)}>
             <div className="work-image"><img loading="lazy" decoding="async" {...sized(img.url, cardSizes(+(img.width! / img.height!).toFixed(4)), img.width)} src={img.url} width={img.width} height={img.height} style={{aspectRatio:`${img.width} / ${img.height}`}} alt={t(img.alt, name(work))}/>
               <span className="work-reveal" aria-hidden="true"><span>{work.reference.kind==='album'?t('앨범 보기', 'View album'):t('공연 보기', 'View performance')}</span><i>↗</i></span>
             </div>
@@ -31,7 +31,7 @@ export function SelectedWorks({onSelect,locale}:{onSelect:(work:HomeWork)=>void;
       </div>
       <div className="works-ledger">
         <div className="works-current" aria-live="polite"><span>0{active+1} / 05</span><div><h3>{en ? <EnglishTitle>{name(current)}</EnglishTitle> : name(current)}</h3><p>{contentYear(current.date)} · {current.reference.kind==='album'?t('음반', 'Album'):t('공연', 'Performance')}</p></div></div>
-        <nav className="works-selector" aria-label={t('작품 리본 탐색', 'Browse the works')}>{selectedWorks.map((work,i)=><button type="button" key={work.reference.id} aria-label={t(`${work.shortTitle} 펼치기`, `Show ${name(work)}`)} aria-pressed={i===active} onClick={()=>seek.current(i)}><span>0{i+1}</span></button>)}</nav>
+        <nav className="works-selector" aria-label={t('작품 둘러보기', 'Browse the works')}>{selectedWorks.map((work,i)=><button type="button" key={work.reference.id} aria-label={t(`${work.shortTitle} 펼치기`, `Show ${name(work)}`)} aria-pressed={i===active} onClick={()=>seek.current(i)}><span>0{i+1}</span></button>)}</nav>
       </div>
     </div>
   </section>
