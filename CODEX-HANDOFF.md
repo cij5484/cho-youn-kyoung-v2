@@ -1,10 +1,10 @@
 # CHO YOUN KYOUNG WEBSITE V2
 ## CODEX HANDOFF
 
-## Classic opens with 평조회상 — 2026-12-24, not released
+## Classic opens with 평조회상 — released 2026-12-24
 
 The user asked for a new album in place of the finished 풀고, 엮다. `DEFAULT_HOME_HERO_ID` in Classic; the logo returns to the same work.
-V2 pins Classic `dcd272cb7f13257af78bfb294ee07319d75ff42b`. Release needs the user's separate yes.
+V2 pins Classic `dcd272cb7f13257af78bfb294ee07319d75ff42b`. Released as `89a8446` and checked on choyounkyoung.com.
 
 ## Petals in HOME and Classic readability — released 2026-12-24
 
