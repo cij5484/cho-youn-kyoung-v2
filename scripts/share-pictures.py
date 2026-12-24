@@ -13,7 +13,7 @@ def save(image, name):
 
 
 portrait = Image.open(root / 'src/home/assets/artist-portrait.jpg').convert('RGB')
-save(portrait.crop((0, 480, 1800, 1425)).resize((W, H), Image.LANCZOS), 'cho-youn-kyoung')
+save(portrait.crop((0, 459, 1800, 1404)).resize((W, H), Image.LANCZOS), 'cho-youn-kyoung')
 
 # Some apps cut the picture to a square: the work stands whole in the middle.
 for name, source, height in (
