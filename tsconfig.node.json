@@ -24,6 +24,7 @@
   "include": [
     "vite.config.ts",
     "vite.lab.config.ts",
+    "vite.petals.config.ts",
     "config/**/*.ts",
     "react-router.config.ts",
     "playwright.config.ts",

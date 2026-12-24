@@ -288,3 +288,8 @@ asked to take it out. ABOUT never changed. The silk and the ink stay.
 
 After dropping the lamp the user asked to see the moonlit water as a prototype, liked it and had it put on CONTACT, with the
 mail address smaller and on one line ([guide](SHOWPIECE-PROTOTYPES.md)). The Lab was removed. The user then released it to choyounkyoung.com (`0f52e35`).
+
+## 2026-12-24 — Petals prototype for the end of HOME
+
+The user asked for the petal idea as a prototype. Lab only; HOME is unchanged ([guide](SHOWPIECE-PROTOTYPES.md)). Adoption is the
+user's choice.

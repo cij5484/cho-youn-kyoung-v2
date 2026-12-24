@@ -36,3 +36,14 @@ address on one line. Live since 2026-12-23.
 - It uses pictures the site already has (`src/ink/assets/shapes.webp`, `src/landscape/assets/hanji.webp`).
 - `:root[data-moon]` is `rising`, then `risen`. Reduced motion, software drawing or a lost context remove it, and the ivory page is back.
 - **Not measured:** a real graphics card, a real phone, Safari.
+
+## Petals — prototype for the end of HOME, not adopted
+
+`npm run dev:petals` → http://127.0.0.1:4189/labs/petals/ (`labs/petals/`), then scroll to the end. Production does not contain it.
+
+- Wind takes the closing name: the ink turns violet, comes away as petals, crosses the paper and settles back into the name.
+  It blows by itself every now and then; a hand or finger brushes petals off too. A few stay in the air. No sound.
+- The name stays the page's heading and links stay above the petals. Everything is drawn in code; no image is loaded.
+- In the Lab it stands in for the wet stains and the small sideways entry of the name. Adoption would replace those two.
+- Reduced motion and software drawing keep the present ending.
+- **Not measured:** a real graphics card, a real phone, Safari.
