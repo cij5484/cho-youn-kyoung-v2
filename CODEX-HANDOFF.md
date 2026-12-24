@@ -10,7 +10,8 @@
   `englishPages` in `src/seo/content.ts` drives the files, sitemap, hreflang and the KO/EN switch.
 
 - Wording of both sites reviewed with Gemini and corrected (released 2026-12-24): 리플릿, 북릿, 연둣빛,
-  긴산조 / 짧은산조, 해금 상령산풀이, 해금 부문, D.M.A., spoken labels. Waiting for the artist: 한범수 "여러 관악기", "청각적 시선",
+  긴산조 / 짧은산조, 해금 상령산풀이, 해금 부문, D.M.A., spoken labels. 한범수 "여러 관악기" is right (gugak counts the haegeum
+  among the wind instruments); keep it. Waiting for the artist: "청각적 시선",
   "오늘 연주는", Ji Young-hee's year of death, 국가무형문화재 in one profile, English degrees and "certified trainee".
 
 ## Sharing pictures and group name — released 2026-12-24
