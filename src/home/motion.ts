@@ -13,13 +13,14 @@ export function useHomeClosingMotion(ref:RefObject<HTMLElement|null>){
     function paint(){
       frame=0;if(disposed)return
       const vh=innerHeight,still=reduced.matches
-      scenes.forEach(scene=>{
-        const rect=scene.getBoundingClientRect(),entry=smooth((vh-rect.top)/(vh*.78))
+      const rects=scenes.map(scene=>scene.getBoundingClientRect())
+      scenes.forEach((scene,index)=>{
+        const rect=rects[index],entry=smooth((vh-rect.top)/(vh*.78))
         const pinned=scene.dataset.pin==='true'
         const progress=still?1:pinned?smooth(-rect.top/Math.max(1,rect.height-vh)):entry
         scene.style.setProperty('--scene-p',progress.toFixed(4));scene.style.setProperty('--scene-entry',still?'1':entry.toFixed(4))
         scene.style.setProperty('--scene-exit',still?'0':smooth((vh*.6-rect.bottom)/(vh*.6)).toFixed(4))
-        scene.dataset.inView=String(rect.bottom>0&&rect.top<vh)
+        const inView=String(rect.bottom>0&&rect.top<vh);if(scene.dataset.inView!==inView)scene.dataset.inView=inView
       })
       root.dataset.motion=still?'reduced':'ready'
     }

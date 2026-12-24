@@ -3,13 +3,14 @@ import hero from '../hero/assets/portrait-initial-640.webp'
 import { instrumentAssets } from '../haegeum/assets.ts'
 import { artistHanbok, featuredPerformance, homeAlbums, homeImage, selectedWorks } from './content.ts'
 import { cancelSceneJump, homeSceneIndex, jumpToScene, type HomeSceneDestination } from './scene-destinations.ts'
+import { largest } from '../sized/index.ts'
 import './scene-revisit.css'
 
 const cues: Record<Exclude<HomeSceneDestination, 'sound'>, { src: string; caption: string }> = {
   hero: { src: hero, caption: '처음' },
   haegeum: { src: instrumentAssets.playing.src, caption: '해금' },
-  works: { src: homeImage(selectedWorks[4].image).url, caption: '음반과 공연' },
-  album: { src: homeAlbums[0].front, caption: '음반' },
+  works: { src: largest(homeImage(selectedWorks[4].image).url), caption: '음반과 공연' },
+  album: { src: largest(homeAlbums[0].front), caption: '음반' },
   performance: { src: homeImage(featuredPerformance.image).url, caption: '풀고, 엮다' },
   artist: { src: homeImage(artistHanbok).url, caption: '조윤경' },
 }

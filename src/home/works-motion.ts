@@ -17,6 +17,7 @@ export function useWorksRibbon(ref: RefObject<HTMLElement | null>, onActive: (in
   useEffect(() => {
     const root = ref.current!, sticky = root.querySelector<HTMLElement>('.works-sticky')!, board = root.querySelector<HTMLElement>('.works-board')!
     const cards = [...board.querySelectorAll<HTMLElement>('.selected-work')], links = cards.map(card => card.querySelector('a')!)
+    const pictures = cards.map(card => card.querySelector<HTMLElement>('.work-image')!)
     const steps = mountRibbonSteps(root, sticky, cards.length)
     const owner = root.closest<HTMLElement>('.home-closing')!
     const canvases = [...owner.querySelectorAll<HTMLCanvasElement>('.works-motif')], contexts = canvases.map(canvas => canvas.getContext('2d'))
@@ -64,6 +65,17 @@ export function useWorksRibbon(ref: RefObject<HTMLElement | null>, onActive: (in
       weights[1]=smooth((height*.85-sequenceBox.top)/(height*.7))
       weights[2]=smooth((sequenceP-.53)/.14)*weights[1]
       const ending = clamp((height*.7-laterBoxes[3].top)/Math.max(1,laterBoxes[3].height-height*.3))
+      const handoff = clamp((innerHeight - section.top) / innerHeight)
+      // Everything the cards cannot move is measured before anything is written, so a frame lays out once.
+      const boardBox = board.getBoundingClientRect()
+      const origins = sources.map(source => { const box = source.getBoundingClientRect(); return {left:box.left,right:box.right,y:box.top + handoff * height + box.height / 2} })
+      const incoming = owner.querySelector('.album-exchange-slot[data-active="true"] .album-object-pose')?.getBoundingClientRect()
+      const posterBox = contexts[0] && weights[1]>0 && weights[2]<1 ? poster.getBoundingClientRect() : null
+      const photoBox = contexts[0] && weights[2]>0 && weights[3]<1 ? portrait.getBoundingClientRect() : null
+      const outroBox = outro.getBoundingClientRect()
+      const paperBox=outro.closest<HTMLElement>('.home-outro')!.getBoundingClientRect()
+      const objectBox=incoming??album.getBoundingClientRect(), seamBox=seam.getBoundingClientRect()
+      const frameBox=seam.closest('.shared-image-frame')!.getBoundingClientRect()
       owner.dataset.orbitScene = String(4 + weights.filter(weight => weight > .5).length)
       owner.dataset.orbitEnding = ending.toFixed(3)
       owner.dataset.orbitState='running'
@@ -72,18 +84,14 @@ export function useWorksRibbon(ref: RefObject<HTMLElement | null>, onActive: (in
       if (Math.abs(target - position) < .0005) position = target
       const nextActive = Math.round(position)
       if (nextActive !== active) { active = nextActive; onActive(active); root.dataset.ribbonIndex = String(active) }
-      const boardBox = board.getBoundingClientRect()
       if (section.bottom > 0) {
         cards.forEach((card, i) => {
           const offset = i - position, distance = Math.abs(offset)
           card.style.transform = touchLayout ? `translate(-50%,-50%) translate3d(${(offset * width * .94).toFixed(2)}px,${(distance * 24).toFixed(2)}px,${(-distance * 90).toFixed(2)}px) rotateY(${(-Math.max(-1, Math.min(1, offset)) * 18).toFixed(2)}deg)` : `translate(-50%,-50%) translate3d(${(offset * width * tune.spacing).toFixed(2)}px,${(distance * distance * 26).toFixed(2)}px,${(-Math.pow(distance, 1.3) * tune.depth).toFixed(2)}px) rotateY(${(-Math.max(-1.6, Math.min(1.6, offset)) * tune.turn).toFixed(2)}deg) rotateZ(${(offset * 4).toFixed(2)}deg)`
           card.style.zIndex = String(10 - Math.round(distance * 2)); card.style.setProperty('--work-distance', String(Math.min(1, distance)))
-          links[i].tabIndex = i === active ? 0 : -1
-          card.inert = i !== active
-          card.dataset.current = String(i === active)
+          if (card.dataset.current !== String(i === active)) { links[i].tabIndex = i === active ? 0 : -1; card.inert = i !== active; card.dataset.current = String(i === active) }
         })
       }
-      const handoff = clamp((innerHeight - section.top) / innerHeight)
       owner.dataset.lineHandoff = handoff.toFixed(3)
       contexts.forEach(context => context?.clearRect(0, 0, width, height))
       // Keep the right endpoint fixed while the left edge travels right: the incoming sweep unwinds first.
@@ -92,13 +100,13 @@ export function useWorksRibbon(ref: RefObject<HTMLElement | null>, onActive: (in
       const transfer = clamp(handoff / .04)
       axis.style.opacity = reduced.matches || handoff >= tune.collapseEnd ? '0' : String(transfer)
       sound?.style.setProperty('--home-line-handoff', reduced.matches ? '0' : String(transfer))
-      const origins = sources.map(source => { const box = source.getBoundingClientRect(); return {left:box.left,right:box.right,y:box.top + handoff * height + box.height / 2} })
-      origins.forEach((origin,i) => paths[i]?.setAttribute('d', `M${(origin.left + (origin.right-origin.left)*collapse).toFixed(2)},${origin.y.toFixed(2)} H${origin.right.toFixed(2)}`))
+      if (handoff < tune.collapseEnd) origins.forEach((origin,i) => paths[i]?.setAttribute('d', `M${(origin.left + (origin.right-origin.left)*collapse).toFixed(2)},${origin.y.toFixed(2)} H${origin.right.toFixed(2)}`))
       let hover = touchLayout ? -1 : focus
       if (!touchLayout && pointer && fine.matches) {
         let closest = 100
-        cards.forEach((card, i) => {
-          const box = card.querySelector('.work-image')!.getBoundingClientRect()
+        const boxes = pictures.map(picture => picture.getBoundingClientRect())
+        cards.forEach((_, i) => {
+          const box = boxes[i]
           const dx = Math.max(box.left - pointer!.x, 0, pointer!.x - box.right), dy = Math.max(box.top - pointer!.y, 0, pointer!.y - box.bottom)
           const distance = Math.hypot(dx, dy)
           if (distance < closest && Math.abs(i - position) < 1.3) { closest = distance; hover = i }
@@ -107,8 +115,9 @@ export function useWorksRibbon(ref: RefObject<HTMLElement | null>, onActive: (in
       const departure = smooth(1 - section.bottom / innerHeight)
       if (departure > .02) hover = -1
       const gathering = hover >= 0, blend = 1 - Math.exp(-tune.orbitResponse * dt)
+      const pointed = gathering && pointer ? cards[hover].getBoundingClientRect() : null
       cards.forEach((card, i) => {
-        const pointed = i === hover && pointer, box = pointed ? card.getBoundingClientRect() : null
+        const box = i === hover ? pointed : null
         const tilt = tilts[i]
         tilt.x += ((box ? Math.max(-1, Math.min(1, (pointer!.x - box.left) / box.width * 2 - 1)) : 0) - tilt.x) * blend
         tilt.y += ((box ? Math.max(-1, Math.min(1, (pointer!.y - box.top) / box.height * 2 - 1)) : 0) - tilt.y) * blend
@@ -116,8 +125,7 @@ export function useWorksRibbon(ref: RefObject<HTMLElement | null>, onActive: (in
         card.style.setProperty('--work-hover', i === hover ? '1' : '0')
       })
       orbit += ((gathering ? 1 : 0) - orbit) * blend
-      const anchor = gathering ? cards[hover].querySelector('.work-image')!.getBoundingClientRect() : null
-      const incoming = owner.querySelector('.album-exchange-slot[data-active="true"] .album-object-pose')?.getBoundingClientRect()
+      const anchor = gathering ? pictures[hover].getBoundingClientRect() : null
       const freeX = anchor ? anchor.left + anchor.width / 2 : width * .5
       // Touch uses a free path around the current full-size work, never a hover dependency.
       const gridTop = Math.max(96,Math.min(height-120,boardBox.top))
@@ -140,16 +148,11 @@ export function useWorksRibbon(ref: RefObject<HTMLElement | null>, onActive: (in
       const motifPresence=stageMotifPresence+(.78-stageMotifPresence)*weights[3]
       owner.dataset.motifPresence=motifPresence.toFixed(4)
       const alpha = motifPresence * smooth((handoff - .45) / .15)
-      const posterBox = contexts[0] && weights[1]>0 && weights[2]<1 ? poster.getBoundingClientRect() : null
-      const photoBox = contexts[0] && weights[2]>0 && weights[3]<1 ? portrait.getBoundingClientRect() : null
-      const outroBox = outro.getBoundingClientRect()
       // The revisit index can make 08 taller than its name. Keep the living pair in the visible
       // paper area at the very bottom, rather than orbiting a heading that has scrolled away.
-      const paperBox=outro.closest<HTMLElement>('.home-outro')!.getBoundingClientRect()
       const paperTop=Math.max(30,paperBox.top+40),paperBottom=Math.min(height-26,paperBox.bottom-20)
       const outroFlightBox={left:Math.max(20,outroBox.left),top:paperTop,width:Math.min(width-40,outroBox.width),height:Math.max(60,paperBottom-paperTop)}
-      const objectBox=incoming??album.getBoundingClientRect(), seamBox=seam.getBoundingClientRect()
-      const frameBox=seam.closest('.shared-image-frame')!.getBoundingClientRect()
+      let drawn = false
       for (let i = 0; i < 2; i++) {
         const angle = phase + i * Math.PI, z = Math.sin(angle)
         const orbitX = cx + Math.cos(angle) * rx, orbitY = cy + Math.sin(touchLayout ? angle*1.37 : angle) * ry + Math.cos(angle) * rx * .12 * orbit
@@ -175,13 +178,18 @@ export function useWorksRibbon(ref: RefObject<HTMLElement | null>, onActive: (in
         while (history.length > 2 && (now - history[0].time > tune.trailMs || history.length > (mobile.matches ? 180 : tune.historyLimit))) history.shift()
         if (handoff > .6) signatureAudioHandoff.publish('home-closing', i ? 'janggu' : 'haegeum', { x, y, time: now, vx: previous ? (x - previous.x) / dt : 0, vy: previous ? (y - previous.y) / dt : 0, trail: history })
         else signatureAudioHandoff.remove('home-closing')
-        if (signatureAudioHandoff.isActive()) continue
+        // Below half a step of 8-bit alpha a stroke leaves no mark.
+        const strength = alpha * (.48 + orbit * .12 + weights[1]*(1-weights[2])*.28)
+        if (strength < .002 || signatureAudioHandoff.isActive()) continue
+        drawn = true
         sampler.resample(history, 2)
         for (let j = 1; j < sampler.count; j++) {
           const a = sampler.points[j - 1], b = sampler.points[j], context = contexts[b.z >= 0 ? 1 : 0]
           if (!context) continue
           const age = clamp(1 - (now - (a.time + b.time) / 2) / tune.trailMs)
-          context.globalAlpha = Math.pow(age, 1.15) * alpha * (.48 + orbit * .12 + weights[1]*(1-weights[2])*.28)
+          const opacity = Math.pow(age, 1.15) * strength
+          if (opacity < .002) continue
+          context.globalAlpha = opacity
           context.lineWidth = Math.max(.15, tune.trailWidth * age * (.8 + b.z * .2)); context.lineCap = 'round'; context.strokeStyle = tune.colors[i]
           context.beginPath(); context.moveTo(a.x, a.y); context.lineTo(b.x, b.y); context.stroke()
         }
@@ -189,9 +197,9 @@ export function useWorksRibbon(ref: RefObject<HTMLElement | null>, onActive: (in
       }
       // Back segments disappear behind the subjects; front segments cross the same planes.
       const back=contexts[0]
-      if(back){
+      if(back && drawn){
         const masks:DOMRect[]=[]
-        if(weights[0]<1 && !touchLayout) cards.forEach(card=>masks.push(card.querySelector('.work-image')!.getBoundingClientRect()))
+        if(weights[0]<1 && !touchLayout) pictures.forEach(picture=>masks.push(picture.getBoundingClientRect()))
         if(posterBox) masks.push(posterBox)
         if(photoBox) masks.push(photoBox)
         masks.forEach(box=>back.clearRect(box.left,box.top,box.width,box.height))
@@ -226,7 +234,7 @@ export function useWorksRibbon(ref: RefObject<HTMLElement | null>, onActive: (in
     function leave() { pointer = null; request() }
     function focused(event: FocusEvent) { focus = Number((event.target as HTMLElement).closest<HTMLElement>('[data-work-index]')?.dataset.workIndex ?? -1); request() }
     function blurred() { focus = -1; request() }
-    function change() { if(reduced.matches)cards.forEach((card,i)=>{card.inert=false;links[i].tabIndex=0;card.style.removeProperty('transform')}); histories.forEach(history => { history.length = 0 }); request() }
+    function change() { if(reduced.matches)cards.forEach((card,i)=>{card.inert=false;links[i].tabIndex=0;delete card.dataset.current;card.style.removeProperty('transform')}); histories.forEach(history => { history.length = 0 }); request() }
     const observer = new ResizeObserver(resize); observer.observe(sticky)
     window.addEventListener('resize',resize)
     const modal = new MutationObserver(() => { last = 0; request() }); const dialog = document.querySelector('dialog'); if (dialog) modal.observe(dialog, { attributes: true, attributeFilter: ['open'] })

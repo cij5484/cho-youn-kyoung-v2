@@ -10,7 +10,7 @@ inside = [f'album-detail/assets/{a}-{part}' for a in ('jyh', 'yeongsan', 'pyeong
           for part in ('cd-label', 'interior-booklet', 'interior-tray', 'booklet-02', 'booklet-04')] + ['album-detail/assets/hanbeomsu-booklet-01']
 posters = ['home/assets/sanjo-poster', 'works/assets/haegeum-recital-poster', 'home/assets/pulgo-yeokda-poster']
 
-for names, widths in ((fronts, (320, 640, 1080)), (backs + inside, (640, 1080)), (posters, (1080,))):
+for names, widths in ((fronts, (320, 640, 1080)), (backs + inside, (640, 1080)), (posters, (640, 1080))):
     for name in names:
         source = root / f'{name}.webp'
         if not source.exists():

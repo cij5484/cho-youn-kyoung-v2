@@ -1,6 +1,16 @@
 # CHO YOUN KYOUNG WEBSITE V2
 ## CODEX HANDOFF
 
+## Lighter HOME ribbon — 2026-12-24, not released
+
+The user asked for the HOME 04 ribbon to be lightened without changing its look or motion. Its pictures use
+`sized()`, `works-motion.ts` measures before it writes, and strokes too faint to show are skipped. With a fixed clock,
+23 of 24 frames (cards, boxes, line pixels) matched the old build exactly; the last differs by a pixel, as old runs do.
+Pictures, whole HOME: phone 3.4 → 2.7 MB, desktop 3.5 → 2.9. Ribbon script time while scrolling about 14% less, layouts
+about 40% fewer; total scroll cost is nearly the same, as most of it belongs to the Hero and stage scenes.
+The HOME browser specs fail 40 of 41 before and after: they open `/`, which is now the entry page.
+Release needs the user's separate yes.
+
 ## Lighter V2 pictures — released 2026-12-24
 
 Album, WORKS and performance pages load artwork near the size it is shown (`src/sized`, `sized()`). Run

@@ -3,6 +3,10 @@ import { contentYear } from '../content/shared.ts'
 import { appHref } from '../album-detail/album-navigation.ts'
 import { homeImage, selectedWorks, featuredPerformance, contentPath, type HomeWork } from './content.ts'
 import { useWorksRibbon } from './works-motion.ts'
+import { sized } from '../sized/index.ts'
+
+/** The same widths as .selected-work in home.css. */
+const cardSizes = (aspect: number) => `(max-width: 639px) min(83vw, calc((100vh - 326px) * ${aspect})), min(46vw, 630px, calc((100vh - 370px) * ${aspect}))`
 
 export function SelectedWorks({onSelect}:{onSelect:(work:HomeWork)=>void}){
   const root = useRef<HTMLElement>(null), [active, setActive] = useState(0)
@@ -14,7 +18,7 @@ export function SelectedWorks({onSelect}:{onSelect:(work:HomeWork)=>void}){
       <div className="works-board">
         {selectedWorks.map((work,i)=>{const img=homeImage(work.image);return <article className={`selected-work work-${i+1}`} key={work.reference.id} data-work-index={i} style={{'--work-aspect':img.width!/img.height!} as CSSProperties}>
           <a href={work.reference.kind==='album'?'#album-object':work.reference.id===featuredPerformance.reference.id?'#performance':appHref(contentPath(work))} onClick={()=>onSelect(work)} aria-label={`${work.title.ko.value} ${work.reference.kind==='album'?'앨범 오브제':'공연'} 보기`}>
-            <div className="work-image"><img src={img.url} width={img.width} height={img.height} alt={img.alt} loading="lazy" decoding="async"/>
+            <div className="work-image"><img loading="lazy" decoding="async" {...sized(img.url, cardSizes(+(img.width! / img.height!).toFixed(4)), img.width)} src={img.url} width={img.width} height={img.height} style={{aspectRatio:`${img.width} / ${img.height}`}} alt={img.alt}/>
               <span className="work-reveal" aria-hidden="true"><span>{work.reference.kind==='album'?'앨범 보기':'공연 보기'}</span><i>↗</i></span>
             </div>
             <div className="work-caption"><span>0{i+1}</span><h3 lang="ko">{work.shortTitle}</h3><span>{contentYear(work.date)} / {work.reference.kind==='album'?'음반':'공연'}</span></div>
