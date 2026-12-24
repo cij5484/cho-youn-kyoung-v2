@@ -1,7 +1,7 @@
 # CHO YOUN KYOUNG WEBSITE V2
 ## CODEX HANDOFF
 
-## Both sites lighter, petals, cover journey — 2026-12-24, not released
+## Both sites lighter, petals, cover journey — released 2026-12-24
 
 - Fonts: `src/fonts` holds one file per Korean typeface with only the characters in the V2 and Classic sources
   (262 KB for both). `tests/font-characters.test.ts` and Classic's build stop when a new character is missing;
@@ -13,7 +13,7 @@
   Not yet seen on the user's computer.
 - WORKS to an album or performance (user: the cover does not line up): `cover-journey.ts` flies to the four real corners of
   the turned cover, and ink runs out from the edges of the cover. A prototype for the user to judge.
-Release needs the user's separate yes.
+Released to choyounkyoung.com with `d93f496` at the user's word.
 
 ## Lighter HOME ribbon — released 2026-12-24
 
