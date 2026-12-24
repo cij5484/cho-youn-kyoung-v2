@@ -1,0 +1,6 @@
+.petals { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.petals canvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+.home-outro[data-petals] .outro-name > span { transform: none; }
+/* The scene paints these letters. They stay the page's heading. */
+.home-outro[data-petals="ready"] .outro-name { color: transparent; }
+.home-outro[data-petals] > :is(.outro-invitation, .outro-bottom) { position: relative; z-index: 3; }

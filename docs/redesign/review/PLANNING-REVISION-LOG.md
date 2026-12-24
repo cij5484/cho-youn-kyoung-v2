@@ -293,3 +293,8 @@ mail address smaller and on one line ([guide](SHOWPIECE-PROTOTYPES.md)). The Lab
 
 The user asked for the petal idea as a prototype. Lab only; HOME is unchanged ([guide](SHOWPIECE-PROTOTYPES.md)). Adoption is the
 user's choice.
+
+## 2026-12-24 — Petals adopted, Classic lettering
+
+The user adopted the petals for the end of HOME and asked for Classic's unreadable lettering to be fixed. The petals replace the wet stains
+and the sideways entry of the name where they can be drawn; without WebGL or with reduced motion the ending is as before.

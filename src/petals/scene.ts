@@ -1,7 +1,7 @@
 import { BufferAttribute, BufferGeometry, CanvasTexture, CustomBlending, DataTexture, FloatType, GLSL3, HalfFloatType, InstancedBufferGeometry, LinearFilter, Mesh, NearestFilter, OneFactor, OneMinusSrcAlphaFactor, OrthographicCamera, PlaneGeometry, RawShaderMaterial, RGBAFormat, Scene, Vector2, Vector4, WebGLRenderTarget, type WebGLRenderer } from 'three'
-import { breath } from '../../src/gl/breath.ts'
-import type { Hand } from '../../src/gl/hand.ts'
-import type { StageScene } from '../../src/gl/stage.ts'
+import { breath } from '../gl/breath.ts'
+import type { Hand } from '../gl/hand.ts'
+import type { StageScene } from '../gl/stage.ts'
 import { fly, ink, lettering, paint, petal, trace, vertex } from './shaders.ts'
 
 /** How far the eye is from the paper, and the paper round the lettering that takes part, in sizes of the lettering. */

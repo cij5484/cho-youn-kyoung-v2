@@ -1,7 +1,0 @@
-.petals { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
-.petals canvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
-.home-outro[data-petals-set] .outro-name > span { transform: none; }
-.home-outro[data-petals-set] .outro-wet-surface { display: none; }
-/* The scene paints these letters. They stay the page's heading. */
-.home-outro[data-petals] .outro-name { color: transparent; }
-.home-outro[data-petals-set] > :is(.outro-invitation, .outro-bottom, .scene-revisit) { position: relative; z-index: 3; }

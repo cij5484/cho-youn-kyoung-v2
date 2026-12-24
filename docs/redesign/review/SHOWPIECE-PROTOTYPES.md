@@ -37,13 +37,13 @@ address on one line. Live since 2026-12-23.
 - `:root[data-moon]` is `rising`, then `risen`. Reduced motion, software drawing or a lost context remove it, and the ivory page is back.
 - **Not measured:** a real graphics card, a real phone, Safari.
 
-## Petals — prototype for the end of HOME, not adopted
+## Petals — the end of HOME, adopted 2026-12-24
 
-`npm run dev:petals` → http://127.0.0.1:4189/labs/petals/ (`labs/petals/`), then scroll to the end. Production does not contain it.
+`src/petals/`, mounted by `src/home/HomeOutro.tsx`. Nothing is fetched before the reader nears the end of the page.
 
 - Wind takes the closing name: the ink turns violet, comes away as petals, crosses the paper and settles back into the name.
   It blows by itself every now and then; a hand or finger brushes petals off too. A few stay in the air. No sound.
 - The name stays the page's heading and links stay above the petals. Everything is drawn in code; no image is loaded.
-- In the Lab it stands in for the wet stains and the small sideways entry of the name. Adoption would replace those two.
+- It takes the place of the wet stains and the small sideways entry of the name.
 - Reduced motion and software drawing keep the present ending.
 - **Not measured:** a real graphics card, a real phone, Safari.

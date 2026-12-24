@@ -34,7 +34,8 @@ function paperStamp() {
 export function useOutroSurface(ref: RefObject<HTMLElement | null>) {
   useEffect(() => {
     const root = ref.current
-    if (!root) return
+    // Where the petals fly, they are the answer to the hand.
+    if (!root || root.dataset.petals) return
     const fine = matchMedia('(hover:hover) and (pointer:fine)'), small = matchMedia('(max-width:639px)'), reduced = matchMedia('(prefers-reduced-motion: reduce)')
     const dialog = document.querySelector<HTMLDialogElement>('.navigation-menu'), pointOwner = root.closest<HTMLElement>('.home-closing')
     const canvas = document.createElement('canvas')
