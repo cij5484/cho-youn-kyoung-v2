@@ -83,7 +83,7 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           repository: cij5484/cho-youn-kyoung
-          ref: 5f8f658dadeda2c1aaa66e037627e927e89fa81f
+          ref: dcd272cb7f13257af78bfb294ee07319d75ff42b
           path: .checkpoints/entry-classic-source
           persist-credentials: false
       - name: Install independent Classic lockfile

@@ -1,9 +1,14 @@
 # CHO YOUN KYOUNG WEBSITE V2
 ## CODEX HANDOFF
 
+## Classic opens with 평조회상 — 2026-12-24, not released
+
+The user asked for a new album in place of the finished 풀고, 엮다. `DEFAULT_HOME_HERO_ID` in Classic; the logo returns to the same work.
+V2 pins Classic `dcd272cb7f13257af78bfb294ee07319d75ff42b`. Release needs the user's separate yes.
+
 ## Petals in HOME and Classic readability — released 2026-12-24
 
-The user chose both. Petals: `src/petals/`, mounted by `HomeOutro`. V2 now pins Classic `5f8f658dadeda2c1aaa66e037627e927e89fa81f`
+The user chose both. Petals: `src/petals/`, mounted by `HomeOutro`. V2 then pinned Classic `5f8f658dadeda2c1aaa66e037627e927e89fa81f`
 (branch `claude/stage1-foundation-codk1k` there, on top of its `main`), which changes only lettering that could not be read: HOME eyebrow and
 Explore Works shelf, 영산회상 album, WORKS in the menu of the performance pages, NEXT ALBUM on phones.
 Released on the user's yes as `51b1094` and checked on choyounkyoung.com. Keep that Classic branch: the pinned commit is not in its `main` yet.
