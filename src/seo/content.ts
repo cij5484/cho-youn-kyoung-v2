@@ -12,18 +12,19 @@ export type SeoPage = {
 // Public presentation facts only; never import the server-only publication draft.
 // Sources: current About biography, Contact address, album summaries and performance records.
 const portrait = {
-  source: 'src/home/assets/artist-portrait.jpg',
+  source: 'src/seo/share/cho-youn-kyoung.jpg',
   alt: '해금 연주자 조윤경의 공식 프로필 사진',
 }
 const person = { '@type': 'Person', name: '조윤경', '@id': `${productionSite.origin}/#person` }
+// Made by scripts/share-pictures.py, 1200 x 630.
 const images: Record<AtmosphericImage, string> = {
-  jiYoungHee: 'src/home/assets/ji-young-hee-front.webp',
-  yeongsan: 'src/home/assets/yeongsan-front.webp',
-  pyeongjo: 'src/home/assets/pyeongjo-front.webp',
-  hanBeomSu: 'src/works/assets/han-beom-su-front.webp',
-  pulgo: 'src/home/assets/pulgo-yeokda-poster.webp',
-  sanjo: 'src/home/assets/sanjo-poster.webp',
-  recital: 'src/works/assets/haegeum-recital-poster.webp',
+  jiYoungHee: 'src/seo/share/ji-young-hee.jpg',
+  yeongsan: 'src/seo/share/yeongsan.jpg',
+  pyeongjo: 'src/seo/share/pyeongjo.jpg',
+  hanBeomSu: 'src/seo/share/han-beom-su.jpg',
+  pulgo: 'src/seo/share/pulgo-yeokda.jpg',
+  sanjo: 'src/seo/share/sanjo-gil.jpg',
+  recital: 'src/seo/share/haegeum-recital.jpg',
 }
 
 const albumSummaries: Record<string, string> = {

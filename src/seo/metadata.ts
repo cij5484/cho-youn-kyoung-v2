@@ -51,7 +51,7 @@ export function metadataTags(path: string, env: SeoEnvironment) {
     { tag: 'meta', attributes: { name: 'description', content: meta.description } },
     { tag: 'meta', attributes: { name: 'robots', content: meta.robots } },
     ...Object.entries({ 'og:type': 'website', 'og:title': meta.title, 'og:description': meta.description,
-      'og:locale': 'ko_KR', 'og:site_name': '조윤경', 'og:url': meta.canonical, 'og:image': meta.image, 'og:image:alt': meta.imageAlt,
+      'og:locale': 'ko_KR', 'og:site_name': '조윤경', 'og:url': meta.canonical, 'og:image': meta.image, 'og:image:width': meta.image && '1200', 'og:image:height': meta.image && '630', 'og:image:alt': meta.imageAlt,
     }).filter((entry): entry is [string, string] => Boolean(entry[1])).map(([property, content]) => ({ tag: 'meta' as const, attributes: { property, content } })),
     ...Object.entries({ 'twitter:card': 'summary_large_image', 'twitter:title': meta.title, 'twitter:description': meta.description,
       'twitter:image': meta.image, 'twitter:image:alt': meta.imageAlt,

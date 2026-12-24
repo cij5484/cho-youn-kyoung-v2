@@ -1,6 +1,13 @@
 # CHO YOUN KYOUNG WEBSITE V2
 ## CODEX HANDOFF
 
+## Sharing pictures and group name — 2026-12-24, not released
+
+- `scripts/share-pictures.py` makes the 1200 × 630 pictures in `src/seo/share` that messengers show for an address: the
+  official portrait, and each cover or poster whole in the middle. The old portrait picture was upright and 2.3 MB.
+- Classic's own sharing picture pointed at a missing file; it now uses the same portrait.
+- Classic writes 새.생(new.生), as in the profile the user gave on 2026-09-08.
+
 ## Both sites lighter, petals, cover journey — released 2026-12-24
 
 - Fonts: `src/fonts` holds one file per Korean typeface with only the characters in the V2 and Classic sources
@@ -38,7 +45,7 @@ Released as `fc9a3f1`: `alignment.ts` no longer yields NaN while the second Hero
 ## Classic upkeep — released 2026-12-24
 
 The user asked for the lesser findings too: Korean line breaks, type below 11px, crowded layouts (산조길 note, 시대를 잇다 poster, album credits), tap areas and
-picture weight. A work in Classic's lists now needs a small picture at `public/assets/cards/<id>.webp`. V2 pins Classic `d8d3f8e8f0f5ac7e6894d5e54ad5517ec9aee942`.
+picture weight. A work in Classic's lists now needs a small picture at `public/assets/cards/<id>.webp`. V2 pins Classic `cc23ec22ab0a18dbcf102928723bc51e6eabda90`.
 Released as `29d0df0` and checked on choyounkyoung.com.
 
 ## Classic opens with 평조회상 — released 2026-12-24
