@@ -6,7 +6,7 @@ Scope: neutral fixtures and reusable contracts only. P0F status annotation: this
 ## English pages, 2026-12-24
 
 `englishPages` in `src/seo/content.ts` adds eight `/immersive/en/...` pages, each paired with its Korean page by hreflang.
-They go public only after the artist has approved the English. This supersedes "only authored Korean pages" below.
+Released 2026-12-24 with the user's approval. This supersedes "only authored Korean pages" below.
 
 ## Actual public Editions — Phase 5A, 2026-09-13
 
