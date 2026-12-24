@@ -11,7 +11,8 @@ export const stringAlignment = {
 function sourceFrame(img:HTMLImageElement, stage:DOMRect) {
   const rect=img.getBoundingClientRect(), css=getComputedStyle(img)
   let width=rect.width,height=rect.height,x=rect.left-stage.left,y=rect.top-stage.top
-  if(css.objectFit==='cover'||css.objectFit==='contain'){
+  // A picture still on its way has no size yet; dividing by it would break the drawing.
+  if(img.naturalWidth&&(css.objectFit==='cover'||css.objectFit==='contain')){
     const scale=(css.objectFit==='cover'?Math.max:Math.min)(width/img.naturalWidth,height/img.naturalHeight)
     const iw=img.naturalWidth*scale,ih=img.naturalHeight*scale
     const pos=css.objectPosition.split(' ').map(n=>parseFloat(n)/100)
