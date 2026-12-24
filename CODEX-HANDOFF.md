@@ -1,11 +1,11 @@
 # CHO YOUN KYOUNG WEBSITE V2
 ## CODEX HANDOFF
 
-## Classic upkeep — 2026-12-24, not released
+## Classic upkeep — released 2026-12-24
 
 The user asked for the lesser findings too: Korean line breaks, type below 11px, crowded layouts (산조길 note, 시대를 잇다 poster, album credits), tap areas and
 picture weight. A work in Classic's lists now needs a small picture at `public/assets/cards/<id>.webp`. V2 pins Classic `01f264fd8cac4ef2d95c2e1abdf481bc2cda5403`.
-Release needs the user's separate yes.
+Released as `29d0df0` and checked on choyounkyoung.com.
 
 ## Classic opens with 평조회상 — released 2026-12-24
 
