@@ -1,7 +1,7 @@
 # CHO YOUN KYOUNG WEBSITE V2
 ## CODEX HANDOFF
 
-## Sharing pictures and group name — 2026-12-24, not released
+## Sharing pictures and group name — released 2026-12-24
 
 - `scripts/share-pictures.py` makes the 1200 × 630 pictures in `src/seo/share` that messengers show for an address: the
   official portrait, and each cover or poster whole in the middle. The old portrait picture was upright and 2.3 MB.
