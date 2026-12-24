@@ -15,19 +15,21 @@ export function createPetals(renderer: WebGLRenderer, hand: Hand, host: HTMLElem
   renderer.autoClear = false
   let width = 1, height = 1, em = 1, time = 0, rest = 1.5, front = 99, gusts = 0, blow = 0, written = false, gone = false, held = false, x0 = 0, y0 = 0, seenFor = 0
   const canvas = document.createElement('canvas'), letters = new CanvasTexture(canvas); letters.generateMipmaps = false; letters.minFilter = LinearFilter
-  const name = new Vector4(0, 0, 1, 1), view = new Vector4(1, 1, EYE, 1), middle = new Vector2(), box = new Vector2(1, 1), stroke = new Vector4(9, 9, 9, 9), push = new Vector2()
+  const name = new Vector4(0, 0, 1, 1), view = new Vector4(1, 1, EYE, 1), middle = new Vector2(), box = new Vector2(1, 1), shown = new Vector2(0, 1), stroke = new Vector4(9, 9, 9, 9), push = new Vector2()
   const field = () => new WebGLRenderTarget(1, 1, { type: HalfFloatType, format: RGBAFormat, minFilter: LinearFilter, magFilter: LinearFilter, depthBuffer: false })
   const flock = () => new WebGLRenderTarget(1, 1, { count: 2, type: HalfFloatType, format: RGBAFormat, minFilter: NearestFilter, magFilter: NearestFilter, depthBuffer: false })
   let bare = field(), bareNext = field(), air = flock(), airNext = flock(), homes = new DataTexture(new Float32Array(4), 1, 1, RGBAFormat, FloatType)
-  const u = { name: { value: name }, view: { value: view }, middle: { value: middle }, box: { value: box }, em: { value: 1 }, time: { value: 0 }, dt: { value: 0 }, stroke: { value: stroke }, push: { value: push }, gust: { value: 0 }, bare: { value: bare.texture }, places: { value: air.textures[0] }, speeds: { value: air.textures[1] }, homes: { value: homes }, across: { value: 1 }, letters: { value: letters } }
+  const u = { name: { value: name }, view: { value: view }, middle: { value: middle }, box: { value: box }, shown: { value: shown }, em: { value: 1 }, time: { value: 0 }, dt: { value: 0 }, stroke: { value: stroke }, push: { value: push }, gust: { value: 0 }, bare: { value: bare.texture }, places: { value: air.textures[0] }, speeds: { value: air.textures[1] }, homes: { value: homes }, across: { value: 1 }, letters: { value: letters } }
   const raw = (vertexShader: string, fragmentShader: string, more: object = {}, look: object = { depthTest: false, depthWrite: false }) => new RawShaderMaterial({ glslVersion: GLSL3, vertexShader, fragmentShader, uniforms: { ...u, ...more }, ...look })
   const sheet = new BufferGeometry().setAttribute('position', new BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3)), square = new PlaneGeometry(2, 2)
   const tracing = raw(vertex, trace, { before: { value: bare.texture }, front: { value: 99 }, part: { value: 0 }, force: { value: 0 } }), flying = raw(vertex, fly)
   const written_ = raw(lettering, ink, {}, blend), shadow = raw(petal, paint, { shade: { value: 1 } }, { ...blend, side: 2 }), colour = raw(petal, paint, { shade: { value: 0 } }, { ...blend, side: 2 })
-  const bend = new PlaneGeometry(2, 2, 3, 4), many = new InstancedBufferGeometry(); many.setIndex(bend.index); many.setAttribute('position', bend.getAttribute('position')); many.instanceCount = 0
+  // A small petal needs few corners, and its soft shadow only four.
+  const bunch = (shape: PlaneGeometry) => { const many = new InstancedBufferGeometry(); many.setIndex(shape.index); many.setAttribute('position', shape.getAttribute('position')); many.instanceCount = 0; return many }
+  const bend = new PlaneGeometry(2, 2, 2, 3), many = bunch(bend), shades = bunch(square)
   const camera = new OrthographicCamera(-1, 1, 1, -1, 0, 1), scene = new Scene(), one = new Scene(), two = new Scene()
   const add = (to: Scene, geometry: BufferGeometry, material: RawShaderMaterial, order = 0) => { const mesh = new Mesh(geometry, material); mesh.frustumCulled = false; mesh.renderOrder = order; to.add(mesh) }
-  add(one, sheet, tracing); add(two, sheet, flying); add(scene, square, written_, 0); add(scene, many, shadow, 1); add(scene, many, colour, 2)
+  add(one, sheet, tracing); add(two, sheet, flying); add(scene, square, written_, 0); add(scene, shades, shadow, 1); add(scene, many, colour, 2)
 
   function empty(...targets: WebGLRenderTarget[]) { for (const target of targets) { renderer.setRenderTarget(target); renderer.clear() } renderer.setRenderTarget(null) }
   /** Reads the lettering where the page has set it, and gives every petal a place in it. */
@@ -56,7 +58,7 @@ export function createPetals(renderer: WebGLRenderer, hand: Hand, host: HTMLElem
       let room = 1; while (room < 8 && [0, 1, 2, 3, 4, 5, 6, 7].every(a => inked(x + Math.cos(a * Math.PI / 4) * room * step, y + Math.sin(a * Math.PI / 4) * room * step))) room++
       data.set([name.x + x / W * name.z, name.y + (1 - y / H) * name.w, .013 + Math.min(room, 6) * .0042, next()], i * 4)
     }
-    homes.dispose(); homes = new DataTexture(data, across, across, RGBAFormat, FloatType); homes.needsUpdate = true; u.homes.value = homes; u.across.value = across; many.instanceCount = count
+    homes.dispose(); homes = new DataTexture(data, across, across, RGBAFormat, FloatType); homes.needsUpdate = true; u.homes.value = homes; u.across.value = across; many.instanceCount = shades.instanceCount = count
     for (const target of [air, airNext]) target.setSize(across, across)
     for (const target of [bare, bareNext]) target.setSize(Math.round(name.z / .04), Math.round(name.w / .04))
     empty(air, airNext, bare, bareNext); u.em.value = em; written = true; front = 99; rest = Math.max(rest, 1.2)
@@ -90,9 +92,12 @@ export function createPetals(renderer: WebGLRenderer, hand: Hand, host: HTMLElem
       renderer.setRenderTarget(bareNext); renderer.render(one, camera); [bare, bareNext] = [bareNext, bare]; u.bare.value = bare.texture
       u.places.value = air.textures[0]; u.speeds.value = air.textures[1]
       renderer.setRenderTarget(airNext); renderer.render(two, camera); [air, airNext] = [airNext, air]; u.places.value = air.textures[0]; u.speeds.value = air.textures[1]
-      renderer.setRenderTarget(null); renderer.render(scene, camera)
+      // The end of the page is taller than the window; what lies well outside it is not drawn.
+      const spare = innerHeight * .3, top = Math.max(0, -frame.top - spare), foot = Math.min(height, innerHeight - frame.top + spare); shown.set(top, foot)
+      renderer.setRenderTarget(null)
+      if (foot > top) { renderer.setScissorTest(true); renderer.setScissor(0, height - foot, width, foot - top); renderer.render(scene, camera); renderer.setScissorTest(false) }
       return !hand.covered()
     },
-    dispose() { gone = true; clearTimeout(waiting); for (const each of [bare, bareNext, air, airNext, homes, letters, sheet, square, bend, many, tracing, flying, written_, shadow, colour]) each.dispose() },
+    dispose() { gone = true; clearTimeout(waiting); for (const each of [bare, bareNext, air, airNext, homes, letters, sheet, square, bend, many, shades, tracing, flying, written_, shadow, colour]) each.dispose() },
   }
 }

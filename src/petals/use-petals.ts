@@ -19,7 +19,7 @@ export function usePetals(ref: RefObject<HTMLElement | null>) {
       if (!entries.some(entry => entry.isIntersecting)) return
       near.disconnect()
       void Promise.all([import('../gl/stage.ts'), import('./scene.ts')]).then(([{ createStage }, { createPetals }]) => {
-        if (!gone) stage = createStage(host, renderer => createPetals(renderer, hand, host, heading), true)
+        if (!gone) stage = createStage(host, renderer => createPetals(renderer, hand, host, heading), true, 46)
       }).catch(remove)
     }, { rootMargin: '120% 0px' })
     state.observe(host, { attributes: true, attributeFilter: ['data-state'] }); near.observe(footer); reduced.addEventListener('change', remove)

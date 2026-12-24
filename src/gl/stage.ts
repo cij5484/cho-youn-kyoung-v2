@@ -20,8 +20,8 @@ export interface Stage {
 }
 
 const ratios = [.75, 1, 1.25, 1.5]
-/** Feed the interval between running frames in ms; returns the pixel ratio to draw at. */
-export function createRatioStepper(screen: number) {
+/** Feed the interval between running frames in ms; returns the pixel ratio to draw at. patience: calm half seconds before it climbs again after a fall. */
+export function createRatioStepper(screen: number, patience = 3) {
   const usable = ratios.filter(ratio => ratio <= Math.max(1, screen))
   let index = usable.indexOf(1), falls = 0, calm = 0, total = 0, frames = 0, settling = false
   return (interval: number) => {
@@ -33,7 +33,7 @@ export function createRatioStepper(screen: number) {
     if (settling) { settling = false; return usable[index] }
     calm = average < 17.6 ? calm + 1 : 0
     if (average > 21) { if (index > 0) { index--; falls++; settling = true } }
-    else if (calm >= 3 && falls < 2 && index < usable.length - 1) { index++; calm = 0; settling = true }
+    else if (calm >= (falls ? patience : 3) && falls < 2 && index < usable.length - 1) { index++; calm = 0; settling = true }
     return usable[index]
   }
 }
@@ -42,13 +42,14 @@ export function createRatioStepper(screen: number) {
  * One canvas inside host, drawn only while visible and moving.
  * host.dataset.state: absent until the first complete frame, then 'ready'; 'fallback' when WebGL is missing or lost.
  * clear: the page shows through where the scene leaves the canvas empty.
+ * patience: for a scene that rests and flares up, long enough to have seen both.
  */
-export function createStage(host: HTMLElement, build: (renderer: WebGLRenderer) => StageScene, clear = false): Stage {
+export function createStage(host: HTMLElement, build: (renderer: WebGLRenderer) => StageScene, clear = false, patience?: number): Stage {
   let renderer: WebGLRenderer | null = null, scene: StageScene | null = null
   let frame = 0, previous = 0, visible = false, width = 0, height = 0, ratio = 1, drawn = 0, rest = 0, compiling = 0, compiled = false
   // A still picture costs one frame, so it can always be as sharp as the screen allows.
   const sharpest = Math.max(1, Math.min(ratios[ratios.length - 1], devicePixelRatio || 1))
-  const step = createRatioStepper(devicePixelRatio || 1)
+  const step = createRatioStepper(devicePixelRatio || 1, patience)
   const request = () => { if (!frame && scene && compiled && visible && width && height && !document.hidden) frame = requestAnimationFrame(draw) }
   const sleep = () => { cancelAnimationFrame(frame); clearTimeout(rest); frame = 0; previous = 0 }
   const wake = () => { scene?.wake?.(); request() }

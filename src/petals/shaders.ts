@@ -61,18 +61,22 @@ void main() {
 
 export const petal = /* glsl */`
 ${common}
-in vec3 position; uniform sampler2D places, homes, bare; uniform vec4 name, view; uniform vec2 middle; uniform vec2 box; uniform float em, time; uniform float shade; uniform int across;
+in vec3 position; uniform sampler2D places, homes, bare; uniform vec4 name, view; uniform vec2 middle; uniform vec2 box, shown; uniform float em, time; uniform float shade; uniform int across;
 out vec2 at; out vec3 normal; out vec4 tint; out float soft; out float pale;
 mat2 turn(float a) { float c = cos(a), s = sin(a); return mat2(c, s, -s, c); }
 void main() {
-  ivec2 me = ivec2(gl_InstanceID % across, gl_InstanceID / across); vec4 a = texelFetch(places, me, 0), home = texelFetch(homes, me, 0);
-  bool roams = home.z < 0.; float seed = home.w, own = fract(seed * 57.31), other = fract(seed * 13.7), f = roams ? 1. : texture(bare, (home.xy - name.xy) / name.zw).r, stay = hold(home.xy);
+  // Most petals lie unseen in their letter or are out of the window: they stop here, before the long part.
+  gl_Position = vec4(2, 2, 2, 1); at = position.xy; normal = vec3(0, 0, 1); tint = vec4(0); soft = 0.; pale = 0.;
+  ivec2 me = ivec2(gl_InstanceID % across, gl_InstanceID / across); vec4 a = texelFetch(places, me, 0); if (a.w < 1e-6) return;
+  vec4 home = texelFetch(homes, me, 0); bool roams = home.z < 0.; float seed = home.w, own = fract(seed * 57.31), other = fract(seed * 13.7), f = roams ? 1. : texture(bare, (home.xy - name.xy) / name.zw).r, stay = hold(home.xy);
   float d = length(a.xyz), loose = roams ? 1. : smoothstep(0., .55, d), there = max(smoothstep(.0, .06, d), smoothstep(stay - .05, stay, f)) * step(1e-6, a.w);
   if (roams) there = smoothstep(0., 2., a.w);
   // High in the wind most of them are out of sight, which leaves air between the others.
   else there *= 1. - step(.36, fract(seed * 31.3)) * smoothstep(.985, .90, f) * smoothstep(.60, .70, f) * loose;
-  vec3 p = vec3(home.xy, 0) + a.xyz; float s = view.z / (view.z - p.z);
-  at = position.xy; float size = mix(abs(home.z), .034 + .034 * other, loose) * there;
+  if (there < .01) return;
+  vec3 p = vec3(home.xy, 0) + a.xyz; float size = mix(abs(home.z), .034 + .034 * other, loose) * there;
+  float reach = size * 1.6, wide = view.z / (view.z - p.z - reach); vec2 about = middle + vec2(p.x, -p.y) * (shade > 0. ? 1. : view.z / (view.z - p.z)) * em; float far = (reach * wide * (1. + length(p.xy) / view.z) + (shade > 0. ? .3 * (max(p.z, 0.) + reach) + .012 : 0.)) * em + 2.;
+  if (about.x < -far || about.x > box.x + far || about.y < shown.x - far || about.y > shown.y + far) return;
   // A petal is a small bowl; its tip bends with the air.
   vec3 q = vec3(at.x * .92, at.y, 0); float bowl = .30 + .25 * own; q.z = bowl * (at.x * at.x * .8 + at.y * at.y * .55) + .16 * at.y * at.y * at.y * sin(time * 3. + seed * 40.) * loose;
   normal = normalize(vec3(-2. * bowl * at.x * .87, -1.1 * bowl * at.y, 1));
@@ -83,7 +87,6 @@ void main() {
   // Close to the eye it blurs; so does a shadow far below its petal.
   soft = shade > 0. ? min(1., .12 + height * 1.5) : smoothstep(1.25, 2.6, p.z) * .75;
   vec2 pixel = middle + vec2(seen.x, -seen.y) * em; gl_Position = vec4(pixel.x / box.x * 2. - 1., 1. - pixel.y / box.y * 2., 0, 1);
-  if (there < .01) gl_Position = vec4(2, 2, 2, 1);
   vec3 deep = vec3(.33, .20, .50), violet = vec3(.53, .39, .70), lilac = vec3(.78, .69, .86), blush = vec3(.955, .865, .905), plum = vec3(.70, .36, .54);
   float k = fract(seed * 91.7); vec3 c = k < .24 ? mix(violet, lilac, k / .24) : k < .82 ? mix(lilac, blush, (k - .24) / .58) : k < .91 ? mix(deep, violet, (k - .82) / .09) : mix(plum, blush, (k - .91) * 6.);
   tint.rgb = mix(mix(mix(deep, violet, .25 + .75 * other), c, .26), c, smoothstep(.1, 1., loose)); pale = loose;

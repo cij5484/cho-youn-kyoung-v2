@@ -27,3 +27,10 @@ test('a single long gap does not lower it', () => {
   run(step, 16.7, 20); step(400)
   assert.equal(run(step, 16.7, 40), 1)
 })
+
+test('a scene that flares up now and then climbs again only after a long calm', () => {
+  const step = createRatioStepper(1, 46)
+  assert.equal(run(step, 40, 30), .75)
+  assert.equal(run(step, 16.7, 1200), .75)
+  assert.equal(run(step, 16.7, 300), 1)
+})
