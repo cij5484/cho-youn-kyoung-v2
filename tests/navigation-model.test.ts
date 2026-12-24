@@ -4,7 +4,7 @@ import { navigationModel } from '../src/navigation/model.ts'
 import { spikeCatalog, spikeRoutes } from '../src/spike/fixtures.ts'
 import { publicUrl, type SemanticRoute } from '../src/routing/locale-contract.ts'
 import { buildTargets } from '../config/build.ts'
-import { immersiveNavigationCatalog } from '../src/routing/site-catalog.ts'
+import { immersiveNavigationCatalog } from '../src/routing/immersive-catalog.ts'
 
 test('all 18 identities retain five sections and exact counterpart under both bases', () => {
   for (const fixture of spikeRoutes) {
