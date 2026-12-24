@@ -1,8 +1,10 @@
 import { useEffect, useEffectEvent } from 'react'
 import { useNavigate } from 'react-router'
+import { createInkSheet, flight, quadMatrix, quadOf, quadOfBox, type Quad } from './cover-journey.ts'
 import { localAlbumStudy, appRoute, isLocalDetailRoute, detailDestinationMatches } from './album-navigation.ts'
 
 type Entry = { href: string; src: string; bounds: { x: number; y: number; width: number; height: number }; source?: HTMLImageElement }
+const INK = 560, LIFT = .06, FLIGHT = 820
 
 /** One image survives the route swap; its two slots, not hardcoded layouts, own the endpoints. */
 export function AlbumRouteTransition() {
@@ -11,9 +13,9 @@ export function AlbumRouteTransition() {
   useEffect(() => {
     if (!localAlbumStudy()) return
     let overlay: HTMLImageElement | null = null, animation: Animation | null = null
-    let sheet: HTMLDivElement | null = null
-    const hiddenImages = new Map<HTMLImageElement, string>()
-    const hide = (image: HTMLImageElement) => {
+    let sheet: HTMLCanvasElement | null = null, inking = 0
+    const hiddenImages = new Map<HTMLElement, string>()
+    const hide = (image: HTMLElement) => {
       if (!hiddenImages.has(image)) hiddenImages.set(image, image.style.visibility)
       image.style.visibility = 'hidden'
     }
@@ -22,7 +24,7 @@ export function AlbumRouteTransition() {
     const clear = () => {
       animation?.cancel(); animation = null; overlay?.remove(); overlay = null
       entryAnimations.splice(0).forEach(item => item.cancel())
-      sheet?.remove(); sheet = null
+      cancelAnimationFrame(inking); sheet?.remove(); sheet = null
       hiddenImages.forEach((visibility, image) => { image.style.visibility = visibility }); hiddenImages.clear()
     }
     async function enter({ href, src, bounds, source }: Entry) {
@@ -33,52 +35,46 @@ export function AlbumRouteTransition() {
       const returning = route.startsWith('/works')
       const archiveReturn = route === '/works/#works-compact-archive'
       const performanceEntry = route.startsWith('/performance/')
-      const detailToDetail = isLocalDetailRoute(appRoute(location.pathname)) && isLocalDetailRoute(route)
-      let start = bounds
+      if (!returning) void (performanceEntry ? import('../performance-detail/PerformanceDetail.tsx') : import('./AlbumDetail.tsx')).catch(() => {})
+      let start: Quad = quadOfBox(bounds), size = { width: bounds.width, height: bounds.height }
       if (appRoute(location.pathname)?.replace(/\/$/, '') === '/works') origin = { y: scrollY, slug: route.split('/')[2], kind: route.split('/')[1], href: appRoute(location.pathname + location.search)! }
       const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
       if (!reduced && (!returning || origin.slug) && src && bounds.width > 0 && bounds.y < innerHeight && bounds.y + bounds.height > 0) {
+        start = source ? quadOf(source) : start
+        if (source) size = { width: source.offsetWidth, height: source.offsetHeight }
         overlay = document.createElement('img')
         overlay.src = src; overlay.alt = ''; overlay.setAttribute('aria-hidden', 'true')
-        Object.assign(overlay.style, { position: 'fixed', zIndex: '900', pointerEvents: 'none', objectFit: 'contain',
-          left: `${bounds.x}px`, top: `${bounds.y}px`, width: `${bounds.width}px`, height: `${bounds.height}px`, margin: '0' })
+        Object.assign(overlay.style, { position: 'fixed', zIndex: '900', pointerEvents: 'none', objectFit: 'fill', left: '0', top: '0', margin: '0', maxWidth: 'none',
+          width: `${size.width}px`, height: `${size.height}px`, transformOrigin: '0 0', transform: quadMatrix(start, size.width, size.height) })
         document.body.append(overlay)
-        if (source) hide(source)
-      }
-      if (detailToDetail && overlay) {
-        // Related works travel directly from their selected thumbnail to the new hero.
-        sheet = document.createElement('div')
-        sheet.setAttribute('aria-hidden', 'true')
-        Object.assign(sheet.style, { position: 'fixed', inset: '0', zIndex: '899', background: 'var(--color-canvas, #f4f0e8)', pointerEvents: 'auto' })
-        document.body.append(sheet)
-        entryAnimations.push(sheet.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, fill: 'forwards' }))
-      }
-      if (performanceEntry && overlay && !detailToDetail) {
-        // ImageToGrid's large-image-to-measured-slot staging: preserve the poster ratio throughout.
-        const ratio = bounds.width / bounds.height
-        const width = Math.min(innerWidth - 40, innerHeight * .8 * ratio), height = width / ratio
-        start = { x: (innerWidth - width) / 2, y: (innerHeight - height) / 2, width, height }
-        sheet = document.createElement('div')
-        sheet.setAttribute('aria-hidden', 'true')
-        Object.assign(sheet.style, { position: 'fixed', inset: '0', zIndex: '899', background: 'var(--color-canvas, #f4f0e8)', pointerEvents: 'auto' })
-        document.body.append(sheet)
-        entryAnimations.push(sheet.animate([
-          { clipPath: 'polygon(0 100%,100% 85%,100% 100%,0 100%)' },
-          { clipPath: 'polygon(0 0,100% 0,100% 100%,0 100%)' },
-        ], { duration: 360, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'forwards' }))
-        animation = overlay.animate([
-          { transform: 'translate(0,0) scale(1)', transformOrigin: 'top left' },
-          { transform: `translate(${start.x - bounds.x}px,${start.y - bounds.y}px) scale(${width / bounds.width})`, transformOrigin: 'top left' },
-        ], { duration: 360, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'forwards' })
-        await animation.finished.catch(() => {})
+        await overlay.decode().catch(() => {})
         if (attempt !== generation) return
-        Object.assign(overlay.style, { left: `${start.x}px`, top: `${start.y}px`, width: `${width}px`, height: `${height}px` })
-        animation.cancel(); animation = null
+        if (source) hide(source)
+        if (!returning) {
+          // The cover turns to face the reader while ink runs out from its edges and leaves the next page's paper.
+          const centre = { x: start.reduce((sum, point) => sum + point.x, 0) / 4, y: start.reduce((sum, point) => sum + point.y, 0) / 4 }
+          const tall = Math.hypot(start[2].x - start[0].x, start[2].y - start[0].y) * (1 + LIFT), wide = tall * size.width / size.height
+          const facing = quadOfBox({ x: centre.x - wide / 2, y: centre.y - tall / 2, width: wide, height: tall })
+          const ink = createInkSheet(bounds, [244, 240, 232])
+          sheet = ink.canvas; document.body.append(sheet)
+          animation = overlay.animate(flight(start, facing, size.width, size.height), { duration: INK, fill: 'forwards' })
+          const began = performance.now()
+          await new Promise<void>(done => {
+            const spread = (now: number) => {
+              const t = Math.max(0, Math.min(1, (now - began) / INK))
+              ink.draw(t * t * (1.9 - .9 * t))
+              if (t < 1 && attempt === generation) inking = requestAnimationFrame(spread); else done()
+            }
+            inking = requestAnimationFrame(spread)
+          })
+          if (attempt !== generation) return
+          start = facing
+        }
       }
       go(returning && !archiveReturn ? origin.href : route)
       if (returning && !origin.slug && !archiveReturn) return
       // Destination may be lazy: keep the actual selected image while its slot mounts.
-      let destination: DOMRect | null = null
+      let destination: Quad | null = null
       const deadline = performance.now() + 2400
       while (attempt === generation && performance.now() < deadline) {
         await new Promise(requestAnimationFrame)
@@ -100,11 +96,11 @@ export function AlbumRouteTransition() {
           scrollTo({ top: origin.y, behavior: 'instant' })
           await new Promise(requestAnimationFrame)
           const row = document.querySelector(`[data-work-id="${origin.kind}:${origin.slug}"] img`)
-          if (Number(spatial.dataset.resolution ?? 0) > .9 && row) destination = row.getBoundingClientRect()
+          if (Number(spatial.dataset.resolution ?? 0) > .9 && row) destination = quadOf(row as HTMLElement)
           else {
             if (origin.slug && row?.closest<HTMLElement>('[data-sequence]')?.dataset.sequence !== spatial.dataset.focus) continue
             const { focusX, focusY, focusWidth, focusHeight } = spatial.dataset
-            if (focusWidth) destination = new DOMRect(Number(focusX) - Number(focusWidth) / 2, Number(focusY) - Number(focusHeight) / 2, Number(focusWidth), Number(focusHeight))
+            if (focusWidth) destination = quadOfBox({ x: Number(focusX) - Number(focusWidth) / 2, y: Number(focusY) - Number(focusHeight) / 2, width: Number(focusWidth), height: Number(focusHeight) })
           }
         } else {
           // Router navigation is asynchronous: never measure the outgoing detail's hero.
@@ -116,12 +112,13 @@ export function AlbumRouteTransition() {
           const image = owner?.querySelector<HTMLImageElement>('[data-album-cover], [data-performance-poster]')
           if (!image) continue
           if (!image.complete || !image.naturalWidth) continue
-          if (overlay) hide(image)
+          // The whole package waits unseen: an open case without its cover would show the disc.
+          if (overlay) hide(image.closest<HTMLElement>('.exhibit-package') ?? image)
           scrollTo({ top: 0, behavior: 'instant' })
           await new Promise(requestAnimationFrame)
           if (attempt !== generation) return
           if (!image.isConnected) continue
-          destination = image.getBoundingClientRect()
+          destination = quadOf(image)
           if (performanceEntry && overlay) {
             owner!.querySelectorAll('.performance-hero-copy, .performance-visit').forEach(copy => entryAnimations.push(copy.animate([
               { clipPath: 'inset(0 0 100% 0)', transform: 'translateY(24px)' },
@@ -133,12 +130,9 @@ export function AlbumRouteTransition() {
       }
       if (attempt !== generation) return
       if (overlay && destination) {
-        if (sheet) entryAnimations.push(sheet.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, fill: 'forwards' }))
-        animation = overlay.animate([
-          { left: `${start.x}px`, top: `${start.y}px`, width: `${start.width}px`, height: `${start.height}px`, opacity: 1 },
-          { left: `${destination.x}px`, top: `${destination.y}px`, width: `${destination.width}px`, height: `${destination.height}px`, opacity: 1, offset: .88 },
-          { left: `${destination.x}px`, top: `${destination.y}px`, width: `${destination.width}px`, height: `${destination.height}px`, opacity: performanceEntry ? 1 : 0 },
-        ], { duration: performanceEntry || detailToDetail ? 620 : 950, easing: 'cubic-bezier(.22,.75,.16,1)', fill: 'forwards' })
+        if (sheet) entryAnimations.push(sheet.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 520, easing: 'ease-out', fill: 'forwards' }))
+        animation?.cancel()
+        animation = overlay.animate(flight(start, destination, size.width, size.height), { duration: FLIGHT, fill: 'forwards' })
         await animation.finished.catch(() => {})
       }
       if (attempt === generation) clear()
@@ -154,12 +148,12 @@ export function AlbumRouteTransition() {
       const image = link.querySelector<HTMLImageElement>('img') ?? document.querySelector<HTMLImageElement>('[data-album-cover], [data-performance-poster]')
       const spatial = link.closest<HTMLElement>('.atmospheric-depth')
       let bounds = image?.getBoundingClientRect() ?? new DOMRect()
-      let src = image?.currentSrc ?? ''
+      let src = image?.currentSrc ?? '', picture = image
       if (spatial && link.dataset.helixEntryIndex !== undefined) {
         const visual = spatial.querySelectorAll<HTMLImageElement>('.works-helix-card img')[Number(link.dataset.helixEntryIndex)]
-        if (visual) { src = visual.currentSrc; bounds = visual.getBoundingClientRect() }
+        if (visual) { src = visual.currentSrc; bounds = visual.getBoundingClientRect(); picture = visual }
       }
-      void enter({ href, src, bounds, source: image ?? undefined })
+      void enter({ href, src, bounds, source: picture ?? undefined })
     }
     const cancel = () => { generation++; clear() }
     const escape = (event: KeyboardEvent) => { if (event.key === 'Escape' && sheet) cancel() }

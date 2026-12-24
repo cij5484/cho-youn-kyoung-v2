@@ -1,6 +1,5 @@
 @import '@fontsource-variable/cormorant-garamond';
-@import '@fontsource-variable/noto-serif-kr';
-@import '@fontsource-variable/noto-sans-kr';
+@import '../fonts/fonts.css';
 @import './tokens.css';
 @import './base.css';
 @import './typography.css';

@@ -1,6 +1,20 @@
 # CHO YOUN KYOUNG WEBSITE V2
 ## CODEX HANDOFF
 
+## Both sites lighter, petals, cover journey — 2026-12-24, not released
+
+- Fonts: `src/fonts` holds one file per Korean typeface with only the characters in the V2 and Classic sources
+  (262 KB for both). `tests/font-characters.test.ts` and Classic's build stop when a new character is missing;
+  `scripts/subset-fonts.py` makes the files, which are copied to Classic's `src/fonts`. Text of 36 screens kept its size.
+- Classic: album art in 800 and 1080 px copies chosen by `artwork()`, the next album's inside fetched only on hover or focus,
+  backgrounds and portraits re-encoded. Phone album 영산회상 5.3 → 2.8 MB, phone HOME 4.1 → 2.2 MB.
+- Petals (user: they stutter on a computer): unseen petals leave the vertex shader early, fewer corners, nothing drawn far
+  outside the window, no climb back to a sharper canvas between gusts. Drawing time in software: about half in wind, a third at rest.
+  Not yet seen on the user's computer.
+- WORKS to an album or performance (user: the cover does not line up): `cover-journey.ts` flies to the four real corners of
+  the turned cover, and ink runs out from the edges of the cover. A prototype for the user to judge.
+Release needs the user's separate yes.
+
 ## Lighter HOME ribbon — released 2026-12-24
 
 The user asked for the HOME 04 ribbon to be lightened without changing its look or motion. Its pictures use
@@ -24,7 +38,7 @@ Released as `fc9a3f1`: `alignment.ts` no longer yields NaN while the second Hero
 ## Classic upkeep — released 2026-12-24
 
 The user asked for the lesser findings too: Korean line breaks, type below 11px, crowded layouts (산조길 note, 시대를 잇다 poster, album credits), tap areas and
-picture weight. A work in Classic's lists now needs a small picture at `public/assets/cards/<id>.webp`. V2 pins Classic `01f264fd8cac4ef2d95c2e1abdf481bc2cda5403`.
+picture weight. A work in Classic's lists now needs a small picture at `public/assets/cards/<id>.webp`. V2 pins Classic `d8d3f8e8f0f5ac7e6894d5e54ad5517ec9aee942`.
 Released as `29d0df0` and checked on choyounkyoung.com.
 
 ## Classic opens with 평조회상 — released 2026-12-24
