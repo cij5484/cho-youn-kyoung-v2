@@ -9,7 +9,7 @@ use the originals, loaded when opened. Pictures only, whole page, phone: albums 
 desktop 3.7 → 1.0. HOME 04 is untouched, so HOME gains little (phone 3.9 → 3.4). HOME scroll cost is unchanged:
 most forced layout comes from the protected works-motion. `tests/works-efficiency.test.mjs` fails with or without
 this change (seek to .9 races the settle; stale href). Released as `d3e32d8` and checked on choyounkyoung.com.
-Not released: `alignment.ts` no longer yields NaN while the second Hero portrait is still loading.
+Released as `fc9a3f1`: `alignment.ts` no longer yields NaN while the second Hero portrait is still loading.
 
 ## Classic upkeep — released 2026-12-24
 
