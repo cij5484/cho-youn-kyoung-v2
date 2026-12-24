@@ -30,7 +30,7 @@ export function CompactArchive({ locale = 'ko' }: { locale?: Language }) {
       return <li key={record.id} data-work-id={record.id} data-kind={record.type}><a href={albumStudyHref(record)} aria-label={`${record.title} — 기록 보기`}>
         <span className="works-compact-thumb"><img src={image.src}
           srcSet={`${image.mobileSrc} ${Math.round(1024 * Math.min(1, image.width / image.height))}w, ${image.src} ${image.width}w`}
-          sizes={`(max-width: 700px) 64px, ${image.width}px`} width={image.width} height={image.height} loading="lazy" alt=""/></span>
+          sizes="64px" width={image.width} height={image.height} loading="lazy" alt=""/></span>
         <time dateTime={record.date ?? String(record.year)}>{workDate(record)}</time>
         <span className="works-compact-name">{record.title.replace(/^조윤경\s+/, '')}<small>{record.venue ?? (record.releaseState === 'announced' ? '발매 예정' : '')}</small></span>
         <span className="works-compact-kind">{record.type === 'album' ? '음반' : '공연'}</span><span className="works-compact-arrow" aria-hidden="true">↗</span>

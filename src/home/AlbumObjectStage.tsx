@@ -2,6 +2,7 @@ import { useRef, type CSSProperties, type ReactNode } from 'react'
 import { homeAlbums, contentPath, type AlbumPresentation } from './content.ts'
 import { albumObjectTuning, useAlbumMotion } from './album-motion.ts'
 import { EditorialLink } from './EditorialLink.tsx'
+import { sized } from '../sized/index.ts'
 import './album-depth.css'
 
 export interface AlbumObjectAdapterProps { album: AlbumPresentation }
@@ -10,7 +11,7 @@ export interface AlbumObjectAdapterProps { album: AlbumPresentation }
 export function PaperAlbumObject({ album }: AlbumObjectAdapterProps) {
   return <div className="paper-album" style={{ '--album-aspect': album.aspect } as CSSProperties} data-renderer="paper-2.5d" data-object-id={album.reference.id} aria-hidden="true">
     <div className="album-face album-front" data-asset-identity={`${album.reference.id}:front`}><img src={album.front} alt="" draggable="false" loading="lazy"/></div>
-    <div className="album-face album-back" data-asset-identity={`${album.reference.id}:back`}><img src={album.back} alt="" draggable="false" loading="lazy"/></div>
+    <div className="album-face album-back" data-asset-identity={`${album.reference.id}:back`}><img loading="lazy" {...sized(album.back, '(max-width: 700px) 82vw, 50vw', album.reference.id.includes('ji-young-hee') ? 2048 : 1600)} src={album.back} alt="" draggable="false"/></div>
     <div className="album-spine"><img src={album.spine} alt="" draggable="false" loading="lazy"/></div>
     <div className="album-page-edge"/><div className="album-top-edge"/><div className="album-bottom-edge"/>
   </div>

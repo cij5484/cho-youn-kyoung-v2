@@ -40,7 +40,7 @@ export function AtmosphericArchivePreview({ filter }: { filter: WorksFilter }) {
     <ol className="archive-preview-list" aria-label="날짜순 작품 기록">{records.map((record, index) => {
       const asset = atmosphericImages[record.image]
       return <li key={record.id} data-preview-row="" data-preview-active={index === 0}>
-        <a href={albumStudyHref(record)} onClick={enter} data-preview-source={asset.src}
+        <a href={albumStudyHref(record)} onClick={enter} data-preview-source={asset.mobileSrc}
           data-preview-aspect={asset.width / asset.height} data-preview-title={record.title}
           data-work-id={record.id}>
           <span className="archive-preview-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
@@ -54,7 +54,7 @@ export function AtmosphericArchivePreview({ filter }: { filter: WorksFilter }) {
     })}</ol>
     <figure className="archive-preview-stage">
       <a className="archive-preview-image" href={albumStudyHref(first)} onClick={enter} aria-label={`${first.title} — 기록 보기`}>
-        <img src={image.src} width={image.width} height={image.height} data-preview-aspect={image.width / image.height} alt={first.title} loading="lazy" decoding="async" />
+        <img src={image.mobileSrc} width={image.width} height={image.height} data-preview-aspect={image.width / image.height} alt={first.title} loading="lazy" decoding="async" />
         <div className="archive-preview-canvas" aria-hidden="true" />
       </a>
     </figure>

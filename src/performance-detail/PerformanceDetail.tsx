@@ -1,3 +1,4 @@
+import { largest } from '../sized/index.ts'
 import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { gsap } from 'gsap'
 import { useLocation } from 'react-router'
@@ -82,8 +83,8 @@ export function PerformanceRecordPage({ record }: { record: PerformanceRecord })
                 <div className="performance-date"><time dateTime={`${record.date}T${record.time}:00+09:00`}>{record.date.slice(5).replace('-', '.')}<span>{record.time}</span></time><p>{record.venueUrl ? <a href={record.venueUrl} target="_blank" rel="noopener noreferrer" aria-label={`${record.venue} 공식 사이트`}>{record.venue}</a> : record.venue}</p></div>
               </div>
               <figure className="performance-poster" style={{ '--poster-ratio': record.poster.width / record.poster.height } as CSSProperties}>
-                <button onClick={() => show(0)} aria-label="공식 포스터 크게 보기"><img data-performance-poster src={record.poster.src}
-                  srcSet={`${record.poster.mobileSrc} 724w, ${record.poster.src} ${record.poster.width}w`} sizes="(max-width: 700px) calc(100vw - 40px), 580px"
+                <button onClick={() => show(0)} aria-label="공식 포스터 크게 보기"><img data-performance-poster
+                  srcSet={`${record.poster.mobileSrc} 724w, ${largest(record.poster.src)} 1080w, ${record.poster.src} ${record.poster.width}w`} sizes="(max-width: 700px) calc(100vw - 40px), 580px" src={record.poster.src}
                   width={record.poster.width} height={record.poster.height} alt={`${record.title} 공식 공연 포스터`} fetchPriority="high"/></button>
               </figure>
             </div>
@@ -162,7 +163,7 @@ export function PerformanceRecordPage({ record }: { record: PerformanceRecord })
     </dialog>
     <dialog ref={reader} className="performance-reader" aria-label="공연 인쇄물 보기" onClose={() => setZoom(false)} onKeyDown={event => { if (event.key === 'ArrowRight') turn(1); if (event.key === 'ArrowLeft') turn(-1) }}>
       <div className="performance-reader-toolbar"><span>{pages[page].label} {page + 1}/{pages.length}</span><button onClick={() => reader.current?.close()} autoFocus aria-label="인쇄물 닫기">닫기</button></div>
-      <div className="performance-reader-image" data-zoom={zoom}><button onClick={() => setZoom(value => !value)} aria-label={zoom ? '이미지 축소' : '이미지 확대'} aria-pressed={zoom}><img src={pages[page].src} alt={`${record.title} ${pages[page].label}`}/></button></div>
+      <div className="performance-reader-image" data-zoom={zoom}><button onClick={() => setZoom(value => !value)} aria-label={zoom ? '이미지 축소' : '이미지 확대'} aria-pressed={zoom}><img loading="lazy" src={pages[page].src} alt={`${record.title} ${pages[page].label}`}/></button></div>
       <div className="performance-reader-controls"><button onClick={() => turn(-1)} disabled={page === 0}>이전</button><button onClick={() => setZoom(value => !value)}>{zoom ? '전체' : '확대'}</button><button onClick={() => turn(1)} disabled={page === pages.length - 1}>다음</button></div>
     </dialog>
   </article>

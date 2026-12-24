@@ -3,8 +3,10 @@ import { lazy, Suspense, useEffect, useRef, useState, type PointerEvent } from '
 import { albums, type AlbumExhibit } from './album-data.ts'
 import { globalPlayback, useGlobalPlayback } from '../audio/global-playback.ts'
 import { SceneStill } from '../gl/SceneStill.tsx'
+import { largest, sized } from '../sized/index.ts'
 import './album-detail.css'
 const TraySurface = lazy(() => import('./TraySurface.tsx'))
+const COVER = '(max-width: 700px) 82vw, 45vw', INNER = '(max-width: 700px) 82vw, 37vw', PAGE = '(max-width: 700px) 67vw, 42vw'
 
 const two = (n: number) => String(n).padStart(2, '0')
 const clock = (n: number) => `${two(Math.floor(n / 60))}:${two(Math.floor(n % 60))}`
@@ -126,17 +128,17 @@ function Exhibition({ album }: { album: AlbumExhibit }) {
               onPointerUp={() => { pointer.current = null }} onPointerCancel={() => { pointer.current = null }}
               onPointerLeave={event => { pointer.current = null; event.currentTarget.style.setProperty('--touch-x', '0deg'); event.currentTarget.style.setProperty('--touch-y', '0deg') }}>
               <div className="exhibit-package-base" inert={!open} aria-hidden={!open}>
-                <div className="exhibit-package-inside">{album.trayInside && <img src={album.trayInside} alt="CD 아래 인쇄면"/>}</div>
-                {open && album.trayInside && <Suspense fallback={null}><TraySurface artwork={album.trayInside}/></Suspense>}
+                <div className="exhibit-package-inside">{album.trayInside && <img {...sized(album.trayInside, INNER)} src={album.trayInside} alt="CD 아래 인쇄면"/>}</div>
+                {open && album.trayInside && <Suspense fallback={null}><TraySurface artwork={largest(album.trayInside)}/></Suspense>}
                 <button className="exhibit-package-disc" aria-label="트랙 목록으로 이동" tabIndex={open ? 0 : -1} onClick={() => scrollToScene('album-listen')}>
-                  {album.disc && <img src={album.disc} alt="디스크 인쇄면"/>}
+                  {album.disc && <img {...sized(album.disc, INNER, 1200)} src={album.disc} alt="디스크 인쇄면"/>}
                 </button>
               </div>
               <div className="exhibit-package-cover">
-                <img data-album-cover src={album.front} alt={`${album.title} 음반 표지`} draggable="false" fetchPriority="high"/>
-                <div className="exhibit-cover-inner">{album.inside && <img src={album.inside} alt=""/>}</div>
+                <img data-album-cover {...sized(album.front, COVER, 1600)} src={album.front} alt={`${album.title} 음반 표지`} draggable="false" fetchPriority="high"/>
+                <div className="exhibit-cover-inner">{album.inside && <img {...sized(album.inside, INNER)} src={album.inside} alt=""/>}</div>
               </div>
-              {album.back && <img className="exhibit-package-back" src={album.back} alt="음반 뒷면 인쇄물"/>}
+              {album.back && <img className="exhibit-package-back" {...sized(album.back, COVER)} src={album.back} alt="음반 뒷면 인쇄물"/>}
             </div>
           </div>
           <div className="exhibit-object-handling">
@@ -154,8 +156,8 @@ function Exhibition({ album }: { album: AlbumExhibit }) {
     <section className="album-story" id="album-story" data-exhibit-scene="story" aria-labelledby="album-story-title">
       <h2 id="album-story-title">북릿</h2>
       <div className="album-paper-landscape">
-        <button className="album-paper-page album-paper-page-back" onPointerMove={tiltPaper} onPointerLeave={restPaper} onPointerCancel={restPaper} onClick={() => showPage(Math.min(1, pages.length - 1))} aria-label="앨범 인쇄물 크게 보기"><img src={pages[Math.min(1, pages.length - 1)]} alt="앨범 인쇄물" loading="lazy"/></button>
-        <button className="album-paper-page album-paper-page-front" onPointerMove={tiltPaper} onPointerLeave={restPaper} onPointerCancel={restPaper} onClick={() => showPage(Math.min(3, pages.length - 1))} aria-label="앨범 노트 크게 보기"><img src={pages[Math.min(3, pages.length - 1)]} alt={album.booklet.length ? '북릿 앨범 노트' : '앨범 표지 인쇄물'} loading="lazy"/></button>
+        <button className="album-paper-page album-paper-page-back" onPointerMove={tiltPaper} onPointerLeave={restPaper} onPointerCancel={restPaper} onClick={() => showPage(Math.min(1, pages.length - 1))} aria-label="앨범 인쇄물 크게 보기"><img loading="lazy" {...sized(pages[Math.min(1, pages.length - 1)], PAGE)} src={pages[Math.min(1, pages.length - 1)]} alt="앨범 인쇄물"/></button>
+        <button className="album-paper-page album-paper-page-front" onPointerMove={tiltPaper} onPointerLeave={restPaper} onPointerCancel={restPaper} onClick={() => showPage(Math.min(3, pages.length - 1))} aria-label="앨범 노트 크게 보기"><img loading="lazy" {...sized(pages[Math.min(3, pages.length - 1)], PAGE)} src={pages[Math.min(3, pages.length - 1)]} alt={album.booklet.length ? '북릿 앨범 노트' : '앨범 표지 인쇄물'}/></button>
         <div className="album-paper-foot"><button onClick={() => showPage(0)}>펼쳐 보기</button></div>
       </div>
     </section>
@@ -180,13 +182,13 @@ function Exhibition({ album }: { album: AlbumExhibit }) {
 
     <section className="album-related" data-exhibit-scene="related" aria-labelledby="album-related-title">
       <div className="album-related-heading"><h2 id="album-related-title">다른 음반</h2></div>
-      <div className="album-related-grid">{others.map(item => <a href={appHref(`/album/${item.slug}/`)} data-album-link key={item.slug}><span>{item.year}</span><div><img src={item.front} alt={item.title} loading="lazy"/></div><h3>{item.subtitle}<span>↗</span></h3></a>)}</div>
-      <a className="album-return" href={appHref('/works/#works-compact-archive')} data-album-return><img src={album.front} alt=""/><span><em>전체 작품</em></span><span aria-hidden="true">↗</span></a>
+      <div className="album-related-grid">{others.map(item => <a href={appHref(`/album/${item.slug}/`)} data-album-link key={item.slug}><span>{item.year}</span><div><img loading="lazy" {...sized(item.front, '(max-width: 700px) 40vw, 22vw', 1600)} src={item.front} alt={item.title}/></div><h3>{item.subtitle}<span>↗</span></h3></a>)}</div>
+      <a className="album-return" href={appHref('/works/#works-compact-archive')} data-album-return><img loading="lazy" {...sized(album.front, '55px', 1600)} src={album.front} alt=""/><span><em>전체 작품</em></span><span aria-hidden="true">↗</span></a>
     </section>
 
     <dialog className="album-reader" ref={reader} aria-labelledby="album-reader-title" data-zoom={zoom} onClick={event => { if (event.target === event.currentTarget) reader.current?.close() }}>
       <header><h2 id="album-reader-title">{album.subtitle} {album.booklet.length ? '북릿' : '표지'}</h2><button onClick={() => setZoom(!zoom)} aria-label={zoom ? '북릿 화면에 맞추기' : '북릿 확대'}>{zoom ? '전체' : '확대'}</button><button onClick={() => reader.current?.close()} aria-label="북릿 닫기">닫기</button></header>
-      <div className="album-reader-sheet"><img src={pages[page]} alt={`${album.subtitle} 인쇄물 ${page + 1}쪽`}/></div>
+      <div className="album-reader-sheet"><img loading="lazy" src={pages[page]} alt={`${album.subtitle} 인쇄물 ${page + 1}쪽`}/></div>
       <footer><button disabled={page === 0} onClick={() => setPage(page - 1)} aria-label="이전 쪽">←</button><span aria-live="polite">{two(page + 1)} / {two(pages.length)}</span><button disabled={page === pages.length - 1} onClick={() => setPage(page + 1)} aria-label="다음 쪽">→</button></footer>
     </dialog>
   </article>

@@ -57,7 +57,7 @@ export function AtmosphericArchive({ locale = 'ko' }: { locale?: Language }) {
             <span className="atmospheric-archive-slot" data-archive-slot="">
               <span className="atmospheric-archive-aperture"><img src={image.src}
                 srcSet={`${image.mobileSrc} ${Math.round(1024 * Math.min(1, image.width / image.height))}w, ${image.src} ${image.width}w`}
-                sizes={`(max-width: 700px) 64px, ${image.width}px`} width={image.width} height={image.height}
+                sizes="64px" width={image.width} height={image.height}
                 loading="lazy" decoding="async" alt="" /></span>
             </span>
             <time className="atmospheric-archive-date" dateTime={record.date ?? String(record.year)}>{workDate(record)}</time>
