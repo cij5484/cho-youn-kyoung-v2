@@ -1,10 +1,16 @@
 # CHO YOUN KYOUNG WEBSITE V2
 ## CODEX HANDOFF
 
+## Classic upkeep — 2026-12-24, not released
+
+The user asked for the lesser findings too: Korean line breaks, type below 11px, crowded layouts (산조길 note, 시대를 잇다 poster, album credits), tap areas and
+picture weight. A work in Classic's lists now needs a small picture at `public/assets/cards/<id>.webp`. V2 pins Classic `01f264fd8cac4ef2d95c2e1abdf481bc2cda5403`.
+Release needs the user's separate yes.
+
 ## Classic opens with 평조회상 — released 2026-12-24
 
 The user asked for a new album in place of the finished 풀고, 엮다. `DEFAULT_HOME_HERO_ID` in Classic; the logo returns to the same work.
-V2 pins Classic `dcd272cb7f13257af78bfb294ee07319d75ff42b`. Released as `89a8446` and checked on choyounkyoung.com.
+V2 then pinned Classic `dcd272cb7f13257af78bfb294ee07319d75ff42b`. Released as `89a8446` and checked on choyounkyoung.com.
 
 ## Petals in HOME and Classic readability — released 2026-12-24
 
