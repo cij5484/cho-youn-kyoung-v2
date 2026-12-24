@@ -100,7 +100,7 @@ export const haegeumContinuation: HeroContinuation = {
       el.querySelectorAll<HTMLElement>('span').forEach((word,i) => {set(word,'display',i === index ? 'block':'none');set(word,'transform',`translateY(${((1-mask)*12).toFixed(3)}%)`);set(word,'clip-path',`inset(${((1-mask)*100).toFixed(3)}% 0 0)`)})
       number(el,'--keyword-y',index===0 ? (small ? 10 : 25) : index===1 ? (small ? 17 : mix(71,68,ramp(p,.48,.66))) : index===2 ? (small ? 15 : mix(16,12,ramp(p,.66,.855))) : (small ? 9 : mix(37,53,ramp(p,.855,.975))),'%')
     })
-    const label = scene.querySelector<HTMLElement>('.instrument-index')!, subjects = ['주아','유현과 중현','울림통','해금']
+    const label = scene.querySelector<HTMLElement>('.instrument-index')!, subjects = label.lang === 'en' ? ['Pegs','Two strings','Sound box','Haegeum'] : ['주아','유현과 중현','울림통','해금']
     // Rewriting identical text still mutates children and re-styles the whole :has() host every frame.
     if (index >= 0 && label.textContent !== subjects[index]) label.textContent = subjects[index]
     const front=scene.querySelector<HTMLElement>('.keyword-front')!

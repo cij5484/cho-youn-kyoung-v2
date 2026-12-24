@@ -23,6 +23,8 @@ import blackHanbokPortrait from './assets/portrait-31.webp'
 import seatedVioletPortrait from './assets/portrait-36.webp'
 import backVioletPortrait from './assets/portrait-39.webp'
 import formalPortrait from '../home/assets/artist-portrait-960.webp'
+import { englishBiography, englishCareer, englishRecitals, englishWorks } from '../english/english.ts'
+import { recitals } from './recitals.ts'
 import { atmosphericCatalog } from '../works/candidates/atmospheric-catalog.ts'
 
 // Authentic, already optimized gallery photographs from the operating site's
@@ -74,21 +76,24 @@ export const careerGroups = [
   ] },
 ] as const
 
-export const recitals = [
-  { year: '2009', title: '활의 노래' },
-  { year: '2011', title: '활의 노래 II' },
-  { year: '2014', title: '편' },
-  { year: '2016', title: '전환 — 옛것을 바라보는 시점의 변화' },
-  { year: '2018', title: '조윤경의 해금 V' },
-  { year: '2020', title: '전환 II — 옛것을 바라보는 시점의 변화' },
-  { year: '2022', title: '조윤경의 해금 VII: 창작음악시리즈 — 5인의 작곡가' },
-  { year: '2023', title: '산조길, 하나 — 지영희류 해금산조' },
-  { year: '2026', title: '해금, 시대를 잇다', date: '2026-08-02', href: '/performance/haegeum-2026-08-02/' },
-  { year: '2026', title: '산조길, 둘', date: '2026-08-16', href: '/performance/sanjo-gil-2026-08-16/' },
-  { year: '2026', title: '풀고, 엮다', date: '2026-09-22', href: '/performance/haegeum-jeongak-2026-09-22/' },
-] as const
+export { recitals }
 
 export const discography = atmosphericCatalog.filter(record => record.type === 'album').map(record => ({
   year: String(record.year), title: record.title.replace(/^조윤경\s+/, ''), href: `/album/${record.id.slice('album:'.length)}/`,
 }))
 
+
+const englishAlts = [
+  'Cho Youn Kyoung in a violet hanbok, holding a haegeum', 'Close portrait, looking down past the haegeum and bow',
+  'Black and white portrait in hanbok with haegeum and bow', 'Close portrait in a yellow hanbok',
+  'Seated on the floor in black, the bow held level', 'Official portrait in a black suit, hands folded',
+  'Standing in black with haegeum and bow, seen from the side', 'Full-length portrait in a pale hanbok with a haegeum',
+  'In a light green hanbok with a traditional headpiece', 'In a black hanbok with a red sash',
+  'Seated in a violet hanbok with haegeum and bow', 'In a violet hanbok with a haegeum, seen from behind',
+]
+export const aboutText = (english: boolean) => ({
+  portraits: english ? portraits.map((item, index) => ({ ...item, alt: englishAlts[index] })) : portraits,
+  biography: english ? englishBiography : biography, careerGroups: english ? englishCareer : careerGroups,
+  recitals: english ? englishRecitals : recitals,
+  discography: english ? discography.map(item => ({ ...item, title: englishWorks[`album:${item.href.split('/')[2]}`].title })) : discography,
+})

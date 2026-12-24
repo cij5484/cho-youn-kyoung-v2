@@ -51,16 +51,22 @@ test('unknown/private paths have no fabricated current link or counterpart', () 
   }
 })
 
-test('Immersive keeps its English HOME and sends untranslated sections to the Korean pages', () => {
+test('Immersive pairs its English pages and keeps MEDIA and performances Korean', () => {
   assert.deepEqual(navigationModel('/', immersiveNavigationCatalog).languages[1], {
     language: 'en', status: 'available', to: '/en', lang: 'en',
   })
   const englishHome = navigationModel('/en', immersiveNavigationCatalog)
-  for (const key of ['works', 'about', 'media', 'contact']) {
-    assert.deepEqual(navigationModel(`/${key}`, immersiveNavigationCatalog).languages[1], {
-      language: 'en', status: 'unavailable', to: `/${key}`, lang: 'ko', reason: 'translation-unavailable',
-    })
-    assert.equal(englishHome.links.find(link => link.key === key)?.to, `/${key}`)
+  for (const key of ['works', 'about', 'contact']) {
+    assert.deepEqual(navigationModel(`/${key}`, immersiveNavigationCatalog).languages[1], { language: 'en', status: 'available', to: `/en/${key}`, lang: 'en' })
+    assert.equal(navigationModel(`/en/${key}`, immersiveNavigationCatalog).languages[0].to, `/${key}`)
+    assert.equal(englishHome.links.find(link => link.key === key)?.to, `/en/${key}`)
   }
+  for (const path of ['/media', '/performance/sanjo-gil-2026-08-16']) assert.deepEqual(navigationModel(path, immersiveNavigationCatalog).languages[1], {
+    language: 'en', status: 'unavailable', to: path, lang: 'ko', reason: 'translation-unavailable',
+  })
+  assert.equal(englishHome.links.find(link => link.key === 'media')?.to, '/media')
+  const album = navigationModel('/en/album/yeongsan-hoesang-2026', immersiveNavigationCatalog)
+  assert.equal(album.languages[0].to, '/album/yeongsan-hoesang-2026')
+  assert.equal(album.links.find(link => link.current)?.key, 'works')
   assert.equal(navigationModel('/about', spikeCatalog).languages[1].status, 'available')
 })

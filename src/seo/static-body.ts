@@ -1,4 +1,5 @@
-import { biography, careerGroups, recitals } from '../about/about-data.ts'
+import { aboutText, biography, careerGroups, recitals } from '../about/about-data.ts'
+import { albumInEnglish, englishAlbums, englishWorks } from '../english/english.ts'
 import { albums } from '../album-detail/album-data.ts'
 import media from '../media/media-records.json'
 import { performances } from '../performance-detail/performance-data.ts'
@@ -10,9 +11,38 @@ const list = (items: readonly string[], tag = 'ul') => items.length ? `<${tag}>$
 const text = (paragraphs: readonly string[] = []) => paragraphs.map(item => `<p>${e(item)}</p>`).join('')
 const section = (title: string, body: string) => body && `<section><h2>${e(title)}</h2>${body}</section>`
 
+function englishBody(path: string, base: string) {
+  const link = (to: string, label: string, lang = 'en/') => `<a href="${e(`${base}immersive/${lang}${to}`)}">${e(label)}</a>`
+  const { biography, careerGroups, recitals } = aboutText(true), route = path.replace('/immersive/en/', ''), slug = route.split('/')[1]
+  const albumList = () => section('Albums', list(albums.map(item => `${link(`album/${item.slug}/`, englishAlbums[item.slug].title)} (${item.year})`)))
+  let title = 'Cho Youn Kyoung — Haegeum', body: string
+  if (route === '') body = text(biography) + section(careerGroups[0].title, list(careerGroups[0].items.map(e))) + albumList()
+  else if (route === 'works/') {
+    title = 'Albums and performances'
+    body = albumList() + section('Performances', list(performances.map(item => {
+      const work = englishWorks[`performance:${item.slug}`]
+      return `${link(`performance/${item.slug}/`, work.title, '')} (in Korean) — ${e(`${item.date}, ${work.venue}`)}`
+    })))
+  } else if (route === 'about/') {
+    title = 'Cho Youn Kyoung'
+    body = text(biography) + careerGroups.map(group => section(group.title, list(group.items.map(e)))).join('') + section('Recitals', list(recitals.map(item => e(`${item.year} ${item.title}`)))) + albumList()
+  } else if (route === 'contact/') {
+    title = 'Performances · Collaborations'
+    body = '<p><a href="mailto:cykguri@naver.com">cykguri@naver.com</a></p><p><a href="https://www.instagram.com/cho.younkyoung/">Instagram</a></p>'
+  } else {
+    const item = albumInEnglish(albums.find(album => album.slug === slug)!, true)
+    title = item.title
+    body = text([englishAlbums[slug].note]) + section('Tracks', list(item.tracks.map(track => e([track.title, track.printedDuration].filter(Boolean).join(' '))), 'ol'))
+      + section('Credits', list(item.credits.map(credit => e(`${credit.role}: ${credit.name}`))))
+  }
+  const nav = list([link('', 'Home'), link('works/', 'Works'), link('about/', 'About'), link('contact/', 'Contact'), link(route, '한국어', '')])
+  return `<div class="static-body"><h1>${e(title)}</h1>${body}<nav aria-label="Main menu">${nav}</nav></div>`
+}
+
 export function staticBody(path: string, base: string) {
   const page = publicPage(path)
   if (!page) return ''
+  if (page.lang === 'en') return englishBody(page.path, base)
   const link = (to: string, label: string) => `<a href="${e(`${base}immersive${to}`)}">${e(label)}</a>`
   const albumList = () => section('음반', list(albums.map(item => `${link(`/album/${item.slug}/`, item.title)} (${item.year})`)))
   const performanceList = () => section('공연', list(performances.map(item => `${link(`/performance/${item.slug}/`, item.title)} — ${e(`${item.subtitle}, ${item.date}, ${item.venue}`)}`)))

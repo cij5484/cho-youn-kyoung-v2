@@ -3,6 +3,11 @@
 2026-09-05 · IMPLEMENTED / locally verified · React Router + Static Prerender remains APPROVE.
 Scope: neutral fixtures and reusable contracts only. P0F status annotation: this contract remains unchanged; P0E CI/live integration passed and was approved. Current evidence is in [P0E result](../../../P0E-RESULT.md), task status in [HANDOFF](../../../CODEX-HANDOFF.md).
 
+## English pages, 2026-12-24
+
+`englishPages` in `src/seo/content.ts` adds eight `/immersive/en/...` pages, each paired with its Korean page by hreflang.
+They go public only after the artist has approved the English. This supersedes "only authored Korean pages" below.
+
 ## Actual public Editions — Phase 5A, 2026-09-13
 
 The neutral fixture contracts below remain unchanged. The separately approved ENTRY/Classic/Immersive

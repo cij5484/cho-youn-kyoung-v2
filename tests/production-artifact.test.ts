@@ -3,15 +3,16 @@ import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { resolve } from 'node:path'
 import test from 'node:test'
-import { publicPages } from '../src/seo/content.ts'
+import { englishPages, publicPages } from '../src/seo/content.ts'
 
 const output = resolve('build-production')
 const origin = 'https://choyounkyoung.com'
 const albumSlugs = ['ji-young-hee-ryu-haegeum-sanjo-2026', 'yeongsan-hoesang-2026', 'pyeongjo-hoesang-2026', 'han-beom-su-haegeum-sanjo-2020']
 const performanceSlugs = ['haegeum-jeongak-2026-09-22', 'sanjo-gil-2026-08-16', 'haegeum-2026-08-02']
-const primary = ['/', '/immersive/', ...['works', 'about', 'media', 'contact'].map(name => `/immersive/${name}/`),
+const korean = ['/', '/immersive/', ...['works', 'about', 'media', 'contact'].map(name => `/immersive/${name}/`),
   ...albumSlugs.map(slug => `/immersive/album/${slug}/`), ...performanceSlugs.map(slug => `/immersive/performance/${slug}/`)]
-const aliases = primary.filter(path => path !== '/').flatMap(path => {
+const primary = [...korean, ...['', 'works/', 'about/', 'contact/', ...albumSlugs.map(slug => `album/${slug}/`)].map(path => `/immersive/en/${path}`)]
+const aliases = korean.filter(path => path !== '/').flatMap(path => {
   const suffix = path.slice('/immersive'.length)
   return [[`/classic${suffix}`, path], ...(suffix === '/' ? [] : [[suffix, path]])]
 }).concat([['/performance/', '/immersive/works/'], ['/classic/performance/', '/immersive/works/']])
@@ -46,11 +47,11 @@ function assertRuntimeAssets(html: string) {
   for (const style of styles) assertAsset(style.href, false)
 }
 
-test('production emits 13 uniquely described primary documents with correct static social metadata and structured data', () => {
+test('production emits 21 uniquely described primary documents with correct static social metadata and structured data', () => {
   const titles = new Set<string>(), descriptions = new Set<string>(), canonicals = new Set<string>()
   for (const path of primary) {
     const html = htmlAt(path)
-    const page = publicPages.find(page => page.path === path)!
+    const page = [...publicPages, ...englishPages].find(page => page.path === path)!
     assert.ok(page, path)
     const titleMatches = [...html.matchAll(/<title>([^<]+)<\/title>/g)]
     assert.equal(titleMatches.length, 1, path)
@@ -71,7 +72,7 @@ test('production emits 13 uniquely described primary documents with correct stat
     assertAsset(meta(html, 'og:image'), true)
     assertRuntimeAssets(html)
     const ld = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]))
-    const expectedTypes = path === '/' ? ['Person', 'WebSite'] : path === '/immersive/' || path === '/immersive/about/' ? ['Person']
+    const expectedTypes = path === '/' ? ['Person', 'WebSite'] : /^\/immersive\/(?:en\/)?(?:about\/)?$/.test(path) ? ['Person']
       : path.includes('/album/') ? ['MusicAlbum'] : path.includes('/performance/') ? ['Event'] : []
     assert.equal(ld.length, expectedTypes.length ? 1 : 0, path)
     if (ld.length) {
@@ -84,9 +85,9 @@ test('production emits 13 uniquely described primary documents with correct stat
     }
     titles.add(title); descriptions.add(page.description); canonicals.add(canonical(html))
   }
-  assert.equal(titles.size, 13)
-  assert.equal(descriptions.size, 13)
-  assert.equal(canonicals.size, 13)
+  assert.equal(titles.size, primary.length)
+  assert.equal(descriptions.size, primary.length)
+  assert.equal(canonicals.size, primary.length)
 })
 
 test('public Classic and legacy pathname aliases expose corresponding Immersive canonical without blocking crawl', () => {
@@ -101,14 +102,14 @@ test('public Classic and legacy pathname aliases expose corresponding Immersive 
   }
 })
 
-test('sitemap exactly matches the 13 primary URLs; fixtures and unauthored routes have no physical HTML', () => {
+test('sitemap exactly matches the 21 primary URLs; fixtures and unauthored routes have no physical HTML', () => {
   const urls = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1])
   assert.deepEqual(urls.sort(), primary.map(path => `${origin}${path}`).sort())
-  assert.equal(new Set(urls).size, 13)
+  assert.equal(new Set(urls).size, 21)
   const expected = [...primary, ...aliases.map(([path]) => path)].map(path => `${path.slice(1)}index.html`).concat('404.html').sort()
   const actual = readdirSync(output, { recursive: true }).filter((path): path is string => typeof path === 'string' && path.endsWith('.html') && !path.startsWith('classic-app/')).sort()
   assert.deepEqual(actual, expected)
-  for (const path of ['labs', 'fixtures', 'preview', 'en', 'immersive/en', 'classic/en', 'performance/test-performance', 'immersive/album/test-album']) {
+  for (const path of ['labs', 'fixtures', 'preview', 'en', 'immersive/en/media', 'immersive/en/performance', 'classic/en', 'performance/test-performance', 'immersive/album/test-album']) {
     assert.ok(!existsSync(resolve(output, path)), path)
   }
   const info = JSON.parse(read('build-info.json'))

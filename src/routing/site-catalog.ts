@@ -1,5 +1,7 @@
 import { spikeCatalog, spikeRoutes } from '../spike/fixtures.ts'
-import { routePair, type SemanticRoute } from './locale-contract.ts'
+import { publicPages } from '../seo/content.ts'
+import { publicPage } from '../seo/metadata.ts'
+import { normalizePath, routePair, type SemanticRoute } from './locale-contract.ts'
 
 // Actual page metadata replaces its neutral fixture; untranslated EN stays unavailable.
 export const worksRoute: SemanticRoute = {
@@ -10,9 +12,15 @@ export const worksRoute: SemanticRoute = {
   },
 }
 export const siteCatalog: SemanticRoute[] = spikeCatalog.map(route => route.key === 'works' ? worksRoute : route)
-// The authored Immersive pages have no EN counterparts yet; keep neutral routing fixtures separate.
-export const immersiveNavigationCatalog: SemanticRoute[] = siteCatalog.map(route =>
-  ['about', 'media', 'contact'].includes(route.key) ? { ...route, content: { ko: route.content.ko } } : route)
+const reviewed = (lang: 'ko' | 'en', koPath: string) => {
+  const page = publicPage(`/immersive${lang === 'en' ? '/en' : ''}${koPath === '/' ? '/' : `${koPath}/`}`)
+  return page && { source: 'authored' as const, status: 'reviewed' as const, value: { title: page.title, description: page.description } }
+}
+/** What Immersive really publishes. A page without English text has no EN counterpart. */
+export const immersiveNavigationCatalog: SemanticRoute[] = publicPages.filter(page => page.path.startsWith('/immersive/')).map(page => {
+  const koPath = normalizePath(page.path.slice('/immersive'.length))
+  return { key: koPath.split('/')[1] || 'home', koPath, content: { ko: reviewed('ko', koPath)!, en: reviewed('en', koPath) } }
+})
 export const siteRoutes = spikeRoutes.filter(route => {
   const record = siteCatalog.find(item => item.key === route.key)
   return record && routePair(record)[route.lang] === route.path

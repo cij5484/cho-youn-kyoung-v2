@@ -4,9 +4,11 @@ import { canPerform } from '../gl/capable.ts'
 import { createHand } from '../gl/hand.ts'
 import type { Stage } from '../gl/stage.ts'
 import './ink.css'
+import { useText } from '../english/use-english.ts'
 
 /** The way in to the albums: a drop of ink becomes the haegeum, the haegeum becomes a landscape. Without WebGL the page starts at the works. */
 export function InkOpening() {
+  const t = useText()
   const root = useRef<HTMLElement>(null), { search, hash } = useLocation(), named = useRef(!!search || !!hash)
   useLayoutEffect(() => {
     const section = root.current!, host = section.querySelector<HTMLElement>('.ink-stage')!, reduced = matchMedia('(prefers-reduced-motion: reduce)')
@@ -35,6 +37,6 @@ export function InkOpening() {
   }, [])
   const pass = () => scrollTo({ top: scrollY + root.current!.getBoundingClientRect().bottom, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
   return <section ref={root} className="ink-opening" hidden>
-    <div className="ink-stage"><button type="button" className="ink-pass" aria-label="작품으로" onClick={pass}><span aria-hidden="true">↓</span></button></div>
+    <div className="ink-stage"><button type="button" className="ink-pass" aria-label={t('작품으로', 'To the works')} onClick={pass}><span aria-hidden="true">↓</span></button></div>
   </section>
 }

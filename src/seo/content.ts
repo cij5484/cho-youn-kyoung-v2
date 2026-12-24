@@ -1,7 +1,9 @@
+import { englishAlbums } from '../english/english.ts'
 import { productionSite } from '../../config/public-site.ts'
 import { atmosphericCatalog, type AtmosphericImage } from '../works/candidates/atmospheric-catalog.ts'
 
 export type SeoPage = {
+  lang?: 'en'
   path: string
   title: string
   description: string
@@ -148,3 +150,29 @@ export const publicPages: readonly SeoPage[] = [
   ...albumPages,
   ...performancePages,
 ]
+
+const englishDescriptions: Record<string, string> = {
+  'ji-young-hee-ryu-haegeum-sanjo-2026': 'Haegeum sanjo of the Ji Young-hee school in six tracks: the long sanjo and the short sanjo, played by Cho Youn Kyoung.',
+  'yeongsan-hoesang-2026': 'The nine movements of Yeongsan Hoesang, from Sangnyeongsan to Gunak, played by Cho Youn Kyoung on haegeum with janggu.',
+  'pyeongjo-hoesang-2026': 'The eight movements of Pyeongjo Hoesang, from Sangnyeongsan to Gunak, played by Cho Youn Kyoung on haegeum with janggu.',
+  'han-beom-su-haegeum-sanjo-2020': 'Haegeum sanjo of the Han Beom-su school: daseureum, the long sanjo and the short sanjo. The first album by Cho Youn Kyoung.',
+}
+const englishPortrait = { ...portrait, alt: 'Portrait of haegeum player Cho Youn Kyoung' }
+/** Each has a Korean counterpart at the same path without /en. */
+export const englishPages: readonly SeoPage[] = [
+  { path: '/immersive/en/', title: 'Cho Youn Kyoung | Haegeum', image: englishPortrait,
+    description: 'Official website of haegeum player Cho Youn Kyoung: recordings and performances of jeongak, sanjo and new music for the two-stringed Korean fiddle.' },
+  { path: '/immersive/en/works/', title: 'Albums and Performances | Cho Youn Kyoung',
+    image: { source: images.jiYoungHee, alt: 'Cover of Cho Youn Kyoung Haegeum Sanjo – Ji Young-hee Ryu' },
+    description: 'Albums and solo recitals by haegeum player Cho Youn Kyoung, from haegeum sanjo to Yeongsan Hoesang and Pyeongjo Hoesang.' },
+  { path: '/immersive/en/about/', title: 'Biography | Cho Youn Kyoung', image: englishPortrait,
+    description: 'Biography, education, award and solo recitals of haegeum player Cho Youn Kyoung, member of the instrumental ensemble at the Busan National Gugak Center.' },
+  { path: '/immersive/en/contact/', title: 'Contact | Cho Youn Kyoung', image: englishPortrait,
+    description: 'Contact haegeum player Cho Youn Kyoung about performances and collaborations: cykguri@naver.com.' },
+  ...albumPages.map((page): SeoPage => {
+    const slug = page.path.split('/')[3], { title } = englishAlbums[slug]
+    return { path: page.path.replace('/immersive/', '/immersive/en/'), title, description: englishDescriptions[slug],
+      image: { source: page.image.source, alt: `Cover of ${title}` },
+      structured: { ...page.structured, name: title, byArtist: { ...person, name: 'Cho Youn Kyoung' } } }
+  }),
+].map(page => ({ ...page, lang: 'en' as const }))

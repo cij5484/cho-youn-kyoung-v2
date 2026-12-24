@@ -13,7 +13,7 @@ export function mountAtmosphericArchive(root: HTMLElement): () => void {
   }
   root.querySelectorAll<HTMLAnchorElement>('.atmospheric-archive-link').forEach(link => {
     const title = link.querySelector('.atmospheric-archive-title')?.getAttribute('aria-label')
-    link.setAttribute('aria-label', `${title} — ${appRoute(link.href)?.startsWith('/performance/') ? '공연 기록 보기' : '앨범 전시 보기'}`)
+    link.setAttribute('aria-label', root.lang === 'en' ? `View ${title}` : `${title} — ${appRoute(link.href)?.startsWith('/performance/') ? '공연 기록 보기' : '앨범 전시 보기'}`)
   })
   desktop.addEventListener('change',update); update()
   return () => { desktop.removeEventListener('change',update); records.inert=false; if(preview) preview.inert=false }

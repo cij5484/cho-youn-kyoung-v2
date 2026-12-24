@@ -5,13 +5,13 @@ import './works-prototype.css'
 
 const AtmosphericDepth = lazy(() => import('./candidates/AtmosphericDepth.tsx').then(module => ({ default: module.AtmosphericDepth })))
 
-function FailedCandidate() {
-  return <header className="works-prototype-failed"><h1>Works.</h1><p role="status">연출을 불러오지 못했습니다. 아래 작업 목록에서 모든 기록을 볼 수 있습니다.</p><a href="#works-compact-archive">Archive ↘</a></header>
+function FailedCandidate({ locale }: { locale: Language }) {
+  return <header className="works-prototype-failed"><h1>Works.</h1><p role="status">{locale === 'en' ? 'This scene could not be loaded. Every work is listed below.' : '연출을 불러오지 못했습니다. 아래 작업 목록에서 모든 기록을 볼 수 있습니다.'}</p><a href="#works-compact-archive">Archive ↘</a></header>
 }
 function ArchiveFallback({ locale, failed = false }: { locale: Language; failed?: boolean }) {
   return <>
     <div className="works-prototype-host" data-works-prototype="atmospheric-depth" data-engine-state={failed ? 'failed' : 'loading'}>
-      {failed ? <FailedCandidate/> : <div className="works-prototype-loading" role="status">WORKS 연출을 불러오는 중…</div>}
+      {failed ? <FailedCandidate locale={locale}/> : <div className="works-prototype-loading" role="status">{locale === 'en' ? 'Loading' : 'WORKS 연출을 불러오는 중…'}</div>}
     </div>
     <CompactArchive locale={locale}/>
   </>

@@ -70,7 +70,7 @@ export function mountArchivePreview(root: HTMLElement): () => void {
     stage.dataset.workId = rememberedWorkId
     rows.forEach((row, i) => { row.dataset.previewActive = String(index === i) })
     imageLink.href = link.href
-    imageLink.setAttribute('aria-label', `${link.dataset.previewTitle} — 기록 보기`)
+    imageLink.setAttribute('aria-label', link.dataset.previewLabel!)
     image.src = link.dataset.previewSource!
     image.dataset.previewAspect = link.dataset.previewAspect!
     image.alt = link.dataset.previewTitle!

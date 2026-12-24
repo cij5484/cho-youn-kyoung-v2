@@ -129,3 +129,4 @@
   .stage-artist-sequence[data-artist-experience] .shared-seam { display:none; }
   .artist-experience-profile { position:static; translate:none; margin-block:22px 0; }
 }
+.artist-experience-name:lang(ko) { font-size:18px; white-space:nowrap; }

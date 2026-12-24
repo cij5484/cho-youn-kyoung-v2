@@ -1,6 +1,7 @@
 import { useCallback, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { gsap } from 'gsap'
-import { portraits } from './about-data'
+import { aboutText, portraits } from './about-data'
+import { useEnglish, useText } from '../english/use-english.ts'
 import { portraitFrontTurn, portraitHelix, portraitSignature } from './portrait-flow-model'
 import { twoPointContract } from '../signature/two-point-contract'
 
@@ -8,7 +9,7 @@ function PortraitFocus({ index, origin, onClose }: { index: number; origin: HTML
   const dialog = useRef<HTMLDialogElement>(null), frame = useRef<HTMLDivElement>(null), original = useRef<HTMLImageElement>(null)
   const animation = useRef<gsap.core.Timeline | null>(null), closing = useRef(false)
   const [decoded, setDecoded] = useState(false)
-  const portrait = portraits[index]
+  const t = useText(), portrait = aboutText(useEnglish()).portraits[index]
   useLayoutEffect(() => {
     const element = dialog.current!, image = frame.current!
     element.showModal()
@@ -39,8 +40,8 @@ function PortraitFocus({ index, origin, onClose }: { index: number; origin: HTML
         scaleX: to.width / image.offsetWidth, scaleY: to.height / image.offsetHeight }, 0)
       .to(dialog.current, { '--focus-shade': 0 }, 0)
   }
-  return <dialog className="about-photo-focus" ref={dialog} aria-label={`사진 ${index + 1} 크게 보기`} onCancel={event => { event.preventDefault(); event.stopPropagation(); close() }}>
-    <button type="button" className="about-photo-close" onClick={close} aria-label="사진 닫기">사진 닫기 <span aria-hidden="true">×</span></button>
+  return <dialog className="about-photo-focus" ref={dialog} aria-label={t(`사진 ${index + 1} 크게 보기`, `Enlarge photograph ${index + 1}`)} onCancel={event => { event.preventDefault(); event.stopPropagation(); close() }}>
+    <button type="button" className="about-photo-close" onClick={close} aria-label={t('사진 닫기', 'Close photograph')}>{t('사진 닫기', 'Close')} <span aria-hidden="true">×</span></button>
     <div ref={frame} className="about-photo-frame" style={{ '--portrait-aspect': portrait.aspect } as CSSProperties}>
       <img src={portrait.thumbnail} alt={portrait.alt}/>
       <img ref={original} className="about-photo-original" src={portrait.src} alt="" aria-hidden="true" style={{ opacity: decoded ? 1 : 0 }}/>
@@ -51,6 +52,7 @@ function PortraitFocus({ index, origin, onClose }: { index: number; origin: HTML
 export function PortraitGallery({ selection, onClose }: {
   selection: { index: number; origin: HTMLButtonElement }; onClose: () => void
 }) {
+  const t = useText(), shown = aboutText(useEnglish()).portraits
   const dialog = useRef<HTMLDialogElement>(null), scene = useRef<HTMLDivElement>(null)
   const closeAction = useRef<() => void>(() => {})
   const focusAction = useRef<(index: number) => void>(() => {})
@@ -245,16 +247,16 @@ export function PortraitGallery({ selection, onClose }: {
     }
   }, [selection, onClose])
 
-  return <dialog className="about-gallery" ref={dialog} data-phase="opening" aria-label="초상 나선 갤러리" onCancel={event => { event.preventDefault(); event.stopPropagation(); closeAction.current() }}>
-    <header><span>PORTRAITS / CHO YOUN KYOUNG</span><button type="button" onClick={() => closeAction.current()} aria-label="Close — 나선 닫기">Close</button></header>
+  return <dialog className="about-gallery" ref={dialog} data-phase="opening" aria-label={t('초상 나선 갤러리', 'Portrait gallery')} onCancel={event => { event.preventDefault(); event.stopPropagation(); closeAction.current() }}>
+    <header><span>PORTRAITS / CHO YOUN KYOUNG</span><button type="button" onClick={() => closeAction.current()} aria-label={t('Close — 나선 닫기', 'Close gallery')}>Close</button></header>
     <div className="about-gallery-scene" ref={scene}>
       {twoPointContract.order.flatMap(id => Array.from({ length: 48 }, (_, index) => <i key={`${id}-${index}`} aria-hidden="true" className="about-gallery-signature" style={{ background: twoPointContract.points[id].color }}/>))}
-      {portraits.map((portrait, index) => <button type="button" className="about-gallery-card" key={portrait.src} style={{ '--portrait-aspect': portrait.aspect } as CSSProperties}
-        aria-label={`사진 ${index + 1} 크게 보기`} onClick={() => focusAction.current(index)}>
+      {shown.map((portrait, index) => <button type="button" className="about-gallery-card" key={portrait.src} style={{ '--portrait-aspect': portrait.aspect } as CSSProperties}
+        aria-label={t(`사진 ${index + 1} 크게 보기`, `Enlarge photograph ${index + 1}`)} onClick={() => focusAction.current(index)}>
         <img src={portrait.thumbnail} alt={portrait.alt} draggable={false} decoding="async"/>
       </button>)}
     </div>
-    <p className="about-gallery-hint">드래그해 회전 · 사진을 눌러 확대</p>
+    <p className="about-gallery-hint">{t('드래그해 회전 · 사진을 눌러 확대', 'Drag to turn · Select a photograph to enlarge')}</p>
     {selected !== null && <PortraitFocus index={selected.index} origin={selected.origin} onClose={closePhoto}/>}
   </dialog>
 }

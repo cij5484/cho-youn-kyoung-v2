@@ -7,8 +7,9 @@ test('one transition family owns only the five requested page identities', () =>
   for (const [path, title] of Object.entries({ '/': 'Home', '/works/': 'Works', '/media': 'Media', '/about/': 'About', '/contact/': 'Contact' })) {
     assert.equal(transitionPage(path), title)
     assert.equal(transitionPage(`${path}?dev=1#content`), title)
+    assert.equal(transitionPage(`/en${path}`), title)
   }
-  for (const path of ['/album/test/', '/performance/test/', '/en/works/', '/works-other/', '/404']) assert.equal(transitionPage(path), undefined)
+  for (const path of ['/album/test/', '/performance/test/', '/en/album/test/', '/works-other/', '/404']) assert.equal(transitionPage(path), undefined)
   const source = readFileSync(new URL('../src/navigation/page-transition.ts', import.meta.url), 'utf8')
   assert.match(source, /sweep\(true, \(\) => \{\s*dialog.dataset.phase = 'covered'\s*navigate\(destination\)/)
   assert.match(source, /if \(!title[\s\S]+reduced.matches\) return/)

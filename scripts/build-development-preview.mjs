@@ -8,7 +8,7 @@ import { buildClassic } from './prepare-entry-classic.mjs'
 import { classicBridge } from './entry-classic-server.ts'
 import { buildTargets } from '../config/build.ts'
 import { productionSite } from '../config/public-site.ts'
-import { publicPages } from '../src/seo/content.ts'
+import { englishPages, publicPages } from '../src/seo/content.ts'
 import { aliasPaths, metadataHtml, robotsText, sitemapXml, socialPath } from '../src/seo/metadata.ts'
 import { siteRoutes } from '../src/routing/site-catalog.ts'
 import { atmosphericCatalog } from '../src/works/candidates/atmospheric-catalog.ts'
@@ -29,8 +29,8 @@ const routes = [...siteRoutes, ...albumRoutes, ...performanceRoutes]
 const editionRoutes = routes.flatMap(route => ['classic', 'immersive'].map(mode => ({
   ...route, id: `${mode}:${route.id}`, path: `/${mode}${route.path === '/' ? '' : route.path}`,
 })))
-const authoredRoutes = [...publicPages.map(page => page.path), ...aliasPaths].map((path, index) => ({ id: `public-${index}`, path, lang: 'ko' }))
-const inputs = production ? authoredRoutes : [...routes, ...editionRoutes]
+const authoredRoutes = [...publicPages.map(page => ({ path: page.path, lang: 'ko' })), ...aliasPaths.map(path => ({ path, lang: 'ko' })), ...englishPages].map(({ path, lang }, index) => ({ id: `public-${index}`, path, lang }))
+const inputs = production ? authoredRoutes : [...routes, ...editionRoutes, ...englishPages.map((page, index) => ({ id: `english-${index}`, path: page.path.replace(/\/$/, ''), lang: 'en' })).filter(page => !editionRoutes.some(route => route.path === page.path))]
 // Page data imports images and JSON, so Vite rather than plain Node loads it.
 // createServer defaults NODE_ENV to development, which would leak dev tools into the build below.
 process.env.NODE_ENV ??= 'production'

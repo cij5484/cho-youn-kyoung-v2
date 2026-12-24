@@ -272,3 +272,4 @@
   .works-board { inset:auto; perspective:none; }.works-ledger { display:none; }
   .selected-work { width:auto; }
 }
+@media (max-width: 639px) { .performance-caption>p:lang(en) { padding-right:135px; } }

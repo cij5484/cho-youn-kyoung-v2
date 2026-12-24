@@ -1,3 +1,5 @@
+import { inEnglish, koreanPath } from '../english/paths.ts'
+import { languageOfPath } from '../routing/locale-contract.ts'
 import { useEffect, useEffectEvent } from 'react'
 import { useNavigate } from 'react-router'
 import { createInkSheet, flight, quadMatrix, quadOf, quadOfBox, type Quad } from './cover-journey.ts'
@@ -28,16 +30,19 @@ export function AlbumRouteTransition() {
       hiddenImages.forEach((visibility, image) => { image.style.visibility = visibility }); hiddenImages.clear()
     }
     async function enter({ href, src, bounds, source }: Entry) {
-      const route = appRoute(href)
+      let route = appRoute(href)
       if (!route) return
+      const place = koreanPath(route)
       const attempt = ++generation
       clear()
-      const returning = route.startsWith('/works')
-      const archiveReturn = route === '/works/#works-compact-archive'
-      const performanceEntry = route.startsWith('/performance/')
+      const returning = place.startsWith('/works')
+      const archiveReturn = place === '/works/#works-compact-archive'
+      const performanceEntry = place.startsWith('/performance/')
       if (!returning) void (performanceEntry ? import('../performance-detail/PerformanceDetail.tsx') : import('./AlbumDetail.tsx')).catch(() => {})
       let start: Quad = quadOfBox(bounds), size = { width: bounds.width, height: bounds.height }
-      if (appRoute(location.pathname)?.replace(/\/$/, '') === '/works') origin = { y: scrollY, slug: route.split('/')[2], kind: route.split('/')[1], href: appRoute(location.pathname + location.search)! }
+      if (koreanPath(appRoute(location.pathname) ?? '').replace(/\/$/, '') === '/works') origin = { y: scrollY, slug: place.split('/')[2], kind: place.split('/')[1], href: appRoute(location.pathname + location.search)! }
+      // A performance has only a Korean page; it leads back to the list its reader came from.
+      if (returning && origin.kind === 'performance') route = inEnglish(place, languageOfPath(origin.href) === 'en')
       const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
       if (!reduced && (!returning || origin.slug) && src && bounds.width > 0 && bounds.y < innerHeight && bounds.y + bounds.height > 0) {
         start = source ? quadOf(source) : start
@@ -71,7 +76,7 @@ export function AlbumRouteTransition() {
           start = facing
         }
       }
-      go(returning && !archiveReturn ? origin.href : route)
+      go(returning && !archiveReturn && languageOfPath(origin.href) === languageOfPath(route) ? origin.href : route)
       if (returning && !origin.slug && !archiveReturn) return
       // Destination may be lazy: keep the actual selected image while its slot mounts.
       let destination: Quad | null = null

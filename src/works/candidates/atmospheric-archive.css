@@ -112,3 +112,4 @@
   .atmospheric-archive-row { --aa-rule:1 !important; --aa-image:1 !important; --aa-meta:1 !important; --aa-index:1 !important; --aa-hover:0 !important; }
   .atmospheric-archive-title, .atmospheric-archive-rule, .atmospheric-archive-aperture, .atmospheric-archive-aperture img { transition:none !important; }
 }
+@media (max-width: 699px) { .atmospheric-archive-title:lang(en) { white-space: normal; } }

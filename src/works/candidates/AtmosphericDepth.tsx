@@ -1,18 +1,19 @@
-import { useLayoutEffect, useRef, type CSSProperties } from 'react'
-import { useLocation } from 'react-router'
+import { Fragment, useLayoutEffect, useRef, type CSSProperties } from 'react'
 import { workDate } from '../catalog.ts'
-import { atmosphericCatalog as worksCatalog } from './atmospheric-catalog.ts'
+import { atmosphericCatalog } from './atmospheric-catalog.ts'
 import { atmosphericImages as workImages } from './atmospheric-assets.ts'
 import { AtmosphericArchive } from './AtmosphericArchive.tsx'
 import { mountWorksHelix } from './works-helix-motion.ts'
 import { albumStudyHref } from '../../album-detail/album-navigation.ts'
 import { InkOpening } from '../../ink/InkOpening.tsx'
 import './atmospheric.css'
+import { inEnglishRecord } from '../../english/english.ts'
+import { useEnglish, useText } from '../../english/use-english.ts'
 
 /** Scroll owns one reversible CSS 3D sculpture and its handoff to the actual archive. */
 export function AtmosphericDepth() {
   const root = useRef<HTMLElement>(null)
-  const location = useLocation()
+  const t = useText(), en = useEnglish(), worksCatalog = atmosphericCatalog.map(record => inEnglishRecord(record, en))
   useLayoutEffect(() => mountWorksHelix(root.current!), [])
   return <div className="atmospheric-experience">
     <InkOpening/>
@@ -32,21 +33,21 @@ export function AtmosphericDepth() {
             const title = work.title.replace(/^조윤경\s+/, '')
             let letter = 0
             return <div className="works-helix-caption" key={work.id} data-caption-index={index}>
-            <p className="works-helix-kicker">{work.type === 'album' ? '음반' : '공연'}</p>
-            <h2 aria-label={title}>{title.split(' ').map((word, wordIndex) => <span className="works-title-word" aria-hidden="true" key={wordIndex}>
-              {wordIndex > 0 && ' '}{Array.from(word).map((char, charIndex) => <span className="works-letter-mask" key={charIndex}>
-                <span className="works-letter" style={{ '--letter': Math.min(letter++, 12) } as CSSProperties}>{char}</span>
+            <p className="works-helix-kicker">{work.type === 'album' ? t('음반', 'Album') : t('공연', 'Performance')}</p>
+            <h2 aria-label={title}>{title.split(en ? /(?<=[–,]) / : ' ').map((word, wordIndex) => <Fragment key={wordIndex}>{en && wordIndex > 0 && ' '}<span className="works-title-word" aria-hidden="true">
+              {!en && wordIndex > 0 && ' '}{Array.from(word).map((char, charIndex) => <span className="works-letter-mask" key={charIndex}>
+                <span className="works-letter" style={{ '--letter': Math.min(letter++, 12) } as CSSProperties}>{char === ' ' ? '\u00a0' : char}</span>
               </span>)}
-            </span>)}</h2>
-            <p className="works-helix-meta">{workDate(work)}<span>{work.venue ?? (work.releaseState === 'announced' ? '발매 예정' : '')}</span></p>
-            <a href={albumStudyHref(work)} data-helix-entry-index={index} aria-label={`${work.title} 보기`}>보기</a>
+            </span></Fragment>)}</h2>
+            <p className="works-helix-meta">{workDate(work)}<span>{work.venue ?? (work.releaseState === 'announced' ? t('발매 예정', 'Forthcoming') : '')}</span></p>
+            <a href={albumStudyHref(work, en)} data-helix-entry-index={index} aria-label={t(`${work.title} 보기`, `View ${work.title}`)}>{t('보기', 'View')}</a>
           </div>})}
         </div>
-        <nav className="works-helix-steps" aria-label="작품 선택">{worksCatalog.map((work, index) =>
+        <nav className="works-helix-steps" aria-label={t('작품 선택', 'Choose a work')}>{worksCatalog.map((work, index) =>
           <button key={work.id} type="button" data-helix-step={index} aria-label={work.title}>{String(index + 1).padStart(2, '0')}</button>)}</nav>
-        <a className="atmospheric-index" href="#works-compact-archive">목록</a>
+        <a className="atmospheric-index" href="#works-compact-archive">{t('목록', 'Index')}</a>
       </div>
-      <AtmosphericArchive locale={location.pathname.startsWith('/en') ? 'en' : 'ko'}/>
+      <AtmosphericArchive locale={en ? 'en' : 'ko'}/>
     </section>
   </div>
 }

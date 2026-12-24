@@ -1,6 +1,14 @@
 # CHO YOUN KYOUNG WEBSITE V2
 ## CODEX HANDOFF
 
+## English pages — draft, 2026-12-24
+
+- English pages, DRAFT until the artist has approved the wording (user request 2026-12-24; not on `main`): `/immersive/en/`
+  with WORKS, ABOUT, CONTACT and the four albums. MEDIA and the performances stay Korean. All wording is in
+  `src/english/english.ts` and beside the Korean in the components (`useText`). Printed English on the records is used as
+  printed; Lee Young-seop, Tteolginamu, new.生 (Sae.saeng), the venues, school names and recital titles await confirmation.
+  `englishPages` in `src/seo/content.ts` drives the files, sitemap, hreflang and the KO/EN switch.
+
 ## Sharing pictures and group name — released 2026-12-24
 
 - `scripts/share-pictures.py` makes the 1200 × 630 pictures in `src/seo/share` that messengers show for an address: the

@@ -1,4 +1,5 @@
 import { gsap } from 'gsap'
+import { koreanPath } from '../english/paths.ts'
 
 export const pageTransitionTiming = { cover: .36, reveal: .48 }
 
@@ -11,7 +12,7 @@ export function pageCoverPath(progress: number, covering: boolean) {
 }
 
 export function transitionPage(path: string) {
-  const pathname = path.split(/[?#]/)[0].replace(/\/$/, '') || '/'
+  const pathname = koreanPath(path).split(/[?#]/)[0].replace(/\/$/, '') || '/'
   return ({ '/': 'Home', '/works': 'Works', '/media': 'Media', '/about': 'About', '/contact': 'Contact' } as Record<string, string>)[pathname]
 }
 
@@ -75,7 +76,7 @@ export function mountPageTransition(dialog: HTMLDialogElement, navigate: (path: 
     event.preventDefault(); event.stopPropagation()
     if (destination) return
     origin = link; destination = `${path}${url.search}${url.hash}`
-    dialog.setAttribute('aria-label', `${title} 페이지로 이동`)
+    dialog.setAttribute('aria-label', path.startsWith('/en') ? `Going to ${title}` : `${title} 페이지로 이동`)
     paths.forEach(path => path.setAttribute('d', pageCoverPath(0, true)))
     dialog.showModal()
     dialog.dataset.phase = 'cover'

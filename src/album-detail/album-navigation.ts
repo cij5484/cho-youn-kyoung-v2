@@ -1,14 +1,15 @@
+import { inEnglish, koreanPath } from '../english/paths.ts'
 import { isPerformanceStudyRoute } from '../performance-detail/performance-navigation.ts'
 
 /** The approved exhibition is also published by the development-preview build. */
 export const localAlbumStudy = () => (import.meta.env.MODE === 'development-preview' || import.meta.env.MODE === 'public-site') || typeof window !== 'undefined' && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
 
-export function albumStudyHref(record: { id: string; type: string; referenceUrl: string }) {
+export function albumStudyHref(record: { id: string; type: string; referenceUrl: string }, english = false) {
   if (record.type === 'performance' && isPerformanceStudyRoute(`/performance/${record.id.slice(12)}`)) return appHref(`/performance/${record.id.slice(12)}/`)
-  return localAlbumStudy() && record.type === 'album' ? appHref(`/album/${record.id.slice(6)}/`) : record.referenceUrl
+  return localAlbumStudy() && record.type === 'album' ? appHref(inEnglish(`/album/${record.id.slice(6)}/`, english)) : record.referenceUrl
 }
 
-export const isLocalDetailRoute = (route: string | null) => Boolean(route?.startsWith('/album/')
+export const isLocalDetailRoute = (route: string | null) => Boolean(route && koreanPath(route).startsWith('/album/')
   || isPerformanceStudyRoute(route))
 
 /** A URL commit alone does not mean the old detail DOM has been replaced. */

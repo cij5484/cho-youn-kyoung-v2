@@ -23,6 +23,7 @@ const MediaPrototype = lazy(() => import('../../src/media/MediaPrototype.tsx'))
 const AboutPrototype = lazy(() => import('../../src/about/AboutPrototype.tsx'))
 const ContactPrototype = lazy(() => import('../../src/contact/ContactPrototype.tsx'))
 const PerformanceDetail = lazy(() => import('../../src/performance-detail/PerformanceDetail.tsx'))
+import { koreanPath as withoutLanguage } from '../../src/english/paths.ts'
 const DevelopmentTools = import.meta.env.DEV ? lazy(() => import('../../src/experience-prototype/DevelopmentTools.tsx').then(module => ({ default: module.DevelopmentTools }))) : null
 const GlobalPageTransition = import.meta.env.DEV || (import.meta.env.MODE === 'development-preview' || import.meta.env.MODE === 'public-site') ? lazy(() => import('../../src/navigation/GlobalPageTransition.tsx').then(module => ({ default: module.GlobalPageTransition }))) : null
 const cascade=(word:string)=><GlyphLabel word={word}/>
@@ -36,10 +37,11 @@ export function InteractionLab(){
   const attach=useCallback((node:HTMLDivElement|null)=>{host.current=node;setElement(node)},[])
   const [word,setWord]=useState('PLAY')
   const locale=location.pathname.startsWith('/en')?'en':'ko'
-  const koreanPath = normalizePath(location.pathname).replace(/^\/en(?=\/|$)/, '') || '/'
+  const koreanPath = normalizePath(withoutLanguage(location.pathname))
+  const preparing = (korean: string) => <section className="lab-destination page-frame" aria-busy="true">{locale === 'en' ? 'Loading' : korean}</section>
   const untranslated = locale === 'en' && resolveLanguageSwitch(koreanPath, 'en', immersiveNavigationCatalog).status === 'unavailable'
   const isHome=['/','/en','/en/'].includes(location.pathname)
-  const albumSlug = localAlbumStudy() ? location.pathname.match(/^\/album\/([^/]+)\/?$/)?.[1] : undefined
+  const albumSlug = localAlbumStudy() ? koreanPath.match(/^\/album\/([^/]+)\/?$/)?.[1] : undefined
   useEffect(()=>{document.documentElement.lang=locale},[locale])
   useEffect(()=>{if(!isHome)return;renderer.current=createInteractionRenderer(host.current!,{points:false,janggu:false,color:'lacquer'});return()=>{renderer.current?.destroy();renderer.current=null}},[location.pathname,isHome])
   useEffect(()=>{renderer.current?.configure({points,janggu,color})},[points,janggu,color,location.pathname])
@@ -61,7 +63,7 @@ export function InteractionLab(){
         <p className="type-micro">개발용 비교 · 최종 선택 대기</p>
         <p>두 점 · 장구 · 글자 재조립 비교. 실제 장구 분리 음원이 아닌 혼합 음원의 보수적 타격 추정입니다.</p>
       </section>}
-      </> : location.pathname.replace(/\/$/, '') === '/works' ? <WorksExperience locale="ko"/> : location.pathname.replace(/\/$/, '') === '/media' ? <Suspense fallback={<section className="lab-destination page-frame" aria-busy="true">영상을 준비하고 있습니다.</section>}><MediaPrototype/></Suspense> : location.pathname.replace(/\/$/, '') === '/about' ? <Suspense fallback={<section className="lab-destination page-frame" aria-busy="true">프로필을 준비하고 있습니다.</section>}><AboutPrototype/></Suspense> : location.pathname.replace(/\/$/, '') === '/contact' ? <Suspense fallback={<section className="lab-destination page-frame" aria-busy="true">연락처를 준비하고 있습니다.</section>}><ContactPrototype/></Suspense> : isPerformanceStudyRoute(location.pathname) ? <Suspense fallback={<section className="lab-destination page-frame" aria-busy="true">공연 기록을 준비하고 있습니다.</section>}><PerformanceDetail/></Suspense> : albumSlug ? <Suspense fallback={<section className="lab-destination page-frame" aria-busy="true">앨범을 준비하고 있습니다.</section>}><AlbumDetail key={albumSlug} slug={albumSlug}/></Suspense> : <section className="lab-destination page-frame"><p>P2K / route fixture</p><h1>{siteRoutes.some(route=>route.path===location.pathname.replace(/\/$/,'')) ? location.pathname : '404'}</h1><Link to={locale==='ko'?'/':'/en'}>Return to interaction study →</Link></section>}
+      </> : koreanPath === '/works' ? <WorksExperience key={locale} locale={locale}/> : koreanPath === '/media' ? <Suspense fallback={preparing('영상을 준비하고 있습니다.')}><MediaPrototype/></Suspense> : koreanPath === '/about' ? <Suspense fallback={preparing('프로필을 준비하고 있습니다.')}><AboutPrototype key={locale}/></Suspense> : koreanPath === '/contact' ? <Suspense fallback={preparing('연락처를 준비하고 있습니다.')}><ContactPrototype key={locale}/></Suspense> : isPerformanceStudyRoute(location.pathname) ? <Suspense fallback={preparing('공연 기록을 준비하고 있습니다.')}><PerformanceDetail/></Suspense> : albumSlug ? <Suspense fallback={preparing('앨범을 준비하고 있습니다.')}><AlbumDetail key={`${locale}:${albumSlug}`} slug={albumSlug}/></Suspense> : <section className="lab-destination page-frame"><p>P2K / route fixture</p><h1>{siteRoutes.some(route=>route.path===location.pathname.replace(/\/$/,'')) ? location.pathname : '404'}</h1><Link to={locale==='ko'?'/':'/en'}>Return to interaction study →</Link></section>}
     </main>
     {isHome&&<HomeExperience host={element} locale={locale} options={settings}/>}
     {isHome&&DevelopmentTools&&<Suspense fallback={null}><DevelopmentTools host={element} settings={settings} locale={locale}/></Suspense>}

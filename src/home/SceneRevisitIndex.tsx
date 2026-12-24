@@ -5,6 +5,13 @@ import { artistHanbok, featuredPerformance, homeAlbums, homeImage, selectedWorks
 import { cancelSceneJump, homeSceneIndex, jumpToScene, type HomeSceneDestination } from './scene-destinations.ts'
 import { largest } from '../sized/index.ts'
 import './scene-revisit.css'
+import { useEnglish, useText } from '../english/use-english.ts'
+
+const english: Record<HomeSceneDestination, { label: string; caption: string }> = {
+  hero: { label: 'Opening', caption: 'Opening' }, haegeum: { label: 'Haegeum', caption: 'Haegeum' }, sound: { label: 'Sound', caption: 'Sound' },
+  works: { label: 'Works', caption: 'Albums and performances' }, album: { label: 'Albums', caption: 'Albums' },
+  performance: { label: 'Performance', caption: 'Unwinding, Weaving' }, artist: { label: 'Artist', caption: 'Cho Youn Kyoung' },
+}
 
 const cues: Record<Exclude<HomeSceneDestination, 'sound'>, { src: string; caption: string }> = {
   hero: { src: hero, caption: '처음' },
@@ -15,6 +22,7 @@ const cues: Record<Exclude<HomeSceneDestination, 'sound'>, { src: string; captio
   artist: { src: homeImage(artistHanbok).url, caption: '조윤경' },
 }
 function SceneCue({ scene }: { scene: HomeSceneDestination }) {
+  const en = useEnglish()
   const [failed, setFailed] = useState(false)
   const label = homeSceneIndex.find(item => item.id === scene)!
   return <figure className="scene-revisit-preview" data-preview={scene} aria-hidden="true">
@@ -23,12 +31,13 @@ function SceneCue({ scene }: { scene: HomeSceneDestination }) {
         : failed ? <span className="scene-revisit-fallback">{label.number}</span>
         : <img src={cues[scene].src} alt="" loading="lazy" decoding="async" onError={() => setFailed(true)}/>}
     </div>
-    <figcaption>{scene === 'sound' ? '소리' : cues[scene].caption}</figcaption>
+    <figcaption>{en ? english[scene].caption : scene === 'sound' ? '소리' : cues[scene].caption}</figcaption>
   </figure>
 }
 
 /** Local event handlers only; the preview has a fixed place and never follows the cursor. */
 export function SceneRevisitIndex() {
+  const t = useText()
   const [open, setOpen] = useState(false), [scene, setScene] = useState<HomeSceneDestination>('hero')
   const trigger = useRef<HTMLButtonElement>(null), panel = useRef<HTMLDivElement>(null)
   useEffect(() => () => cancelSceneJump(), [])
@@ -45,16 +54,16 @@ export function SceneRevisitIndex() {
   return <div className="scene-revisit" data-open={open} data-scene-preview={scene} onKeyDown={event => {
     if (event.key === 'Escape' && open) { event.stopPropagation(); close() }
   }}>
-    <p className="scene-revisit-heading">다시 보기</p>
+    <p className="scene-revisit-heading">{t('다시 보기', 'Look again')}</p>
     <button ref={trigger} className="scene-revisit-trigger" type="button" aria-expanded={open} aria-controls="scene-revisit-panel" onClick={() => open ? close() : setOpen(true)}>
-      <span>다시 보기</span><span aria-hidden="true">{open ? '−' : '+'}</span>
+      <span>{t('다시 보기', 'Look again')}</span><span aria-hidden="true">{open ? '−' : '+'}</span>
     </button>
     <div ref={panel} className="scene-revisit-panel" id="scene-revisit-panel">
-      <nav className="scene-revisit-list" aria-label="홈 장면 다시 보기">
+      <nav className="scene-revisit-list" aria-label={t('홈 장면 다시 보기', 'Return to a scene')}>
         {homeSceneIndex.map(item => <button type="button" key={item.id} data-scene-destination={item.id} onPointerEnter={event => {
           if (event.pointerType === 'mouse' || event.pointerType === 'pen') setScene(item.id)
         }} onFocus={() => setScene(item.id)} onClick={() => jump(item.id)}>
-          <span className="scene-revisit-label">{item.label}</span><span className="scene-revisit-arrow" aria-hidden="true">↗</span>
+          <span className="scene-revisit-label">{t(item.label, english[item.id].label)}</span><span className="scene-revisit-arrow" aria-hidden="true">↗</span>
         </button>)}
       </nav>
       <SceneCue key={scene} scene={scene}/>

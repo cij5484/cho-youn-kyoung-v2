@@ -16,10 +16,10 @@ export function HomeClosing({ locale }: { locale: 'ko' | 'en' }) {
   function select(work: HomeWork) {
     if (work.reference.kind === 'album') { const index = homeAlbums.findIndex(a => a.reference.id === work.reference.id); if (index >= 0) setAlbum(index) }
   }
-  return <div ref={root} className="home-closing" lang="ko" data-prototype="HOME_CLOSING_DEVELOPMENT_ONLY">
+  return <div ref={root} className="home-closing" lang={locale} data-prototype="HOME_CLOSING_DEVELOPMENT_ONLY">
     <canvas className="works-motif works-motif-back" aria-hidden="true"/>
     <canvas className="works-motif works-motif-front" aria-hidden="true"/>
-    <SelectedWorks onSelect={select}/><AlbumObjectStage selected={album} onSelect={setAlbum} locale={locale}/>
+    <SelectedWorks onSelect={select} locale={locale}/><AlbumObjectStage selected={album} onSelect={setAlbum} locale={locale}/>
     <StageArtistSequence locale={locale}/><HomeOutro locale={locale}/>
     <SceneAfterimages/>
   </div>

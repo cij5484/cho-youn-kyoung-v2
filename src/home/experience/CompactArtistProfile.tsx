@@ -1,7 +1,21 @@
 import { EditorialLink } from '../EditorialLink.tsx'
 
-/** User-confirmed Korean facts; EN routing does not silently turn these into authored translations. */
+/** User-confirmed Korean facts; the English wording is reviewed with src/english/english.ts. */
 export function CompactArtistProfile({ titleId, locale }: { titleId: string; locale: 'ko' | 'en' }) {
+  if (locale === 'en') return <div className="artist-experience-profile" lang="en">
+    <div className="artist-experience-identity">
+      <h2 id={titleId}>Cho Youn Kyoung</h2>
+      <p className="artist-experience-name" lang="ko">조윤경</p>
+    </div>
+    <p className="artist-experience-role">Haegeum</p>
+    <ul className="artist-experience-credentials">
+      <li>Busan National Gugak Center</li>
+      <li>D.M.A., Hanyang University</li>
+      <li>Certified trainee of Jongmyo Jeryeak</li>
+      <li>Gold Prize, 27th Onnara Gugak Competition</li>
+    </ul>
+    <EditorialLink to="/about/" locale={locale}>Full profile</EditorialLink>
+  </div>
   return <div className="artist-experience-profile" lang="ko">
     <div className="artist-experience-identity">
       <h2 id={titleId}>조윤경</h2>

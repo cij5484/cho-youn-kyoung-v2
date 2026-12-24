@@ -54,3 +54,4 @@
   .atmospheric-heading h1 { font-size: 80px; }
   .works-helix-steps, .atmospheric-index { bottom: 20px; }
 }
+@media (max-width: 699px) { .works-helix-caption h2:lang(en) { padding-right: 56px; } }

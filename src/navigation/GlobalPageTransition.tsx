@@ -2,9 +2,10 @@ import { useEffect, useEffectEvent, useRef } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { mountPageTransition } from './page-transition.ts'
 import './page-transition.css'
+import { useText } from '../english/use-english.ts'
 
 export function GlobalPageTransition() {
-  const location = useLocation(), navigate = useNavigate()
+  const t = useText(), location = useLocation(), navigate = useNavigate()
   const dialog = useRef<HTMLDialogElement>(null)
   const controller = useRef<ReturnType<typeof mountPageTransition> | null>(null)
   const go = useEffectEvent((path: string) => navigate(path))
@@ -15,7 +16,7 @@ export function GlobalPageTransition() {
     return () => { controller.current?.destroy(); controller.current = null }
   }, [])
   useEffect(() => { controller.current?.arrived() }, [location.key])
-  return <dialog ref={dialog} className="global-page-transition" aria-label="페이지 이동" data-phase="idle">
+  return <dialog ref={dialog} className="global-page-transition" aria-label={t('페이지 이동', 'Changing page')} data-phase="idle">
     <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
       <path data-transition-path/>
     </svg>

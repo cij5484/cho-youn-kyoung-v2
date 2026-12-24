@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import test from 'node:test'
 import { productionSite } from '../config/public-site.ts'
-import { publicPages } from '../src/seo/content.ts'
+import { englishPages, publicPages } from '../src/seo/content.ts'
 import {
   aliasPaths, escapeHtml, legacyHashPath, metadataHtml, metadataTags,
   pageMetadata, primaryPaths, publicPage, robotsText, serializeJsonLd, sitemapXml,
@@ -16,7 +16,7 @@ const readJson = (path: string) => JSON.parse(readFileSync(new URL(path, import.
 
 test('public metadata covers six entry/general pages and seven real detail pages with unique copy and existing assets', () => {
   assert.equal(publicPages.length, 13)
-  assert.equal(new Set(primaryPaths).size, 13)
+  assert.equal(new Set(primaryPaths).size, 21)
   assert.equal(new Set(publicPages.map(page => page.title)).size, 13)
   assert.equal(new Set(publicPages.map(page => page.description)).size, 13)
   assert.deepEqual(publicPages.filter(page => !page.structured).map(page => page.path).sort(), [
@@ -85,10 +85,10 @@ test('Classic and unprefixed semantic aliases share the exact Immersive canonica
   assert.equal(pageMetadata(location.pathname, production).canonical, `${productionSite.origin}/immersive/works/`)
 })
 
-test('fixtures, internal implementations, nonexistent detail pages and unauthored English pages stay excluded', () => {
+test('fixtures, internal implementations, nonexistent detail pages and pages without English stay excluded', () => {
   for (const path of [
     '/classic-app/', '/classic-app/about/', '/fixtures/', '/preview/', '/labs/', '/en/',
-    '/immersive/en/', '/classic/en/about/', '/immersive/album/test-album/',
+    '/immersive/en/media/', '/immersive/en/performance/sanjo-gil-2026-08-16/', '/classic/en/about/', '/en/about/', '/immersive/album/test-album/',
     '/performance/test-performance/', '/immersive/performance/not-a-record/', '/404.html',
   ]) {
     const meta = pageMetadata(path, production)
@@ -115,8 +115,8 @@ test('production sitemap contains exactly the canonical public URL set and robot
   const xml = sitemapXml()
   const urls = Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g), match => match[1])
   assert.deepEqual(urls, primaryPaths.map(path => `${productionSite.origin}${path}`))
-  assert.equal(new Set(urls).size, 13)
-  for (const url of urls) assert.ok(!/\/(?:classic|classic-app|fixtures|preview|labs|assets|en)\//.test(url), url)
+  assert.equal(new Set(urls).size, 21)
+  for (const url of urls) assert.ok(!/\/(?:classic|classic-app|fixtures|preview|labs|assets)\/|\.com\/en\//.test(url), url)
   const robots = robotsText(true)
   assert.ok(robots.includes('Allow: /\n'))
   for (const path of ['/classic-app/', '/fixtures/', '/preview/', '/labs/', '/en/']) assert.ok(robots.includes(`Disallow: ${path}\n`))
@@ -126,7 +126,7 @@ test('production sitemap contains exactly the canonical public URL set and robot
 })
 
 test('all public pages expose consistent social metadata and only factual page-specific structured graphs', () => {
-  for (const page of publicPages) {
+  for (const page of [...publicPages, ...englishPages]) {
     const meta = metadataTags(page.path, production)
     assert.equal(meta.robots, 'index, follow')
     const tag = (key: string) => meta.tags.find(item => item.attributes.name === key || item.attributes.property === key)?.attributes.content
@@ -145,6 +145,21 @@ test('all public pages expose consistent social metadata and only factual page-s
   assert.equal(graph.filter(item => item['@type'] === 'Person').length, 1)
   assert.equal(graph.filter(item => item['@type'] === 'WebSite').length, 1)
   assert.ok(!graph.some(item => item['@type'] === 'MusicGroup'))
+})
+
+test('the eight English pages and their Korean counterparts name each other', () => {
+  assert.equal(englishPages.length, 8)
+  const alternates = (path: string) => metadataTags(path, production).tags.filter(item => item.attributes.rel === 'alternate').map(item => [item.attributes.hreflang, item.attributes.href])
+  for (const page of englishPages) {
+    const korean = page.path.replace('/en/', '/'), url = (path: string) => `${productionSite.origin}${path}`
+    assert.ok(publicPages.some(item => item.path === korean), korean)
+    assert.deepEqual(alternates(page.path), [['ko', url(korean)], ['en', url(page.path)], ['x-default', url(korean)]])
+    assert.deepEqual(alternates(korean), alternates(page.path))
+    assert.equal(pageMetadata(page.path, production).canonical, url(page.path))
+    assert.ok(metadataTags(page.path, production).tags.some(item => item.attributes.content === 'en_US'))
+    assert.doesNotMatch(`${page.title}${page.description}${page.image.alt}`, /[가-힣]/)
+  }
+  assert.deepEqual(alternates('/immersive/media/').map(([lang]) => lang), ['ko', 'x-default'])
 })
 
 test('JSON-LD and HTML escaping preserve text without allowing markup termination', () => {
